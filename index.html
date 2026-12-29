@@ -6,14 +6,14 @@
 <title>Front Team</title>
 <meta name="claude:search" content="A bilingual English and Russian cafe front-of-house tool with shared tasks, shift checklists, training lessons and quizzes, team bingo, a review leaderboard with photos, and a manager dashboard. It shows demo data with a soft lavender look.">
 <style>
-:root{--bg:#faf8fc;--card:#fff;--ink:#2e2735;--mute:#7d7386;--line:#e8e2ee;--acc:#6b4a8e;--accs:#efe8f6;--ok:#dcefe3;--oki:#24603f;--warn:#fbecd5;--wi:#80540f;--bad:#f8dede;--bi:#8c2f2f;--c1:#d8e8f4;--c2:#f5eedc;--c3:#eedcee;--c4:#dbe2fb}
+:root{--bg:#faf8fc;--card:#fff;--ink:#2e2735;--mute:#7d7386;--line:#e8e2ee;--acc:#6b4a8e;--accs:#efe8f6;--ok:#dcefe3;--oki:#24603f;--warn:#fbecd5;--wi:#80540f;--bad:#f8dede;--bi:#8c2f2f;--c1:#d8e8f4;--c2:#f5eedc;--c3:#eedcee;--c4:#dbe2fb;--dark:#121b29}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
 h2{font-size:24px}h3{font-size:17px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px}
-button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.p{background:linear-gradient(#3b7f79,#316a65);color:#fff;box-shadow:0 6px 16px #316a6533;border-color:#316a65;font-weight:600}
 button.s{min-height:34px;padding:5px 12px;font-size:13px}
 input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-height:44px}
 textarea{min-height:90px}
@@ -23,7 +23,10 @@ header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand ac
 header h1{font-size:34px;font-weight:500;line-height:1.1;white-space:nowrap}
 .brand{grid-area:brand}
 .actions{grid-area:actions;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.actions button{border-radius:99px}
+.actions button{border-radius:99px;white-space:nowrap}
+.actions .row{flex-wrap:nowrap;gap:6px}
+.narrow{display:none}
+@media(max-width:520px){.wide{display:none}.narrow{display:inline}header h1{font-size:28px}}
 #motto{grid-area:motto;text-align:center;text-wrap:balance}
 #motto p{margin:0}
 #motto .serif{font-weight:400;font-size:18px;line-height:1.45}
@@ -31,8 +34,8 @@ header h1{font-size:34px;font-weight:500;line-height:1.1;white-space:nowrap}
 @media(min-width:760px){header{grid-template-columns:auto 1fr auto;grid-template-areas:"brand motto actions";gap:28px}#motto .serif{font-size:19px}}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
-nav button{white-space:nowrap;background:var(--accs);border-color:transparent;border-radius:18px;font-weight:600;min-height:48px;padding:10px 20px}
-nav button.on{background:var(--acc);color:#fff}
+nav button{white-space:nowrap;background:#e6efee;border-color:transparent;border-radius:18px;font-weight:600;min-height:48px;padding:10px 20px}
+nav button.on{background:linear-gradient(#3b7f79,#316a65);color:#fff;box-shadow:0 6px 16px #316a6533}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .grow{flex:1;min-width:180px}
@@ -46,7 +49,7 @@ nav button.on{background:var(--acc);color:#fff}
 .bingo button{min-height:104px;padding:8px;font-weight:600;line-height:1.25}
 .bingo small{display:block;font-weight:400;color:var(--mute);margin-top:4px}
 .bingo .done{background:var(--ok);color:var(--oki)}
-.bingo .free{background:var(--acc);color:#fff;font-size:30px}
+.bingo .free{background:var(--c3);border-color:var(--c3);color:var(--acc);font-size:30px;opacity:1}
 .check{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:8px 0}
 .check .box{flex:0 0 26px;height:26px;border:2px solid var(--line);border-radius:8px;text-align:center;line-height:22px}
 .check.done{background:var(--ok);color:var(--oki)}.check.done .box{border-color:var(--oki)}
@@ -62,20 +65,42 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(460px,94vw);color:var(
 dialog::backdrop{background:#2e273580}
 .bar{height:8px;border-radius:9px;background:var(--accs);overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--acc)}
 .demo{background:var(--warn);color:var(--wi);padding:6px 12px;border-radius:10px;font-size:13px;margin-top:10px}
+#bell{position:relative;min-width:40px}#bell i{position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border-radius:99px;font:600 11px/18px system-ui;min-width:18px;padding:0 4px}#bell.new{border-color:#c0392b;background:var(--bad)}
+.card.late{background:var(--bad);border:2px solid #c0392b}.card.late .mute{color:var(--bi)}.card.late .badge.bad{background:#c0392b;color:#fff}
+.item{display:flex;gap:8px;align-items:center;margin:8px 0}.item .check{margin:0;flex:1}.item img.ph{width:48px;height:48px}.cam.req{background:var(--warn)}
+.item .need{display:flex;gap:4px;align-items:center;margin:0;font-size:18px}.item .need input{width:22px;min-height:22px}
+/* page scroll slider, same style as CRMKA */
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+dialog,textarea,.scroll{scrollbar-width:thin;scrollbar-color:var(--dark) transparent}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(min-width:600px){nav{flex-wrap:wrap}}
+#vs{position:fixed;right:2px;top:50%;transform:translateY(-50%);height:min(70vh,560px);width:30px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:5}
+#vs[hidden]{display:none}
+body.scrolls .wrap{padding-right:38px}
+#vs button{border:0;background:none;padding:0;min-height:26px;width:30px;color:var(--dark);font-size:0}
+#vs button::before{content:"";display:inline-block;width:8px;height:8px;border:solid var(--dark);border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
+#vs button.down::before{transform:rotate(225deg)}
+#vtrack{position:relative;flex:1;width:30px;cursor:pointer;touch-action:none}
+#vtrack::before,#vfill{content:"";position:absolute;left:13px;width:4px;border-radius:4px}
+#vtrack::before{top:0;bottom:0;background:#ccd3d5}
+#vfill{bottom:0;background:var(--dark)}
+#vknob{position:absolute;left:4px;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--dark);box-shadow:0 0 0 6px #2e273526;cursor:grab}
+@media(min-width:980px){#vs{right:calc(50% - 490px)}}
 @media(max-width:520px){.bingo button{font-size:13px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><div class="eyebrow" id="eyebrow"></div><h1 id="h1">Team Mode</h1></div>
+    <div class="brand"><div class="eyebrow" id="eyebrow"></div><h1 id="h1">Cafe TEAM</h1></div>
     <div id="motto"><p class="serif">Hospitality is the ability to make someone <em>feel comfortable</em> in an unfamiliar environment.</p><p class="mute">Гостеприимство — это умение сделать так, чтобы человеку было комфортно в незнакомой обстановке.</p></div>
-    <div class="actions"><div class="row"><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div><span class="mute" id="sync"></span></div>
+    <div class="actions"><div class="row"><button class="s" id="bell" data-act="bell" aria-label="Notifications" hidden></button><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div><span class="mute" id="sync"></span></div>
   </header>
   <div id="demo"></div>
   <nav id="nav"></nav>
   <main id="view"></main>
 </div>
+<div id="vs" hidden><button type="button" class="up" aria-label="Scroll up"></button><div id="vtrack" role="slider" aria-label="Page position"><div id="vfill"></div><div id="vknob"></div></div><button type="button" class="down" aria-label="Scroll down"></button></div>
 <dialog id="dlg"></dialog>
 <script>
 "use strict";
@@ -102,6 +127,10 @@ async function photoGet(id){if(pmem[id])return pmem[id];if(SEED_PHOTOS[id])retur
 const RU={"Owner": "Владелец", "Change assignee": "Сменить ответственного", "Delete": "Удалить", "Delete task?": "Удалить задачу?", "Deleted tasks": "Удалённые задачи", "Keep at least one owner": "Нужен хотя бы один владелец", "Task": "Задача", "Result": "Результат", "Photo required": "Нужно фото", "Photo (optional)": "Фото (необязательно)", "Photo required to complete": "Фото обязательно при выполнении", "Position": "Должность", "Close": "Закрыть", "OK": "Сохранить", "Front of house": "Зал", "Team Mode": "Команда", "staff": "сотрудник", "One board for the whole team each day. Do it, then tap the square. Three in a row is bingo.": "Одна доска на всю команду на день. Сделайте действие и нажмите на клетку. Три в ряд означают бинго.", "Only they or a manager can undo it.": "Отменить может только этот сотрудник или управляющий.", "Marked by": "Отметил", "Bingo": "Бинго", "Hospitality Bingo": "Бинго гостеприимства", "BINGO!": "БИНГО!", "Demo: data stays on this device.": "Демо: данные хранятся только на этом устройстве.", "Syncing…": "Синхронизация…", "Offline, waiting:": "Нет связи, в очереди:", "Saved": "Сохранено", "One item per line: English | Russian. Edit in the morning: today's ticks follow line order.": "Один пункт в строке: английский | русский. Меняйте утром: сегодняшние отметки привязаны к порядку строк.", "8 lines: English | Russian": "8 строк: английский | русский", "Google Apps Script URL and access key. Empty = demo on this device.": "Адрес Google Apps Script и ключ доступа. Пусто = демо на этом устройстве.", "Title: EN | ID | RU": "Название: EN | ID | RU", "Category": "Категория", "Text (English)": "Текст на английском", "Text (Indonesian)": "Текст на индонезийском", "Title: EN | RU": "Название: EN | RU", "Quiz question (optional): EN | RU": "Вопрос теста (необязательно): EN | RU", "Text (Russian, optional)": "Текст на русском (необязательно)", "Quiz question (optional): EN | ID | RU": "Вопрос теста (необязательно): EN | ID | RU", "Quiz needs a correct and a wrong answer": "Нужен правильный и хотя бы один неправильный ответ", "Use a script.google.com address": "Нужен адрес на script.google.com", "No connection:": "Нет соединения:", "Key": "Ключ", "Edit": "Изменить", "Total": "Всего", "Checklist": "Чек-листы", "d": "дн.", "Sign in to see your progress": "Войдите, чтобы видеть прогресс", "Manager or director only": "Только для управляющего или директора", "Unsaved data. Wait for “Saved” first": "Есть несохранённые данные. Дождитесь «Сохранено»", "Keep at least one manager": "Нужен хотя бы один управляющий", "Cannot read this photo": "Не получается открыть фото", "Not yet, read again": "Пока неверно, перечитайте", "Check review photos": "Проверка фото отзывов", "Assign (optional)": "Исполнитель (необязательно)", "Need exactly 8 lines": "Нужно ровно 8 строк", "Report a problem": "Сообщить о проблеме", "No reviews yet": "Отзывов пока нет", "What to do": "Что сделать", "No problems": "Проблем нет", "Write the task": "Напишите задачу", "Photo (required)": "Фото (обязательно)", "Correct answer": "Правильный ответ", "Take the quiz": "Пройти тест", "I have read it": "Прочитано", "Recently done": "Недавно выполнено", "Recorded for": "Запишется на", "No events": "Событий нет", "Checklists today": "Чек-листы сегодня", "Who are you?": "Кто вы?", "Open tasks": "Открытые задачи", "Make task": "Сделать задачей", "Team member": "Сотрудник", "All done": "Всё сделано", "Add mine": "Добавить свои", "My reviews": "Мои отзывы", "Last week": "Прошлая неделя", "Open problems": "Открытые проблемы", "Nothing yet": "Пока пусто", "This week": "Эта неделя", "My entries": "Мои записи", "Wrong PIN": "Неверный PIN", "New task": "Новая задача", "Dashboard": "Сводка", "By person": "По сотрудникам", "Tasks done": "Сделано задач", "Connection": "Подключение", "Anyone": "Любой", "Checklists": "Чек-листы", "Rejected": "Отклонено", "Restore": "Вернуть", "Problems": "Проблемы", "Waiting": "Ждут", "Training": "Обучение", "Works here": "Работает", "Coming up": "Ближайшие события", "Report": "Сообщить", "Problem": "Проблемы", "Manager": "Управляющий", "Sign out": "Выйти", "How many": "Сколько", "Today": "Сегодня", "Reviews": "Отзывы", "Lessons": "Уроки", "Done?": "Выполнено?", "Learn": "Обучение", "Sign in": "Войти", "Manage": "Управление", "Lesson": "Урок", "Done": "Готово", "Back": "Назад", "Passed": "Пройдено", "Reject": "Отклонить", "Open (status)": "Открыта", "Events": "События", "Remove": "Удалить", "Date": "Дата", "To do": "Задачи", "Week": "Неделя", "Month": "Месяц", "Fixed": "Решено", "Left": "Уволен", "Wrong": "Неправильный", "Event": "Событие", "Add": "Добавить", "Role": "Роль", "Name": "Имя", "Open": "Открыть", "Team": "Команда", "Time": "Время", "Opening": "Открытие", "Mid shift": "Середина дня", "Closing": "Закрытие", "Tidy": "Порядок", "Turn on coffee machine and grinder": "Включить кофемашину и кофемолку", "Check milk and dates": "Проверить молоко и сроки", "Wipe tables and chairs": "Протереть столы и стулья", "Check toilet: soap, paper": "Проверить туалет: мыло, бумага", "Count cash float": "Пересчитать размен в кассе", "Restock cups, lids, straws": "Пополнить стаканы, крышки, трубочки", "Clean milk station": "Убрать молочную станцию", "Check toilet": "Проверить туалет", "Hand over tasks to 2nd shift": "Передать дела второй смене", "Clean coffee machine": "Помыть кофемашину", "Put milk in fridge": "Убрать молоко в холодильник", "Take out trash": "Вынести мусор", "Close cash report": "Закрыть кассовый отчёт", "Turn off tablet and lights": "Выключить планшет и свет", "Arrange menus": "Разложить меню", "Clean display window": "Помыть витрину", "Water plants": "Полить цветы", "Greet within 10 seconds": "Поздороваться за 10 секунд", "Use the guest’s name": "Обратиться по имени", "Ask how the drink tastes": "Спросить, как напиток", "Walk around the tables": "Обойти столы", "Recommend your favourite": "Посоветовать своё любимое", "Offer time to decide": "Дать время выбрать", "Invite them back": "Пригласить снова", "Ask for a review": "Попросить отзыв", "Greeting a guest": "Приветствие гостя", "Handling a complaint": "Работа с жалобой", "Latte (sample recipe)": "Латте (пример рецепта)", "Service": "Сервис", "Recipes": "Рецепты", "You are busy and a guest comes in. What do you do?": "Вы заняты, и заходит гость. Что делать?", "Greet and say you will be right there": "Поздороваться и сказать, что сейчас подойдёте", "Finish your work first": "Сначала доделать свои дела", "Wait until the guest calls": "Ждать, пока гость позовёт", "The drink is wrong. What is first?": "Напиток не тот. Что сделать сначала?", "Listen and apologise": "Выслушать и извиниться", "Explain it is the barista’s mistake": "Объяснить, что ошибся бариста", "Offer a discount at once": "Сразу предложить скидку", "Fix the wobbly table by the window": "Починить шатающийся стол у окна", "Print new table numbers": "Напечатать новые номера столов", "Refill napkin holders": "Заполнить салфетницы", "Birthday table, 8 guests": "День рождения, стол на 8 гостей", "Look up, smile and say hello within 10 seconds, even if you are busy.\nIf you cannot serve yet, say: \"I will be with you in a moment.\"": "Поднимите глаза, улыбнитесь и поздоровайтесь за 10 секунд, даже если заняты.\nЕсли пока не можете обслужить, скажите: «Одну минуту, сейчас подойду».", "Listen without interrupting. Apologise. Offer a fix (remake or replace). Tell the manager.": "Выслушайте, не перебивая. Извинитесь. Предложите решение (переделать или заменить). Сообщите управляющему.", "SAMPLE: replace with your recipe.\n1. Espresso 1 shot.\n2. Steam milk to 60–65 °C.\n3. Pour with a thin layer of foam.": "ПРИМЕР: замените своим рецептом.\n1. Эспрессо, 1 шот.\n2. Взбейте молоко до 60–65 °C.\n3. Влейте с тонким слоем пены."};
 
 const pair=(a,b)=>b&&b!==a?a+' / '+b:a;
+Object.assign(RU,{"Created":"Создана","Deadline":"Дедлайн","Overdue":"Просрочена","Done tasks":"Выполненные задачи","Hide":"Скрыть","late":"с опозданием",
+"My tasks":"Мои задачи","No tasks assigned to you":"Назначенных вам задач нет","Send report":"Отправить отчёт","Send again":"Отправить ещё раз","Report sent":"Отчёт отправлен",
+"Take photo first for":"Сначала приложите фото","Not done":"Не выполнено","Done":"Готово","Add item":"Добавить пункт","Item":"Пункт","Photo":"Фото","Checklist reports":"Отчёты чек-листов",
+"Tick the box if a photo is required. Clear a line to delete it.":"Поставьте галочку, если нужно фото. Чтобы удалить пункт, сотрите строку."});
 const second=en=>RU[en];
 const T=en=>pair(en,second(en));
 const P=en=>[en,second(en)||en].map(x=>`<p class="mute">${x}</p>`).join('');
@@ -125,6 +154,16 @@ async function sync(){
       const data=await photoGet(tk[field]);if(!data)continue;
       const j=await api({action:'photo',id:tk[field],data:data.split(',')[1]});
       const {id,...d}=get('task',tk.id)?{id:tk.id,...get('task',tk.id)}:{};if(id)put('task',id,{...d,[fileField]:j.fileId},{quiet:true});
+    }
+    for(const k of all('tick').filter(t=>t.photo&&!t.file)){
+      const data=await photoGet(k.photo);if(!data)continue;
+      const j=await api({action:'photo',id:k.photo,data:data.split(',')[1]});
+      const {id,...d}=k,now=get('tick',id);if(now&&now.photo===k.photo)put('tick',id,{...now,file:j.fileId},{quiet:true});
+    }
+    for(const rp of all('report')){let added=false;
+      for(const it of rp.items){if(!it.photo||it.file)continue;const data=await photoGet(it.photo);if(!data)continue;
+        it.file=(await api({action:'photo',id:it.photo,data:data.split(',')[1]})).fileId;added=true}
+      if(added){const {id,...d}=rp;put('report',id,d,{quiet:true})}
     }
     const sent=Object.keys(outbox).map(k=>R[k]).filter(Boolean);
     const j=await api({action:'sync',since,changes:sent});
@@ -153,6 +192,9 @@ const ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
 const monday=(s=ymd())=>addDays(s,-((new Date(s+'T12:00').getDay()+6)%7));
 const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const stamp=ms=>`${nice(ymd(new Date(ms)))} ${new Date(ms).toTimeString().slice(0,5)}`;
+const late=t=>!!t.deadline&&(t.doneAt?ymd(new Date(t.doneAt)):ymd())>t.deadline;
+const mine=()=>tasks().filter(t=>!t.doneAt&&t.assignee===me).sort((a,b)=>(a.deadline||'9').localeCompare(b.deadline||'9'));
 const staff=()=>all('staff').filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
 const nameOf=id=>esc(get('staff',id)?.name||'—');
 
@@ -187,24 +229,30 @@ function board(from){const l=leaders(from).filter(x=>x.n>0);
 /* ---------- views ---------- */
 const V={};
 const delBtn=id=>isBoss()?`<button class="s" data-act="delTask" data-id="${esc(id)}">🗑 ${T('Delete','Hapus')}</button>`:'';
-V.tasks=()=>{const t=tasks(),open=t.filter(x=>!x.doneAt).sort((a,b)=>(b.assignee===me)-(a.assignee===me)||a.createdAt-b.createdAt),
-  done=t.filter(x=>x.doneAt).sort((a,b)=>b.doneAt-a.doneAt).slice(0,10);
+let showDone=false;
+const dates=t=>[['Created','Deadline'],[RU.Created,RU.Deadline]].map(([c,d])=>`<div>${c}: ${stamp(t.createdAt)}${t.deadline?` · ${d}: <b>${nice(t.deadline)}</b>`:''}</div>`).join('');
+V.tasks=()=>{const t=tasks(),open=t.filter(x=>!x.doneAt).sort((a,b)=>late(b)-late(a)||(b.assignee===me)-(a.assignee===me)||(a.deadline||'9').localeCompare(b.deadline||'9')||a.createdAt-b.createdAt),
+  done=t.filter(x=>x.doneAt).sort((a,b)=>b.doneAt-a.doneAt);
   return `<div class="row"><h2>${T('To do','Tugas')}</h2><button class="p" data-act="newTask">+ ${T('New task','Tugas baru')}</button></div>
-  ${open.map(x=>{const age=Math.floor((Date.parse(ymd()+'T12:00')-Date.parse(ymd(new Date(x.createdAt))+'T12:00'))/864e5);
-   return `<div class="card row">${thumb(x.ref,x.refFile,T('Task','Tugas'))}<div class="grow"><b>${bi(x.title)}</b><div class="mute">${x.assignee?'👤 '+nameOf(x.assignee):T('Anyone','Siapa saja')} ${age?`· <span class="badge ${age>2?'bad':'warn'}">${age} ${T('d','hari')}</span>`:''} ${x.needPhoto?`<span class="badge warn">📷 ${T('Photo required','Foto wajib')}</span>`:''}</div></div><div class="row"><button data-act="doneTask" data-id="${x.id}">✓ ${T('Done','Selesai')}</button><button class="s" data-act="assignTask" data-id="${x.id}">👤 ${T('Change assignee','Ganti petugas')}</button>${delBtn(x.id)}</div></div>`}).join('')||`<p class="mute">${T('All done','Semua selesai')} 🎉</p>`}
-  ${done.length?`<h3 style="margin-top:22px">${T('Recently done','Baru selesai')}</h3>${done.map(x=>`<div class="card row"><span class="grow">${bi(x.title)}</span>${thumb(x.proof,x.proofFile,T('Result','Hasil'))}<span class="badge ok">✓ ${nameOf(x.doneBy)} · ${nice(ymd(new Date(x.doneAt)))}</span>${delBtn(x.id)}</div>`).join('')}`:''}`};
+  ${open.map(x=>`<div class="card row task ${late(x)?'late':''}">${thumb(x.ref,x.refFile,T('Task','Tugas'))}<div class="grow"><b>${bi(x.title)}</b><div class="mute">${x.assignee?'👤 '+nameOf(x.assignee):T('Anyone','Siapa saja')} ${late(x)?`<span class="badge bad">${T('Overdue')}</span>`:''} ${x.needPhoto?`<span class="badge warn">📷 ${T('Photo required','Foto wajib')}</span>`:''}</div><div class="mute">${dates(x)}</div></div><div class="row"><button data-act="doneTask" data-id="${x.id}">✓ ${T('Done','Selesai')}</button><button class="s" data-act="assignTask" data-id="${x.id}">👤 ${T('Change assignee','Ganti petugas')}</button>${isBoss()?`<button class="s" data-act="deadline" data-id="${esc(x.id)}">📅 ${T('Deadline')}</button>`:''}${delBtn(x.id)}</div></div>`).join('')||`<p class="mute">${T('All done','Semua selesai')}</p>`}
+  ${isBoss()?`<button style="margin-top:14px" data-act="showDone">${showDone?T('Hide'):T('Done tasks')} (${done.length})</button>
+  ${showDone?done.map(x=>`<div class="card row"><div class="grow"><b>${bi(x.title)}</b><div class="mute">${dates(x)}</div><div class="mute">✓ ${nameOf(x.doneBy)} · ${stamp(x.doneAt)} ${late(x)?`<span class="badge bad">${T('late')}</span>`:''}</div></div>${thumb(x.proof,x.proofFile,T('Result','Hasil'))}${delBtn(x.id)}</div>`).join(''):''}`:''}`};
 
 const events=(a,b)=>all('event').filter(e=>e.date>=a&&e.date<=b).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
 const tick=(list,item)=>get('tick',`${ymd()}_${list}_${item}`);
 const progress=l=>{const n=l.items.length;return [l.items.filter((_,i)=>tick(l.id,i)?.on).length,n]};
 const lists=()=>all('list').sort((a,b)=>a.order-b.order);
+const needs=(l,i)=>(l.photo||[]).includes(i);
+const report=id=>get('report',ymd()+'_'+id);
 V.checks=()=>{
-  if(sub&&get('list',sub)){const l=get('list',sub);
+  if(sub&&get('list',sub)){const l=get('list',sub),r=report(sub);
     return `<button class="s" data-act="back">← ${T('Back','Kembali')}</button><h2 style="margin-top:12px">${bi(l.title)}</h2>
-    ${l.items.map((it,i)=>{const k=tick(sub,i),on=k?.on;return `<button class="check ${on?'done':''}" data-act="tick" data-id="${i}"><span class="box">${on?'✓':''}</span><span class="grow">${bi(it)}</span><span class="mute">${on?nameOf(k.by):''}</span></button>`}).join('')}`}
+    ${l.items.map((it,i)=>{const k=tick(sub,i),on=k?.on,req=needs(l,i);return `<div class="item"><button class="check ${on?'done':''}" data-act="tick" data-id="${i}"><span class="box">${on?'✓':''}</span><span class="grow">${bi(it)}${req?` <span class="badge warn">📷 ${T('Photo required','Foto wajib')}</span>`:''}</span><span class="mute">${on?nameOf(k.by):''}</span></button>${on&&k.photo?thumb(k.photo,k.file,T('Photo')):`<button class="s cam ${req?'req':''}" data-act="itemPhoto" data-id="${i}" aria-label="${T('Photo')}">📷</button>`}</div>`}).join('')}
+    ${r?`<div class="card">✓ <b>${T('Report sent')}</b> · ${nameOf(r.by)} · ${stamp(r.at)} · ${r.items.filter(x=>x.on).length}/${r.items.length}</div>`:''}
+    <button class="p" style="width:100%;margin-top:10px" data-act="sendReport">${r?T('Send again'):T('Send report')}</button>`}
   const ev=events(ymd(),addDays(ymd(),7));
   return `<div class="card"><h3>${T('Coming up','Acara')}</h3>${ev.map(e=>`<div class="row" style="margin-top:8px"><span class="grow"><span class="mute">${e.date===ymd()?T('Today','Hari ini'):nice(e.date)} ${esc(e.time)}</span> <b>${bi(e.title)}</b></span></div>`).join('')||`<p class="mute">${T('No events','Tidak ada acara')}</p>`}</div>
-  <div class="tiles">${lists().map((l,i)=>{const [d,n]=progress({...l});return `<button class="tile" data-act="open" data-id="${l.id}" style="background:var(--c${i%4+1})"><b>${esc(half(l.title)[0])}</b>${esc(half(l.title)[1])}<br><span class="badge ${n&&d===n?'ok':''}">${d} / ${n}</span></button>`}).join('')}</div>`};
+  <div class="tiles">${lists().map((l,i)=>{const [d,n]=progress({...l});return `<button class="tile" data-act="open" data-id="${l.id}" style="background:var(--c${i%4+1})"><b>${esc(half(l.title)[0])}</b>${esc(half(l.title)[1])}<br><span class="badge ${n&&d===n?'ok':''}">${d} / ${n}</span>${report(l.id)?` <span class="badge ok">✓ ${T('Report sent')}</span>`:''}</button>`}).join('')}</div>`};
 
 V.learn=()=>{const ls=all('lesson').sort((a,b)=>a.title.localeCompare(b.title));
   if(sub&&get('lesson',sub)){const l=get('lesson',sub),p=me&&get('learn',me+'_'+sub);
@@ -253,6 +301,7 @@ V.boss=()=>{if(!isBoss())return `<div class="card"><p>${T('Manager or director o
   <div class="card scroll"><h3>${T('By person','Per orang')}</h3><table><tr><th>${T('Name','Nama')}</th><th>${T('Tasks done','Tugas')}</th><th>${T('Waiting','Menunggu')}</th><th>${T('Reviews','Ulasan')}</th><th>${T('Checklist','Checklist')}</th><th>${T('Bingo','Bingo')}</th><th>${T('Training','Belajar')}</th></tr>
   ${staff().map(s=>{const n=ls.filter(l=>get('learn',s.id+'_'+l.id)).length;return `<tr><td>${esc(s.name)}<div class="mute">${esc(s.position||'')}</div></td><td>${done.filter(t=>t.doneBy===s.id).length}</td><td>${open.filter(t=>t.assignee===s.id).length}</td><td>${sum(rv,s.id)}</td><td>${ticks.filter(t=>t.by===s.id).length}</td><td>${bg.filter(t=>t.by===s.id).length}</td><td><div class="bar"><i style="width:${ls.length?n/ls.length*100:0}%"></i></div><span class="mute">${n}/${ls.length}</span></td></tr>`}).join('')}</table></div>
   <div class="card"><b>${T('Deleted tasks','Tugas terhapus')} (${gone.length})</b>${gone.map(t=>`<div class="row" style="margin-top:8px"><div class="grow">${bi(t.title)}<div class="mute">🗑 ${nameOf(t.deletedBy)} · ${nice(ymd(new Date(t.deletedAt)))}</div></div><button class="s" data-act="restoreTask" data-id="${esc(t.id)}">${T('Restore','Pulihkan')}</button></div>`).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}</div>
+  <h3>${T('Checklist reports')}</h3>${all('report').filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.at-a.at).map(r=>`<div class="card"><b>${bi(r.title)}</b> · ${r.items.filter(x=>x.on).length}/${r.items.length}<div class="mute">${nameOf(r.by)} · ${stamp(r.at)}</div>${r.items.filter(x=>!x.on).map(x=>`<div class="mute">✗ ${bi(x.text)}</div>`).join('')}<div class="row" style="justify-content:flex-start">${r.items.filter(x=>x.photo).map(x=>thumb(x.photo,x.file,half(x.text).filter(Boolean)[0])).join('')}</div></div>`).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
   <h3>${T('Check review photos','Cek foto ulasan')}</h3>${entries.map(reviewRow).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
   <h3 style="margin-top:20px">${T('Manage','Kelola')}</h3>
   <div class="card"><div class="row"><b>${T('Team','Tim')}</b><button class="s" data-act="editStaff" data-id="">+ ${T('Add','Tambah')}</button></div>${staff().map(s=>`<div class="row" style="margin-top:8px"><span>${esc(s.name)} <span class="mute">${esc(s.position||'')}</span> <span class="badge">${roleName(s.role)}</span></span>${s.role!=='owner'||isOwner()?`<button class="s" data-act="editStaff" data-id="${s.id}">${T('Edit','Ubah')}</button>`:''}</div>`).join('')}</div>
@@ -265,9 +314,9 @@ function render(){
   const n=tasks().filter(t=>!t.doneAt).length;
   $('#eyebrow').textContent=T('Front of house','Tim depan');document.documentElement.lang='en';
   $('#nav').innerHTML=TABS().map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${tab===k?'on':''}">${l}${k==='tasks'&&n?` (${n})`:''}</button>`).join('');
-  $('#who').textContent=user()?`${user().name} · ${T('Sign out','Keluar')}`:T('Sign in','Masuk');
+  $('#who').innerHTML=user()?`${esc(user().name)}<span class="wide"> · ${T('Sign out','Keluar')}</span><span class="narrow"> ⎋</span>`:`<span class="wide">${T('Sign in','Masuk')}</span><span class="narrow">Войти</span>`;
   $('#demo').innerHTML=cfg.url?'':`<div class="demo">${T('Demo: data stays on this device.','Demo: data hanya di perangkat ini.')}</div>`;
-  $('#view').innerHTML=V[tab]();
+  $('#view').innerHTML=V[tab]();bellState();autoBell();
   status();
   document.querySelectorAll('img[data-photo]').forEach(async img=>{let d=await photoGet(img.dataset.photo);
     if(!d&&img.dataset.file&&cfg.url){try{d='data:image/jpeg;base64,'+(await api({action:'getPhoto',fileId:img.dataset.file})).data;await photoSet(img.dataset.photo,d)}catch(e){}}
@@ -280,20 +329,47 @@ const shrink=file=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=n
 const staffOptions=sel=>staff().map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('');
 const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
 
+const itemRow=(v,c,n)=>`<div class="item"><input name="i${n}" value="${esc(v)}" aria-label="${T('Item')}"><label class="need"><input type="checkbox" name="c${n}" ${c?'checked':''}>📷</label></div>`;
+function showBell(){const list=mine(),seen=LS.get('ft_bell',{});seen[me]=ymd();LS.set('ft_bell',seen);
+  modal(`<h3>🔔 ${T('My tasks')}</h3>${list.map(t=>`<div class="card ${late(t)?'late':''}"><b>${bi(t.title)}</b><div class="mute">${t.deadline?`${T('Deadline')}: ${nice(t.deadline)}`:''} ${late(t)?`<span class="badge bad">${T('Overdue')}</span>`:''}</div></div>`).join('')||`<p class="mute">${T('No tasks assigned to you')}</p>`}`);
+  bellState()}
+function bellState(){const b=$('#bell');b.hidden=!user();if(b.hidden)return;const n=mine().length;
+  b.innerHTML='🔔'+(n?`<i>${n}</i>`:'');b.classList.toggle('new',!!n&&LS.get('ft_bell',{})[me]!==ymd())}
+/* opens once a day by itself for the person who has tasks */
+const autoBell=()=>setTimeout(()=>{if(user()&&!$('#dlg').open&&mine().length&&LS.get('ft_bell',{})[me]!==ymd())showBell()},300);
+
+/* ---------- scroll slider ---------- */
+const scrollMax=()=>document.documentElement.scrollHeight-innerHeight;
+function slider(){const vs=$('#vs'),max=scrollMax(),on=max>8;vs.hidden=!on;document.body.classList.toggle('scrolls',on);if(!on)return;
+  const p=Math.min(1,Math.max(0,scrollY/max))*100;$('#vknob').style.top=p+'%';$('#vfill').style.height=(100-p)+'%';$('#vtrack').setAttribute('aria-valuenow',Math.round(p))}
+addEventListener('scroll',slider,{passive:true});addEventListener('resize',slider);
+new ResizeObserver(()=>requestAnimationFrame(slider)).observe(document.body);
+{const tr=$('#vtrack');
+  const drag=e=>{const r=tr.getBoundingClientRect();scrollTo(0,(e.clientY-r.top)/r.height*scrollMax())};
+  tr.addEventListener('pointerdown',e=>{e.preventDefault();tr.setPointerCapture(e.pointerId);drag(e)});
+  tr.addEventListener('pointermove',e=>{if(tr.hasPointerCapture(e.pointerId))drag(e)});
+  $('#vs .up').onclick=()=>scrollBy({top:-innerHeight*.6,behavior:'smooth'});
+  $('#vs .down').onclick=()=>scrollBy({top:innerHeight*.6,behavior:'smooth'})}
+
 /* ---------- actions ---------- */
 const A={
   tab:id=>{tab=id;sub=null;render();if(id==='boss'&&!isBoss())signIn()},
   who:()=>{if(user()){me=null;render()}else signIn()},
   close:()=>$('#dlg').close(), back:()=>{sub=null;render()}, open:id=>{sub=id;render()},
-  newTask:()=>need(()=>modal(`<h3>${T('New task','Tugas baru')}</h3><label>${T('What to do','Apa yang dikerjakan')}</label><input name="t" required maxlength="200" placeholder="In English / На английском"><label>${T('Assign (optional)','Untuk (opsional)')}</label><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions()}</select><label>${T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" name="need" style="width:20px;min-height:20px">${T('Photo required to complete','Wajib foto saat selesai')}</label>`,
+  newTask:()=>need(()=>modal(`<h3>${T('New task','Tugas baru')}</h3><label>${T('What to do','Apa yang dikerjakan')}</label><input name="t" required maxlength="200" placeholder="In English / На английском"><label>${T('Deadline')}</label><input type="date" name="dl" required value="${ymd()}" min="${ymd()}"><label>${T('Assign (optional)','Untuk (opsional)')}</label><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions()}</select><label>${T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" name="need" style="width:20px;min-height:20px">${T('Photo required to complete','Wajib foto saat selesai')}</label>`,
     async f=>{const t=f.get('t').trim();if(!t)return T('Write the task','Tulis tugasnya');
       let ref='';const file=f.get('p');
       if(file&&file.size){let data;try{data=await shrink(file)}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}ref=uid();await photoSet(ref,data)}
-      put('task',uid(),{title:t,assignee:f.get('a'),by:me,createdAt:Date.now(),ref,needPhoto:f.get('need')==='on'})})),
+      put('task',uid(),{title:t,deadline:f.get('dl'),assignee:f.get('a'),by:me,createdAt:Date.now(),ref,needPhoto:f.get('need')==='on'})})),
   assignTask:id=>need(()=>{const t=get('task',id);if(!t||t.doneAt||t.deletedAt)return;
     modal(`<h3>${T('Change assignee','Ganti petugas')}</h3><p>${bi(t.title)}</p><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions(t.assignee)}</select>`,f=>{put('task',id,{...get('task',id),assignee:f.get('a')})})}),
   delTask:id=>need(()=>{const t=get('task',id);if(!t||!isBoss())return;
     modal(`<h3>${T('Delete task?','Hapus tugas?')}</h3><p>${bi(t.title)}</p>`,()=>{if(isBoss())put('task',id,{...get('task',id),deletedBy:me,deletedAt:Date.now()})})}),
+  deadline:id=>need(()=>{const t=get('task',id);if(!t||!isBoss())return;
+    modal(`<h3>${T('Deadline')}</h3><p>${bi(t.title)}</p><input type="date" name="dl" value="${esc(t.deadline||ymd())}" required>`,f=>{if(isBoss())put('task',id,{...get('task',id),deadline:f.get('dl')})})}),
+  showDone:()=>{showDone=!showDone;render()},
+  bell:()=>showBell(),
+  addRow:()=>{const box=$('#rows'),n=box.children.length;box.insertAdjacentHTML('beforeend',itemRow('',false,n));box.lastElementChild.querySelector('input').focus()},
   restoreTask:id=>{if(!isBoss())return;const {deletedAt,deletedBy,...t}=get('task',id);put('task',id,t)},
   doneTask:id=>need(()=>{const t=get('task',id);if(!t||t.doneAt||t.deletedAt)return;
     modal(`<h3>${T('Done?','Selesai?')}</h3><p>${bi(t.title)}</p><p class="mute">${T('Recorded for','Dicatat untuk')}: <b>${nameOf(me)}</b></p><label>${t.needPhoto?T('Photo (required)','Foto (wajib)'):T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*" ${t.needPhoto?'required':''}>`,
@@ -303,7 +379,18 @@ const A={
       put('task',id,{...get('task',id),doneBy:me,doneAt:Date.now(),proof})})}),
   tick:i=>need(()=>{const k=`${ymd()}_${sub}_${i}`,c=get('tick',k);
     if(c?.on&&c.by!==me&&!isBoss())return modal(`<h3>${T('Marked by','Ditandai oleh')} ${nameOf(c.by)}</h3>${P('Only they or a manager can undo it.','Hanya dia atau manajer yang bisa membatalkan.')}`);
+    if(!c?.on&&needs(get('list',sub),+i))return A.itemPhoto(i);
     put('tick',k,{on:!c?.on,by:me,date:ymd()})}),
+  itemPhoto:i=>need(()=>{const list=sub,l=get('list',list);
+    modal(`<h3>${T('Photo')}</h3><p>${bi(l.items[+i])}</p><input type="file" name="p" accept="image/*" required>`,
+    async f=>{let data;try{data=await shrink(f.get('p'))}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}
+      const photo=uid();await photoSet(photo,data);put('tick',`${ymd()}_${list}_${i}`,{on:true,by:me,date:ymd(),photo})})}),
+  sendReport:()=>need(()=>{const list=sub,l=get('list',list);
+    const items=l.items.map((text,i)=>{const k=tick(list,i),on=!!k?.on;return {text,on,by:on?k.by:'',need:needs(l,i),photo:on&&k.photo||'',file:on&&k.file||''}});
+    const noPhoto=items.filter(x=>x.need&&!x.photo),left=items.filter(x=>!x.on);
+    if(noPhoto.length)return modal(`<h3>${T('Take photo first for')}</h3>${noPhoto.map(x=>`<p>📷 ${bi(x.text)}</p>`).join('')}`);
+    modal(`<h3>${T('Send report')}: ${bi(l.title)}</h3><p>${T('Done')}: <b>${items.length-left.length}/${items.length}</b></p>${left.length?`<p class="badge bad">${T('Not done')}: ${left.length}</p>${left.map(x=>`<p class="mute">${bi(x.text)}</p>`).join('')}`:''}`,
+      ()=>{put('report',ymd()+'_'+list,{list,title:l.title,date:ymd(),by:me,at:Date.now(),items})})}),
   bingo:i=>need(()=>{const k=ymd()+'_'+i,c=bingoAt(i);if(c?.on&&c.by!==me&&!isBoss())return;put('bingo',k,{on:!c?.on,by:me,date:ymd()})}),
   read:()=>need(()=>put('learn',me+'_'+sub,{at:Date.now()})),
   quiz:()=>need(()=>{const l=get('lesson',sub),id=sub,opts=l.a.map((t,i)=>({t,i})).sort(()=>Math.random()-.5);
@@ -324,7 +411,8 @@ const A={
       if(role==='owner'&&!isOwner())return;
       if(s.role==='owner'&&(role!=='owner'||!active)&&staff().filter(x=>x.role==='owner').length<2)return T('Keep at least one owner','Minimal satu pemilik');
       put('staff',id||uid(),{name:f.get('n').trim(),position:f.get('j').trim(),pin:f.get('p'),role,active})})},
-  editList:id=>{const l=get('list',id);modal(`<h3>${bi(l.title)}</h3>${P('One item per line: English | Russian. Edit in the morning: today\'s ticks follow line order.')}<textarea name="i" style="min-height:220px">${esc(l.items.map(enru).join('\n'))}</textarea>`,f=>{put('list',id,{...l,items:lines(f.get('i'))})})},
+  editList:id=>{const l=get('list',id);modal(`<h3>${bi(l.title)}</h3><p class="mute">English | Russian. ${T('Tick the box if a photo is required. Clear a line to delete it.')}</p><div id="rows">${l.items.map((it,i)=>itemRow(enru(it),needs(l,i),i)).join('')}</div><button type="button" class="s" data-act="addRow">+ ${T('Add item')}</button>`,
+    f=>{const items=[],photo=[];for(let i=0;f.has('i'+i);i++){const v=f.get('i'+i).trim();if(!v)continue;if(f.get('c'+i))photo.push(items.length);items.push(v)}put('list',id,{...l,items,photo})})},
   editBingo:()=>{modal(`<h3>Bingo</h3>${P('8 lines: English | Russian')}<textarea name="i" style="min-height:220px">${esc(squares().map(enru).join('\n'))}</textarea>`,f=>{const i=lines(f.get('i'));if(i.length!==8)return T('Need exactly 8 lines','Harus 8 baris');put('config','bingo',{items:i})})},
   editLesson:id=>{const l=id?get('lesson',id):{title:'',cat:'',en:'',idn:'',q:'',a:['','','']};
     modal(`<h3>${T('Lesson','Materi')}</h3><label>${T('Title: EN | RU')}</label><input name="title" required value="${esc(enru(l.title))}"><label>${T('Category','Kategori')}</label><input name="cat" value="${esc(enru(l.cat))}"><label>${T('Text (English)','Teks (Inggris)')}</label><textarea name="en" required>${esc(l.en)}</textarea><label>${T('Text (Russian, optional)','Teks (Rusia, opsional)')}</label><textarea name="ru">${esc(l.ru||RU[l.en]||'')}</textarea><label>${T('Quiz question (optional): EN | RU')}</label><input name="q" value="${esc(enru(l.q))}"><label>${T('Correct answer','Jawaban benar')}</label><input name="a0" value="${esc(enru(l.a?.[0]))}"><label>${T('Wrong','Salah')}</label><input name="a1" value="${esc(enru(l.a?.[1]))}"><label>${T('Wrong','Salah')}</label><input name="a2" value="${esc(enru(l.a?.[2]))}">`,
