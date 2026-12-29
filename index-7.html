@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Team · Tim Depan</title>
+<meta name="claude:search" content="A bilingual English and Indonesian cafe front-of-house tool with shared tasks, shift checklists, training lessons and quizzes, team bingo, a review leaderboard with photos, and a manager dashboard. It shows demo data with a soft lavender look.">
+<style>
+:root{--bg:#faf8fc;--card:#fff;--ink:#2e2735;--mute:#7d7386;--line:#e8e2ee;--acc:#6b4a8e;--accs:#efe8f6;--ok:#dcefe3;--oki:#24603f;--warn:#fbecd5;--wi:#80540f;--bad:#f8dede;--bi:#8c2f2f;--c1:#d8e8f4;--c2:#f5eedc;--c3:#eedcee;--c4:#dbe2fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+h2{font-size:24px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.s{min-height:34px;padding:5px 12px;font-size:13px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);min-height:44px}
+textarea{min-height:90px}
+label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:26px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+nav button{white-space:nowrap;background:var(--accs);border-color:transparent}
+nav button.on{background:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.grow{flex:1;min-width:180px}
+.mute{color:var(--mute);font-size:13px}
+.badge{display:inline-block;font-size:12px;border-radius:99px;padding:3px 10px;background:var(--accs)}
+.badge.ok{background:var(--ok);color:var(--oki)}.badge.warn{background:var(--warn);color:var(--wi)}.badge.bad{background:var(--bad);color:var(--bi)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.tile{min-height:150px;border-radius:18px;text-align:center}
+.tile b{display:block;font:600 28px Georgia,serif}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.bingo button{min-height:104px;padding:8px;font-weight:600;line-height:1.25}
+.bingo small{display:block;font-weight:400;color:var(--mute);margin-top:4px}
+.bingo .done{background:var(--ok);color:var(--oki)}
+.bingo .free{background:var(--acc);color:#fff;font-size:30px}
+.check{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:8px 0}
+.check .box{flex:0 0 26px;height:26px;border:2px solid var(--line);border-radius:8px;text-align:center;line-height:22px}
+.check.done{background:var(--ok);color:var(--oki)}.check.done .box{border-color:var(--oki)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font:600 28px Georgia,serif}
+img.ph{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--accs)}
+dialog{border:0;border-radius:18px;padding:20px;width:min(460px,94vw);color:var(--ink);background:var(--card);max-height:90vh}
+dialog::backdrop{background:#2e273580}
+.bar{height:8px;border-radius:9px;background:var(--accs);overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--acc)}
+.demo{background:var(--warn);color:var(--wi);padding:6px 12px;border-radius:10px;font-size:13px;margin-top:10px}
+@media(max-width:520px){.bingo button{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="eyebrow" id="eyebrow"></div><h1 id="h1">Team Mode</h1></div>
+    <div class="row"><span class="mute" id="sync"></span><select id="lang" class="s" aria-label="Language" style="width:auto;min-height:34px;padding:4px 8px"><option value="both">EN / ID</option><option value="ru">EN / RU</option></select><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div>
+  </header>
+  <div id="demo"></div>
+  <nav id="nav"></nav>
+  <main id="view"></main>
+</div>
+<dialog id="dlg"></dialog>
+<script>
+"use strict";
+/* ---------- storage ---------- */
+const mem={};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cfg=LS.get('ft_cfg',{url:'',key:''}), R=LS.get('ft_rec',{}), outbox=LS.get('ft_out',{}), since=LS.get('ft_since',0);
+const save=()=>{LS.set('ft_rec',R);LS.set('ft_out',outbox);LS.set('ft_since',since)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function put(t,id,data,opt={}){const k=t+':'+id;R[k]={t,id,u:opt.u||Date.now(),x:!!opt.del,d:data};outbox[k]=1;save();if(!opt.quiet){render();sync()}}
+const del=(t,id)=>put(t,id,{}, {del:true});
+const get=(t,id)=>{const r=R[t+':'+id];return r&&!r.x?r.d:null};
+const all=t=>Object.values(R).filter(r=>r.t===t&&!r.x).map(r=>({id:r.id,...r.d}));
+
+/* photos: IndexedDB, memory fallback */
+const pmem={};
+const idb=new Promise(res=>{try{const q=indexedDB.open('ft_photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+async function photoSet(id,v){pmem[id]=v;const db=await idb;if(db)db.transaction('p','readwrite').objectStore('p').put(v,id)}
+async function photoGet(id){if(pmem[id])return pmem[id];const db=await idb;if(!db)return null;return new Promise(r=>{const q=db.transaction('p').objectStore('p').get(id);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}
+
+/* ---------- language ---------- */
+const RU={"Close": "Закрыть", "OK": "Сохранить", "Front of house": "Зал", "Team Mode": "Команда", "staff": "сотрудник", "One board for the whole team each day. Do it, then tap the square. Three in a row is bingo.": "Одна доска на всю команду на день. Сделайте действие и нажмите на клетку. Три в ряд означают бинго.", "Only they or a manager can undo it.": "Отменить может только этот сотрудник или управляющий.", "Marked by": "Отметил", "Bingo": "Бинго", "Hospitality Bingo": "Бинго гостеприимства", "BINGO!": "БИНГО!", "Demo: data stays on this device.": "Демо: данные хранятся только на этом устройстве.", "Syncing…": "Синхронизация…", "Offline, waiting:": "Нет связи, в очереди:", "Saved": "Сохранено", "One item per line: English | Indonesian | Russian. Edit in the morning: today's ticks follow line order.": "Один пункт в строке: английский | индонезийский | русский. Меняйте утром: сегодняшние отметки привязаны к порядку строк.", "8 lines: English | Indonesian | Russian": "8 строк: английский | индонезийский | русский", "Google Apps Script URL and access key. Empty = demo on this device.": "Адрес Google Apps Script и ключ доступа. Пусто = демо на этом устройстве.", "Title: EN | ID | RU": "Название: EN | ID | RU", "Category": "Категория", "Text (English)": "Текст на английском", "Text (Indonesian)": "Текст на индонезийском", "Text (Russian, optional)": "Текст на русском (необязательно)", "Quiz question (optional): EN | ID | RU": "Вопрос теста (необязательно): EN | ID | RU", "Quiz needs a correct and a wrong answer": "Нужен правильный и хотя бы один неправильный ответ", "Use a script.google.com address": "Нужен адрес на script.google.com", "No connection:": "Нет соединения:", "Key": "Ключ", "Edit": "Изменить", "Total": "Всего", "Checklist": "Чек-листы", "d": "дн.", "Sign in to see your progress": "Войдите, чтобы видеть прогресс", "Manager or director only": "Только для управляющего или директора", "Unsaved data. Wait for “Saved” first": "Есть несохранённые данные. Дождитесь «Сохранено»", "Keep at least one manager": "Нужен хотя бы один управляющий", "Cannot read this photo": "Не получается открыть фото", "Not yet, read again": "Пока неверно, перечитайте", "Check review photos": "Проверка фото отзывов", "Assign (optional)": "Исполнитель (необязательно)", "Need exactly 8 lines": "Нужно ровно 8 строк", "Report a problem": "Сообщить о проблеме", "No reviews yet": "Отзывов пока нет", "What to do": "Что сделать", "No problems": "Проблем нет", "Write the task": "Напишите задачу", "Photo (required)": "Фото (обязательно)", "Correct answer": "Правильный ответ", "Take the quiz": "Пройти тест", "I have read it": "Прочитано", "Recently done": "Недавно выполнено", "Recorded for": "Запишется на", "No events": "Событий нет", "Checklists today": "Чек-листы сегодня", "Who are you?": "Кто вы?", "Open tasks": "Открытые задачи", "Make task": "Сделать задачей", "Team member": "Сотрудник", "All done": "Всё сделано", "Add mine": "Добавить свои", "My reviews": "Мои отзывы", "Last week": "Прошлая неделя", "Open problems": "Открытые проблемы", "Nothing yet": "Пока пусто", "This week": "Эта неделя", "My entries": "Мои записи", "Wrong PIN": "Неверный PIN", "New task": "Новая задача", "Dashboard": "Сводка", "By person": "По сотрудникам", "Tasks done": "Сделано задач", "Connection": "Подключение", "Anyone": "Любой", "Checklists": "Чек-листы", "Rejected": "Отклонено", "Restore": "Вернуть", "Problems": "Проблемы", "Waiting": "Ждут", "Training": "Обучение", "Works here": "Работает", "Coming up": "Ближайшие события", "Report": "Сообщить", "Problem": "Проблемы", "Manager": "Управляющий", "Sign out": "Выйти", "How many": "Сколько", "Today": "Сегодня", "Reviews": "Отзывы", "Lessons": "Уроки", "Done?": "Выполнено?", "Learn": "Обучение", "Sign in": "Войти", "Manage": "Управление", "Lesson": "Урок", "Done": "Готово", "Back": "Назад", "Passed": "Пройдено", "Reject": "Отклонить", "Open (status)": "Открыта", "Events": "События", "Remove": "Удалить", "Date": "Дата", "To do": "Задачи", "Week": "Неделя", "Month": "Месяц", "Fixed": "Решено", "Left": "Уволен", "Wrong": "Неправильный", "Event": "Событие", "Add": "Добавить", "Role": "Роль", "Name": "Имя", "Open": "Открыть", "Team": "Команда", "Time": "Время", "Opening": "Открытие", "Mid shift": "Середина дня", "Closing": "Закрытие", "Tidy": "Порядок", "Turn on coffee machine and grinder": "Включить кофемашину и кофемолку", "Check milk and dates": "Проверить молоко и сроки", "Wipe tables and chairs": "Протереть столы и стулья", "Check toilet: soap, paper": "Проверить туалет: мыло, бумага", "Count cash float": "Пересчитать размен в кассе", "Restock cups, lids, straws": "Пополнить стаканы, крышки, трубочки", "Clean milk station": "Убрать молочную станцию", "Check toilet": "Проверить туалет", "Hand over tasks to 2nd shift": "Передать дела второй смене", "Clean coffee machine": "Помыть кофемашину", "Put milk in fridge": "Убрать молоко в холодильник", "Take out trash": "Вынести мусор", "Close cash report": "Закрыть кассовый отчёт", "Turn off tablet and lights": "Выключить планшет и свет", "Arrange menus": "Разложить меню", "Clean display window": "Помыть витрину", "Water plants": "Полить цветы", "Greet within 10 seconds": "Поздороваться за 10 секунд", "Use the guest’s name": "Обратиться по имени", "Ask how the drink tastes": "Спросить, как напиток", "Walk around the tables": "Обойти столы", "Recommend your favourite": "Посоветовать своё любимое", "Offer time to decide": "Дать время выбрать", "Invite them back": "Пригласить снова", "Ask for a review": "Попросить отзыв", "Greeting a guest": "Приветствие гостя", "Handling a complaint": "Работа с жалобой", "Latte (sample recipe)": "Латте (пример рецепта)", "Service": "Сервис", "Recipes": "Рецепты", "You are busy and a guest comes in. What do you do?": "Вы заняты, и заходит гость. Что делать?", "Greet and say you will be right there": "Поздороваться и сказать, что сейчас подойдёте", "Finish your work first": "Сначала доделать свои дела", "Wait until the guest calls": "Ждать, пока гость позовёт", "The drink is wrong. What is first?": "Напиток не тот. Что сделать сначала?", "Listen and apologise": "Выслушать и извиниться", "Explain it is the barista’s mistake": "Объяснить, что ошибся бариста", "Offer a discount at once": "Сразу предложить скидку", "Fix the wobbly table by the window": "Починить шатающийся стол у окна", "Print new table numbers": "Напечатать новые номера столов", "Refill napkin holders": "Заполнить салфетницы", "Birthday table, 8 guests": "День рождения, стол на 8 гостей", "Look up, smile and say hello within 10 seconds, even if you are busy.\nIf you cannot serve yet, say: \"I will be with you in a moment.\"": "Поднимите глаза, улыбнитесь и поздоровайтесь за 10 секунд, даже если заняты.\nЕсли пока не можете обслужить, скажите: «Одну минуту, сейчас подойду».", "Listen without interrupting. Apologise. Offer a fix (remake or replace). Tell the manager.": "Выслушайте, не перебивая. Извинитесь. Предложите решение (переделать или заменить). Сообщите управляющему.", "SAMPLE: replace with your recipe.\n1. Espresso 1 shot.\n2. Steam milk to 60–65 °C.\n3. Pour with a thin layer of foam.": "ПРИМЕР: замените своим рецептом.\n1. Эспрессо, 1 шот.\n2. Взбейте молоко до 60–65 °C.\n3. Влейте с тонким слоем пены."};
+let lang=LS.get('ft_lang','both')==='ru'?'ru':'both';
+const pair=(a,b)=>b&&b!==a?a+' / '+b:a;
+const second=(en,id)=>lang==='ru'?RU[en]:id;
+const T=(en,id)=>pair(en,second(en,id));
+const P=(en,id)=>[en,second(en,id)||en].map(x=>`<p class="mute">${x}</p>`).join('');
+const roleName=r=>r==='manager'?T('Manager','Manajer'):T('staff','staf');
+
+/* ---------- sync with Google Apps Script ---------- */
+async function api(body){const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,...body})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'server error');return j}
+let syncing=false,again=false,syncErr='';
+async function sync(){
+  if(!cfg.url)return status();
+  if(syncing){again=true;return}
+  syncing=true;status();
+  try{
+    for(const rv of all('review').filter(r=>!r.fileId)){
+      const data=await photoGet(rv.id);if(!data)continue;
+      const j=await api({action:'photo',id:rv.id,data:data.split(',')[1]});
+      const {id,...d}=rv;put('review',id,{...d,fileId:j.fileId},{quiet:true});
+    }
+    const sent=Object.keys(outbox).map(k=>R[k]).filter(Boolean);
+    const j=await api({action:'sync',since,changes:sent});
+    sent.forEach(r=>{const k=r.t+':'+r.id;if(R[k]&&R[k].u===r.u)delete outbox[k]});
+    let changed=false;
+    j.records.forEach(r=>{const k=r.t+':'+r.id;if(!outbox[k]&&(!R[k]||R[k].u!==r.u)){R[k]=r;changed=true}});
+    since=j.seq;syncErr='';save();if(changed)render();
+  }catch(e){syncErr=e.message}
+  syncing=false;status();
+  if(again){again=false;sync()}
+}
+function status(){const n=Object.keys(outbox).length;
+  document.getElementById('sync').textContent=!cfg.url?'':syncing?T('Syncing…','Menyimpan…'):syncErr?`${T('Offline, waiting:','Offline, menunggu:')} ${n}`:T('Saved','Tersimpan');
+  document.getElementById('sync').title=syncErr}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const half=s=>{const [a,b,c]=String(s??'').split('|').map(x=>x.trim());return [a,(lang==='ru'?c||RU[a]:b)||'']};
+const tx=s=>pair(...half(s));
+const bi=s=>esc(tx(s));
+const ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
+const monday=(s=ymd())=>addDays(s,-((new Date(s+'T12:00').getDay()+6)%7));
+const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const staff=()=>all('staff').filter(s=>s.active!==false).sort((a,b)=>a.name.localeCompare(b.name));
+const nameOf=id=>esc(get('staff',id)?.name||'—');
+
+/* ---------- session ---------- */
+let me=null,tab='tasks',sub=null,last=Date.now();
+const user=()=>me&&get('staff',me);
+const isBoss=()=>user()?.role==='manager';
+function modal(html,onOk){const d=$('#dlg');
+  d.innerHTML=`<form>${html}<div class="row" style="margin-top:16px"><button type="button" data-act="close">${T('Close','Tutup')}</button>${onOk?`<button class="p">${T('OK','Simpan')}</button>`:''}</div><p class="badge bad" id="err" hidden></p></form>`;
+  d.querySelector('form').onsubmit=async e=>{e.preventDefault();const msg=await onOk?.(new FormData(e.target));
+    if(typeof msg==='string'){$('#err').hidden=false;$('#err').textContent=msg}else if(msg!==false)d.close()};
+  if(!d.open)d.showModal()}
+function signIn(then){
+  modal(`<h3>${T('Who are you?','Siapa kamu?')}</h3><label>${T('Name','Nama')}</label><select name="id">${staff().map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><label>PIN</label><input name="pin" type="password" inputmode="numeric" maxlength="8" required autocomplete="off">`,
+  f=>{const s=get('staff',f.get('id'));if(!s||s.pin!==f.get('pin'))return T('Wrong PIN','PIN salah');me=f.get('id');render();if(then){setTimeout(then,0)}})}
+const need=fn=>user()?fn():signIn(fn);
+setInterval(()=>{if(me&&Date.now()-last>5*60e3){me=null;$('#dlg').close();render()}},15000);
+document.addEventListener('pointerdown',()=>last=Date.now());
+document.addEventListener('keydown',()=>last=Date.now());
+
+/* ---------- reviews ---------- */
+const reviews=(from,to)=>all('review').filter(r=>!r.rejected&&r.date>=from&&r.date<=to);
+const sum=(a,who)=>a.filter(r=>r.by===who).reduce((n,r)=>n+r.count,0);
+function leaders(from){const a=reviews(from,addDays(from,6));
+  return staff().map(s=>({...s,n:sum(a,s.id)})).sort((x,y)=>y.n-x.n)}
+function place(list,i){return 1+list.filter(x=>x.n>list[i].n).length}
+function board(from){const l=leaders(from).filter(x=>x.n>0);
+  return l.length?l.map((x,i)=>{const p=place(l,i);return `<div class="row card"><span class="grow">${['🥇','🥈','🥉'][p-1]||p+'.'} <b>${esc(x.name)}</b></span><span class="badge ${p===1?'ok':''}">${x.n}</span></div>`}).join(''):`<p class="mute">${T('No reviews yet','Belum ada ulasan')}</p>`}
+
+/* ---------- views ---------- */
+const V={};
+V.tasks=()=>{const t=all('task'),open=t.filter(x=>!x.doneAt).sort((a,b)=>(b.assignee===me)-(a.assignee===me)||a.createdAt-b.createdAt),
+  done=t.filter(x=>x.doneAt).sort((a,b)=>b.doneAt-a.doneAt).slice(0,10);
+  return `<div class="row"><h2>${T('To do','Tugas')}</h2><button class="p" data-act="newTask">+ ${T('New task','Tugas baru')}</button></div>
+  ${open.map(x=>{const age=Math.floor((Date.parse(ymd()+'T12:00')-Date.parse(ymd(new Date(x.createdAt))+'T12:00'))/864e5);
+   return `<div class="card row"><div class="grow"><b>${bi(x.title)}</b><div class="mute">${x.assignee?'👤 '+nameOf(x.assignee):T('Anyone','Siapa saja')} ${age?`· <span class="badge ${age>2?'bad':'warn'}">${age} ${T('d','hari')}</span>`:''}</div></div><button data-act="doneTask" data-id="${x.id}">✓ ${T('Done','Selesai')}</button></div>`}).join('')||`<p class="mute">${T('All done','Semua selesai')} 🎉</p>`}
+  ${done.length?`<h3 style="margin-top:22px">${T('Recently done','Baru selesai')}</h3>${done.map(x=>`<div class="card row"><span class="grow">${bi(x.title)}</span><span class="badge ok">✓ ${nameOf(x.doneBy)} · ${nice(ymd(new Date(x.doneAt)))}</span></div>`).join('')}`:''}`};
+
+const events=(a,b)=>all('event').filter(e=>e.date>=a&&e.date<=b).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
+const tick=(list,item)=>get('tick',`${ymd()}_${list}_${item}`);
+const progress=l=>{const n=l.items.length;return [l.items.filter((_,i)=>tick(l.id,i)?.on).length,n]};
+const lists=()=>all('list').sort((a,b)=>a.order-b.order);
+V.checks=()=>{
+  if(sub&&get('list',sub)){const l=get('list',sub);
+    return `<button class="s" data-act="back">← ${T('Back','Kembali')}</button><h2 style="margin-top:12px">${bi(l.title)}</h2>
+    ${l.items.map((it,i)=>{const k=tick(sub,i),on=k?.on;return `<button class="check ${on?'done':''}" data-act="tick" data-id="${i}"><span class="box">${on?'✓':''}</span><span class="grow">${bi(it)}</span><span class="mute">${on?nameOf(k.by):''}</span></button>`}).join('')}`}
+  const ev=events(ymd(),addDays(ymd(),7));
+  return `<div class="card"><h3>${T('Coming up','Acara')}</h3>${ev.map(e=>`<div class="row" style="margin-top:8px"><span class="grow"><span class="mute">${e.date===ymd()?T('Today','Hari ini'):nice(e.date)} ${esc(e.time)}</span> <b>${bi(e.title)}</b></span></div>`).join('')||`<p class="mute">${T('No events','Tidak ada acara')}</p>`}</div>
+  <div class="tiles">${lists().map((l,i)=>{const [d,n]=progress({...l});return `<button class="tile" data-act="open" data-id="${l.id}" style="background:var(--c${i%4+1})"><b>${esc(half(l.title)[0])}</b>${esc(half(l.title)[1])}<br><span class="badge ${n&&d===n?'ok':''}">${d} / ${n}</span></button>`}).join('')}</div>`};
+
+V.learn=()=>{const ls=all('lesson').sort((a,b)=>a.title.localeCompare(b.title));
+  if(sub&&get('lesson',sub)){const l=get('lesson',sub),p=me&&get('learn',me+'_'+sub);
+    return `<button class="s" data-act="back">← ${T('Back','Kembali')}</button><h2 style="margin:12px 0">${bi(l.title)}</h2>
+    ${[l.en,lang==='ru'?l.ru||RU[l.en]:l.idn].filter(Boolean).map(x=>`<div class="card" style="white-space:pre-wrap">${esc(x)}</div>`).join('')}
+    ${p?`<span class="badge ok">✓ ${T('Passed','Lulus')}</span>`:l.q?`<button class="p" data-act="quiz">${T('Take the quiz','Kerjakan kuis')}</button>`:`<button class="p" data-act="read">${T('I have read it','Sudah dibaca')}</button>`}`}
+  return `<h2>${T('Learn','Belajar')}</h2>${ls.map(l=>`<div class="card row"><div class="grow"><b>${bi(l.title)}</b><div class="mute">${bi(l.cat||'')}</div></div>${me&&get('learn',me+'_'+l.id)?`<span class="badge ok">✓ ${T('Passed','Lulus')}</span>`:''}<button data-act="open" data-id="${l.id}">${T('Open','Buka')}</button></div>`).join('')}
+  ${me?'':`<p class="mute">${T('Sign in to see your progress','Masuk untuk melihat progres')}</p>`}`};
+
+const squares=()=>(get('config','bingo')?.items||[]).slice(0,8);
+const bingoAt=i=>get('bingo',ymd()+'_'+i);
+V.bingo=()=>{const s=squares(),cells=s.map((t,i)=>({t,i,on:bingoAt(i)?.on}));cells.splice(4,0,{free:true,on:true});
+  const win=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(l=>l.every(i=>cells[i]?.on));
+  return `<div class="row"><h2>${T('Hospitality Bingo','Hospitality Bingo')}</h2><span class="badge">${cells.filter(c=>c.on&&!c.free).length} / ${s.length}</span></div>
+  <div class="bingo">${cells.map(c=>c.free?'<button class="free" disabled>♥</button>':`<button class="${c.on?'done':''}" data-act="bingo" data-id="${c.i}">${c.on?'✓ ':''}${esc(half(c.t)[0])}<small>${esc(half(c.t)[1])}</small>${c.on?`<small>${nameOf(bingoAt(c.i).by)}</small>`:''}</button>`).join('')}</div>
+  ${win?`<div class="card" style="text-align:center"><h3>${T('BINGO!','BINGO!')} 🎉</h3></div>`:''}
+  ${P('One board for the whole team each day. Do it, then tap the square. Three in a row is bingo.','Satu papan untuk seluruh tim setiap hari. Lakukan, lalu ketuk kotaknya. Tiga sebaris berarti bingo.')}`};
+
+V.reviews=()=>{const w=monday(),month=ymd().slice(0,8)+'01',wk=reviews(w,addDays(w,6)),mo=reviews(month,ymd()),total=reviews('0000','9999');
+  const mine=all('review').filter(r=>r.by===me).sort((a,b)=>b.at-a.at).slice(0,7);
+  return `<div class="row"><h2>${T('Reviews','Ulasan')}</h2><button class="p" data-act="newReview">+ ${T('Add mine','Tambah ulasan')}</button></div>
+  <h3 style="margin-top:14px">${T('This week','Minggu ini')} <span class="mute">${nice(w)} – ${nice(addDays(w,6))}</span></h3>${board(w)}
+  <h3 style="margin-top:20px">🏆 ${T('Last week','Minggu lalu')}</h3>${board(addDays(w,-7))}
+  <div class="card scroll"><table><tr><th>${T('Name','Nama')}</th><th>${T('Week','Minggu')}</th><th>${T('Month','Bulan')}</th><th>${T('Total','Total')}</th></tr>${staff().map(s=>`<tr><td>${esc(s.name)}</td><td>${sum(wk,s.id)}</td><td>${sum(mo,s.id)}</td><td>${sum(total,s.id)}</td></tr>`).join('')}</table></div>
+  ${mine.length?`<h3>${T('My entries','Data saya')}</h3>${mine.map(reviewRow).join('')}`:''}`};
+function reviewRow(r){return `<div class="card row"><img class="ph" alt="review photo" data-photo="${r.id}" data-file="${esc(r.fileId||'')}" data-act="zoom" data-id="${r.id}"><div class="grow"><b>${nameOf(r.by)}</b> · ${r.count}<div class="mute">${nice(r.date)} ${r.rejected?`<span class="badge bad">${T('Rejected','Ditolak')}</span>`:''}</div></div>${isBoss()&&tab==='boss'?`<button class="s" data-act="reject" data-id="${r.id}">${r.rejected?T('Restore','Pulihkan'):T('Reject','Tolak')}</button>`:''}</div>`}
+
+V.problem=()=>{const p=all('problem').sort((a,b)=>(!!a.fixed)-(!!b.fixed)||b.at-a.at).slice(0,20);
+  return `<div class="row"><h2>${T('Problems','Masalah')}</h2><button class="p" data-act="newProblem">+ ${T('Report','Laporkan')}</button></div>
+  ${p.map(x=>`<div class="card row"><div class="grow">${esc(x.text)}<div class="mute">${nameOf(x.by)} · ${nice(ymd(new Date(x.at)))}</div></div><span class="badge ${x.fixed?'ok':'warn'}">${x.fixed?T('Fixed','Beres'):(lang==='both'?`${(lang==='ru'?'Open / Открыта':'Open / Terbuka')}`:lang==='ru'?'Открыта':'Open')}</span>${isBoss()&&!x.fixed?`<button class="s" data-act="toTask" data-id="${x.id}">${T('Make task','Jadikan tugas')}</button><button class="s" data-act="fix" data-id="${x.id}">✓ ${T('Fixed','Beres')}</button>`:''}</div>`).join('')||`<p class="mute">${T('No problems','Tidak ada masalah')}</p>`}`};
+
+let range=0;
+V.boss=()=>{if(!isBoss())return `<div class="card"><p>${T('Manager or director only','Khusus manajer atau direktur')}</p><button class="p" data-act="who">${T('Sign in','Masuk')}</button></div>`;
+  const from=addDays(monday(),-7*range),to=addDays(from,6),inW=ts=>{const d=ymd(new Date(ts));return d>=from&&d<=to};
+  const tasks=all('task'),open=tasks.filter(t=>!t.doneAt),done=tasks.filter(t=>t.doneAt&&inW(t.doneAt)),rv=reviews(from,to),ls=all('lesson'),ck=lists().map(progress),
+    ticks=all('tick').filter(t=>t.on&&t.date>=from&&t.date<=to),bg=all('bingo').filter(t=>t.on&&t.date>=from&&t.date<=to);
+  const entries=all('review').filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.at-a.at);
+  return `<div class="row"><h2>${T('Dashboard','Ringkasan')}</h2><select id="range" style="width:auto"><option value="0">${T('This week','Minggu ini')}</option><option value="1" ${range===1?'selected':''}>${T('Last week','Minggu lalu')}</option></select></div>
+  <div class="kpis" style="margin-top:10px">
+   <div class="kpi"><span class="mute">${T('Open tasks','Tugas terbuka')}</span><b>${open.length}</b></div>
+   <div class="kpi"><span class="mute">${T('Tasks done','Selesai')}</span><b>${done.length}</b></div>
+   <div class="kpi"><span class="mute">${T('Reviews','Ulasan')}</span><b>${rv.reduce((n,r)=>n+r.count,0)}</b></div>
+   <div class="kpi"><span class="mute">${T('Checklists today','Hari ini')}</span><b>${ck.reduce((n,c)=>n+c[0],0)}/${ck.reduce((n,c)=>n+c[1],0)}</b></div>
+   <div class="kpi"><span class="mute">${T('Open problems','Masalah')}</span><b>${all('problem').filter(p=>!p.fixed).length}</b></div></div>
+  <div class="card scroll"><h3>${T('By person','Per orang')}</h3><table><tr><th>${T('Name','Nama')}</th><th>${T('Tasks done','Tugas')}</th><th>${T('Waiting','Menunggu')}</th><th>${T('Reviews','Ulasan')}</th><th>${T('Checklist','Checklist')}</th><th>${T('Bingo','Bingo')}</th><th>${T('Training','Belajar')}</th></tr>
+  ${staff().map(s=>{const n=ls.filter(l=>get('learn',s.id+'_'+l.id)).length;return `<tr><td>${esc(s.name)}</td><td>${done.filter(t=>t.doneBy===s.id).length}</td><td>${open.filter(t=>t.assignee===s.id).length}</td><td>${sum(rv,s.id)}</td><td>${ticks.filter(t=>t.by===s.id).length}</td><td>${bg.filter(t=>t.by===s.id).length}</td><td><div class="bar"><i style="width:${ls.length?n/ls.length*100:0}%"></i></div><span class="mute">${n}/${ls.length}</span></td></tr>`}).join('')}</table></div>
+  <h3>${T('Check review photos','Cek foto ulasan')}</h3>${entries.map(reviewRow).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
+  <h3 style="margin-top:20px">${T('Manage','Kelola')}</h3>
+  <div class="card"><div class="row"><b>${T('Team','Tim')}</b><button class="s" data-act="editStaff" data-id="">+ ${T('Add','Tambah')}</button></div>${staff().map(s=>`<div class="row" style="margin-top:8px"><span>${esc(s.name)} <span class="badge">${roleName(s.role)}</span></span><button class="s" data-act="editStaff" data-id="${s.id}">${T('Edit','Ubah')}</button></div>`).join('')}</div>
+  <div class="card"><b>${T('Checklists','Daftar')}</b><div class="row" style="justify-content:flex-start;margin-top:8px">${lists().map(l=>`<button class="s" data-act="editList" data-id="${l.id}">${esc(half(l.title)[0])}</button>`).join('')}<button class="s" data-act="editBingo">${T('Bingo','Bingo')}</button></div></div>
+  <div class="card"><div class="row"><b>${T('Lessons','Materi')}</b><button class="s" data-act="editLesson" data-id="">+ ${T('Add','Tambah')}</button></div>${ls.map(l=>`<div class="row" style="margin-top:8px"><span class="grow">${bi(l.title)}</span><button class="s" data-act="editLesson" data-id="${l.id}">${T('Edit','Ubah')}</button></div>`).join('')}</div>
+  <div class="card"><div class="row"><b>${T('Events','Acara')}</b><button class="s" data-act="newEvent">+ ${T('Add','Tambah')}</button></div>${events(ymd(),'9999').map(e=>`<div class="row" style="margin-top:8px"><span class="grow">${nice(e.date)} ${esc(e.time)} · ${bi(e.title)}</span><button class="s" data-act="delEvent" data-id="${e.id}">${T('Remove','Hapus')}</button></div>`).join('')}</div>`};
+
+const TABS=()=>[['tasks',T('To do','Tugas')],['checks',T('Checklists','Daftar')],['learn',T('Learn','Belajar')],['bingo',T('Bingo','Bingo')],['reviews',T('Reviews','Ulasan')],['problem',T('Problem','Masalah')],['boss',T('Manager','Manajer')]];
+function render(){
+  const n=all('task').filter(t=>!t.doneAt).length;
+  $('#eyebrow').textContent=T('Front of house','Tim depan');$('#lang').value=lang;document.documentElement.lang='en';
+  $('#nav').innerHTML=TABS().map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${tab===k?'on':''}">${l}${k==='tasks'&&n?` (${n})`:''}</button>`).join('');
+  $('#who').textContent=user()?`${user().name} · ${T('Sign out','Keluar')}`:T('Sign in','Masuk');
+  $('#demo').innerHTML=cfg.url?'':`<div class="demo">${T('Demo: data stays on this device.','Demo: data hanya di perangkat ini.')} PIN: Manager 0000, Ayu 1111, Riski 2222, Dewi 3333.</div>`;
+  $('#view').innerHTML=V[tab]();
+  status();
+  document.querySelectorAll('img[data-photo]').forEach(async img=>{let d=await photoGet(img.dataset.photo);
+    if(!d&&img.dataset.file&&cfg.url){try{d='data:image/jpeg;base64,'+(await api({action:'getPhoto',fileId:img.dataset.file})).data;await photoSet(img.dataset.photo,d)}catch(e){}}
+    if(d)img.src=d});
+}
+
+const shrink=file=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();
+  i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.7))};
+  i.onerror=rej;i.src=u});
+const staffOptions=sel=>staff().map(s=>`<option value="${esc(s.id)}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('');
+const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+
+/* ---------- actions ---------- */
+const A={
+  tab:id=>{tab=id;sub=null;render();if(id==='boss'&&!isBoss())signIn()},
+  who:()=>{if(user()){me=null;render()}else signIn()},
+  close:()=>$('#dlg').close(), back:()=>{sub=null;render()}, open:id=>{sub=id;render()},
+  newTask:()=>need(()=>modal(`<h3>${T('New task','Tugas baru')}</h3><label>${T('What to do','Apa yang dikerjakan')}</label><input name="t" required maxlength="200"><label>${T('Assign (optional)','Untuk (opsional)')}</label><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions()}</select>`,
+    f=>{const t=f.get('t').trim();if(!t)return T('Write the task','Tulis tugasnya');put('task',uid(),{title:t,assignee:f.get('a'),by:me,createdAt:Date.now()})})),
+  doneTask:id=>need(()=>{const t=get('task',id);if(!t||t.doneAt)return;modal(`<h3>${T('Done?','Selesai?')}</h3><p>${bi(t.title)}</p><p class="mute">${T('Recorded for','Dicatat untuk')}: <b>${nameOf(me)}</b></p>`,()=>{put('task',id,{...t,doneBy:me,doneAt:Date.now()})})}),
+  tick:i=>need(()=>{const k=`${ymd()}_${sub}_${i}`,c=get('tick',k);
+    if(c?.on&&c.by!==me&&!isBoss())return modal(`<h3>${T('Marked by','Ditandai oleh')} ${nameOf(c.by)}</h3>${P('Only they or a manager can undo it.','Hanya dia atau manajer yang bisa membatalkan.')}`);
+    put('tick',k,{on:!c?.on,by:me,date:ymd()})}),
+  bingo:i=>need(()=>{const k=ymd()+'_'+i,c=bingoAt(i);if(c?.on&&c.by!==me&&!isBoss())return;put('bingo',k,{on:!c?.on,by:me,date:ymd()})}),
+  read:()=>need(()=>put('learn',me+'_'+sub,{at:Date.now()})),
+  quiz:()=>need(()=>{const l=get('lesson',sub),id=sub,opts=l.a.map((t,i)=>({t,i})).sort(()=>Math.random()-.5);
+    modal(`<h3>${bi(l.q)}</h3>${opts.map(o=>`<label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px"><input type="radio" name="a" value="${o.i}" required style="width:20px;min-height:20px">${bi(o.t)}</label>`).join('')}`,
+    f=>{if(f.get('a')!=='0')return T('Not yet, read again','Belum tepat, baca lagi');put('learn',me+'_'+id,{at:Date.now()})})}),
+  newReview:()=>need(()=>modal(`<h3>${T('My reviews','Ulasan saya')}</h3><p class="mute">${nameOf(me)}</p><label>${T('Date','Tanggal')}</label><input type="date" name="d" value="${ymd()}" min="${addDays(ymd(),-1)}" max="${ymd()}" required><label>${T('How many','Berapa')}</label><input type="number" name="n" min="1" max="50" required><label>${T('Photo (required)','Foto (wajib)')}</label><input type="file" name="p" accept="image/*" required>`,
+    async f=>{let data;try{data=await shrink(f.get('p'))}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}
+      const id=uid();await photoSet(id,data);put('review',id,{by:me,date:f.get('d'),count:parseInt(f.get('n'),10),at:Date.now()})})),
+  zoom:async id=>{const d=await photoGet(id);if(d)modal(`<img src="${d}" alt="review photo" style="max-width:100%;border-radius:12px">`)},
+  reject:id=>{const r=get('review',id);put('review',id,{...r,rejected:!r.rejected})},
+  newProblem:()=>need(()=>modal(`<h3>${T('Report a problem','Laporkan masalah')}</h3><textarea name="t" required maxlength="500"></textarea>`,f=>{put('problem',uid(),{text:f.get('t'),by:me,at:Date.now()})})),
+  fix:id=>{put('problem',id,{...get('problem',id),fixed:true})},
+  toTask:id=>{const p=get('problem',id);put('task','pr_'+id,{title:p.text,assignee:'',by:me,createdAt:Date.now()});tab='tasks';render()},
+  editStaff:id=>{const s=id?get('staff',id):{name:'',pin:'',role:'staff'};
+    modal(`<h3>${T('Team member','Anggota tim')}</h3><label>${T('Name','Nama')}</label><input name="n" required value="${esc(s.name)}"><label>PIN (4–8)</label><input name="p" required pattern="[0-9]{4,8}" inputmode="numeric" value="${esc(s.pin)}"><label>${T('Role','Peran')}</label><select name="r"><option value="staff">${roleName('staff')}</option><option value="manager" ${s.role==='manager'?'selected':''}>${roleName('manager')}</option></select>${id?`<label>Status</label><select name="x"><option value="1">${T('Works here','Aktif')}</option><option value="0">${T('Left','Keluar')}</option></select>`:''}`,
+    f=>{const active=f.get('x')!=='0',role=f.get('r');
+      if(s.role==='manager'&&(role!=='manager'||!active)&&staff().filter(x=>x.role==='manager').length<2)return T('Keep at least one manager','Minimal satu manajer');
+      put('staff',id||uid(),{name:f.get('n').trim(),pin:f.get('p'),role,active})})},
+  editList:id=>{const l=get('list',id);modal(`<h3>${bi(l.title)}</h3>${P('One item per line: English | Indonesian | Russian. Edit in the morning: today\'s ticks follow line order.','Satu baris satu item: Inggris | Indonesia | Rusia. Ubah di pagi hari: centang hari ini mengikuti urutan baris.')}<textarea name="i" style="min-height:220px">${esc(l.items.join('\n'))}</textarea>`,f=>{put('list',id,{...l,items:lines(f.get('i'))})})},
+  editBingo:()=>{modal(`<h3>Bingo</h3>${P('8 lines: English | Indonesian | Russian','8 baris: Inggris | Indonesia | Rusia')}<textarea name="i" style="min-height:220px">${esc(squares().join('\n'))}</textarea>`,f=>{const i=lines(f.get('i'));if(i.length!==8)return T('Need exactly 8 lines','Harus 8 baris');put('config','bingo',{items:i})})},
+  editLesson:id=>{const l=id?get('lesson',id):{title:'',cat:'',en:'',idn:'',q:'',a:['','','']};
+    modal(`<h3>${T('Lesson','Materi')}</h3><label>${T('Title: EN | ID | RU','Judul: EN | ID | RU')}</label><input name="title" required value="${esc(l.title)}"><label>${T('Category','Kategori')}</label><input name="cat" value="${esc(l.cat)}"><label>${T('Text (English)','Teks (Inggris)')}</label><textarea name="en" required>${esc(l.en)}</textarea><label>${T('Text (Indonesian)','Teks (Indonesia)')}</label><textarea name="idn" required>${esc(l.idn)}</textarea><label>${T('Text (Russian, optional)','Teks (Rusia, opsional)')}</label><textarea name="ru">${esc(l.ru||RU[l.en]||'')}</textarea><label>${T('Quiz question (optional): EN | ID | RU','Pertanyaan kuis (opsional): EN | ID | RU')}</label><input name="q" value="${esc(l.q)}"><label>${T('Correct answer','Jawaban benar')}</label><input name="a0" value="${esc(l.a?.[0])}"><label>${T('Wrong','Salah')}</label><input name="a1" value="${esc(l.a?.[1])}"><label>${T('Wrong','Salah')}</label><input name="a2" value="${esc(l.a?.[2])}">`,
+    f=>{const q=f.get('q').trim(),a=[0,1,2].map(i=>f.get('a'+i).trim()).filter(Boolean);
+      if(q&&(!f.get('a0').trim()||a.length<2))return T('Quiz needs a correct and a wrong answer','Kuis perlu jawaban benar dan salah');
+      put('lesson',id||uid(),{title:f.get('title'),cat:f.get('cat'),en:f.get('en'),idn:f.get('idn'),ru:f.get('ru').trim(),q,a})})},
+  newEvent:()=>modal(`<h3>${T('Event','Acara')}</h3><label>${T('Date','Tanggal')}</label><input type="date" name="d" required value="${ymd()}"><label>${T('Time','Jam')}</label><input type="time" name="h"><label>${T('Name','Nama')}</label><input name="t" required>`,f=>{put('event',uid(),{date:f.get('d'),time:f.get('h'),title:f.get('t')})}),
+  delEvent:id=>del('event',id),
+  settings:()=>modal(`<h3>${T('Connection','Koneksi')}</h3>${P('Google Apps Script URL and access key. Empty = demo on this device.','URL Google Apps Script dan kunci akses. Kosong = demo di perangkat ini.')}<label>URL (…/exec)</label><input name="u" value="${esc(cfg.url)}"><label>${T('Key','Kunci')}</label><input name="k" type="password" value="${esc(cfg.key)}">`,
+    async f=>{const url=f.get('u').trim(),key=f.get('k').trim(),old=cfg;
+      if(url===old.url&&key===old.key)return;
+      if(old.url&&Object.keys(outbox).length)return T('Unsaved data. Wait for “Saved” first','Tunggu tersimpan');
+      if(url&&!/^https:\/\/script\.google\.com\//.test(url))return T('Use a script.google.com address','Gunakan alamat script.google.com');
+      let got={records:[],seq:0};
+      if(url){cfg={url,key};try{got=await api({action:'sync',since:0,changes:[]})}catch(e){cfg=old;return T('No connection:','Tidak terhubung:')+' '+e.message}}
+      cfg={url,key};LS.set('ft_cfg',cfg);R={};outbox={};since=got.seq;me=null;
+      got.records.forEach(r=>R[r.t+':'+r.id]=r);
+      if(!got.records.length)seed(!url);
+      save();render();sync()})
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el)A[el.dataset.act]?.(el.dataset.id)});
+document.addEventListener('change',e=>{if(e.target.id==='lang'){lang=e.target.value;LS.set('ft_lang',lang);render()}if(e.target.id==='range'){range=+e.target.value;render()}});
+
+/* ---------- starter content (edit in Manager) ---------- */
+function seed(demo){
+  const p=(t,id,d)=>put(t,id,d,{quiet:true,u:1});
+  p('staff','boss',{name:'Manager',pin:'0000',role:'manager'});
+  [['opening','Opening | Buka',['Turn on coffee machine and grinder | Nyalakan mesin kopi dan grinder','Check milk and dates | Cek susu dan tanggalnya','Wipe tables and chairs | Lap meja dan kursi','Check toilet: soap, paper | Cek toilet: sabun, tisu','Count cash float | Hitung uang modal']],
+   ['mid','Mid shift | Tengah hari',['Restock cups, lids, straws | Isi ulang gelas, tutup, sedotan','Clean milk station | Bersihkan area susu','Check toilet | Cek toilet','Hand over tasks to 2nd shift | Serah terima ke shift 2']],
+   ['closing','Closing | Tutup',['Clean coffee machine | Bersihkan mesin kopi','Put milk in fridge | Simpan susu di kulkas','Take out trash | Buang sampah','Close cash report | Tutup laporan kas','Turn off tablet and lights | Matikan tablet dan lampu']],
+   ['tidy','Tidy | Rapikan',['Arrange menus | Rapikan menu','Clean display window | Bersihkan etalase','Water plants | Siram tanaman']]
+  ].forEach(([id,title,items],order)=>p('list',id,{title,items,order}));
+  p('config','bingo',{items:['Greet within 10 seconds | Sapa dalam 10 detik','Use the guest’s name | Sebut nama tamu','Ask how the drink tastes | Tanya rasa minumannya','Walk around the tables | Keliling meja','Recommend your favourite | Rekomendasikan favoritmu','Offer time to decide | Beri waktu memilih','Invite them back | Ajak datang lagi','Ask for a review | Minta ulasan']});
+  p('lesson','greet',{title:'Greeting a guest | Menyapa tamu',cat:'Service',en:'Look up, smile and say hello within 10 seconds, even if you are busy.\nIf you cannot serve yet, say: "I will be with you in a moment."',idn:'Lihat tamu, senyum, dan sapa dalam 10 detik, walaupun sedang sibuk.\nKalau belum bisa melayani, katakan: "Sebentar ya, saya segera ke sana."',q:'You are busy and a guest comes in. What do you do? | Kamu sibuk dan tamu datang. Apa yang dilakukan?',a:['Greet and say you will be right there | Sapa dan bilang segera datang','Finish your work first | Selesaikan pekerjaan dulu','Wait until the guest calls | Tunggu sampai dipanggil']});
+  p('lesson','complaint',{title:'Handling a complaint | Menangani keluhan',cat:'Service',en:'Listen without interrupting. Apologise. Offer a fix (remake or replace). Tell the manager.',idn:'Dengarkan tanpa memotong. Minta maaf. Tawarkan solusi (buat ulang atau ganti). Beri tahu manajer.',q:'The drink is wrong. What is first? | Minuman salah. Apa yang pertama?',a:['Listen and apologise | Dengarkan dan minta maaf','Explain it is the barista’s mistake | Bilang itu salah barista','Offer a discount at once | Langsung beri diskon']});
+  p('lesson','latte',{title:'Latte (sample recipe) | Latte (contoh resep)',cat:'Recipes',en:'SAMPLE: replace with your recipe.\n1. Espresso 1 shot.\n2. Steam milk to 60–65 °C.\n3. Pour with a thin layer of foam.',idn:'CONTOH: ganti dengan resepmu.\n1. Espresso 1 shot.\n2. Panaskan susu 60–65 °C.\n3. Tuang dengan lapisan busa tipis.',q:'',a:[]});
+  if(!demo)return;
+  [['ayu','Ayu','1111'],['riski','Riski','2222'],['dewi','Dewi','3333']].forEach(([id,name,pin])=>p('staff',id,{name,pin,role:'staff'}));
+  const now=Date.now();
+  p('task','t1',{title:'Fix the wobbly table by the window',assignee:'',createdAt:now-3*864e5});
+  p('task','t2',{title:'Print new table numbers',assignee:'ayu',createdAt:now-864e5});
+  p('task','t3',{title:'Refill napkin holders',assignee:'',createdAt:now});
+  p('event','e1',{date:ymd(),time:'17:00',title:'Birthday table, 8 guests'});
+  [['ayu',4],['riski',6],['dewi',3]].forEach(([by,count],i)=>p('review','demo'+i,{by,count,date:addDays(monday(),-3),at:now-i}));
+}
+if(!Object.keys(R).length&&!cfg.url)seed(true);
+render();sync();
+setInterval(sync,30000);
+window.addEventListener('online',sync);
+</script>
+</body>
+</html>
