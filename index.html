@@ -29,6 +29,9 @@ header h1{font-size:34px;font-weight:500;line-height:1.1;white-space:nowrap}
 @media(max-width:520px){.wide{display:none}.narrow{display:inline}header h1{font-size:28px}}
 #motto{grid-area:motto;text-align:center;text-wrap:balance}
 #motto p{margin:0}
+.lang{display:flex;gap:2px;background:var(--accs);border-radius:99px;padding:2px}
+.lang button{border:0;background:none;border-radius:99px;min-height:28px;padding:2px 10px;font-size:12px;font-weight:600}
+.lang button.on{background:linear-gradient(#3b7f79,#316a65);color:#fff}
 #motto .serif{font-weight:400;font-size:18px;line-height:1.45}
 #motto .mute{margin-top:6px}
 @media(min-width:760px){header{grid-template-columns:auto 1fr auto;grid-template-areas:"brand motto actions";gap:28px}#motto .serif{font-size:19px}}
@@ -93,8 +96,8 @@ body.scrolls .wrap{padding-right:38px}
 <div class="wrap">
   <header>
     <div class="brand"><div class="eyebrow" id="eyebrow"></div><h1 id="h1">Cafe TEAM</h1></div>
-    <div id="motto"><p class="serif">Hospitality is the ability to make someone <em>feel comfortable</em> in an unfamiliar environment.</p><p class="mute">Гостеприимство — это умение сделать так, чтобы человеку было комфортно в незнакомой обстановке.</p></div>
-    <div class="actions"><div class="row"><button class="s" id="bell" data-act="bell" aria-label="Notifications" hidden></button><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div><span class="mute" id="sync"></span></div>
+    <div id="motto"><p class="serif" data-l="en">Hospitality is the ability to make someone <em>feel comfortable</em> in an unfamiliar environment.</p><p class="serif" data-l="ru" hidden>Гостеприимство — это умение сделать так, чтобы человеку было <em>комфортно</em> в незнакомой обстановке.</p></div>
+    <div class="actions"><div class="row"><button class="s" id="bell" data-act="bell" aria-label="Notifications" hidden></button><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div><div class="row"><span class="mute" id="sync"></span><div class="lang" role="group" aria-label="Language"><button type="button" data-act="lang" data-id="en">EN</button><button type="button" data-act="lang" data-id="ru">RU</button></div></div></div>
   </header>
   <div id="demo"></div>
   <nav id="nav"></nav>
@@ -131,9 +134,9 @@ Object.assign(RU,{"Created":"Создана","Deadline":"Дедлайн","Overdu
 "My tasks":"Мои задачи","No tasks assigned to you":"Назначенных вам задач нет","Send report":"Отправить отчёт","Send again":"Отправить ещё раз","Report sent":"Отчёт отправлен",
 "Take photo first for":"Сначала приложите фото","Not done":"Не выполнено","Done":"Готово","Add item":"Добавить пункт","Item":"Пункт","Photo":"Фото","Checklist reports":"Отчёты чек-листов",
 "Tick the box if a photo is required. Clear a line to delete it.":"Поставьте галочку, если нужно фото. Чтобы удалить пункт, сотрите строку."});
-const second=en=>RU[en];
-const T=en=>pair(en,second(en));
-const P=en=>[en,second(en)||en].map(x=>`<p class="mute">${x}</p>`).join('');
+let lang=LS.get('ft_lang','en')==='ru'?'ru':'en';
+const T=en=>lang==='ru'&&RU[en]||en;
+const P=en=>`<p class="mute">${T(en)}</p>`;
 const roleName=r=>r==='owner'?T('Owner','Pemilik'):r==='manager'?T('Manager','Manajer'):T('staff','staf');
 
 /* ---------- sync with Google Apps Script ---------- */
@@ -186,12 +189,12 @@ const cyr=x=>/[\u0400-\u04FF]/.test(x);
 /* "English | Russian"; older entries may still carry an Indonesian part, which is skipped */
 const half=s=>{const [a,...rest]=String(s??'').split('|').map(x=>x.trim());return [a,rest.find(cyr)||RU[a]||'']};
 const enru=s=>half(s).filter(Boolean).join(' | ');
-const tx=s=>pair(...half(s));
+const tx=s=>{const [a,b]=half(s);return lang==='ru'&&b||a};
 const bi=s=>esc(tx(s));
 const ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
 const monday=(s=ymd())=>addDays(s,-((new Date(s+'T12:00').getDay()+6)%7));
-const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const nice=s=>new Date(s+'T12:00').toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'short'});
 const stamp=ms=>`${nice(ymd(new Date(ms)))} ${new Date(ms).toTimeString().slice(0,5)}`;
 const late=t=>!!t.deadline&&(t.doneAt?ymd(new Date(t.doneAt)):ymd())>t.deadline;
 const mine=()=>tasks().filter(t=>!t.doneAt&&t.assignee===me).sort((a,b)=>(a.deadline||'9').localeCompare(b.deadline||'9'));
@@ -230,7 +233,7 @@ function board(from){const l=leaders(from).filter(x=>x.n>0);
 const V={};
 const delBtn=id=>isBoss()?`<button class="s" data-act="delTask" data-id="${esc(id)}">🗑 ${T('Delete','Hapus')}</button>`:'';
 let showDone=false;
-const dates=t=>[['Created','Deadline'],[RU.Created,RU.Deadline]].map(([c,d])=>`<div>${c}: ${stamp(t.createdAt)}${t.deadline?` · ${d}: <b>${nice(t.deadline)}</b>`:''}</div>`).join('');
+const dates=t=>`<div>${T('Created')}: ${stamp(t.createdAt)}${t.deadline?` · ${T('Deadline')}: <b>${nice(t.deadline)}</b>`:''}</div>`;
 V.tasks=()=>{const t=tasks(),open=t.filter(x=>!x.doneAt).sort((a,b)=>late(b)-late(a)||(b.assignee===me)-(a.assignee===me)||(a.deadline||'9').localeCompare(b.deadline||'9')||a.createdAt-b.createdAt),
   done=t.filter(x=>x.doneAt).sort((a,b)=>b.doneAt-a.doneAt);
   return `<div class="row"><h2>${T('To do','Tugas')}</h2><button class="p" data-act="newTask">+ ${T('New task','Tugas baru')}</button></div>
@@ -252,12 +255,12 @@ V.checks=()=>{
     <button class="p" style="width:100%;margin-top:10px" data-act="sendReport">${r?T('Send again'):T('Send report')}</button>`}
   const ev=events(ymd(),addDays(ymd(),7));
   return `<div class="card"><h3>${T('Coming up','Acara')}</h3>${ev.map(e=>`<div class="row" style="margin-top:8px"><span class="grow"><span class="mute">${e.date===ymd()?T('Today','Hari ini'):nice(e.date)} ${esc(e.time)}</span> <b>${bi(e.title)}</b></span></div>`).join('')||`<p class="mute">${T('No events','Tidak ada acara')}</p>`}</div>
-  <div class="tiles">${lists().map((l,i)=>{const [d,n]=progress({...l});return `<button class="tile" data-act="open" data-id="${l.id}" style="background:var(--c${i%4+1})"><b>${esc(half(l.title)[0])}</b>${esc(half(l.title)[1])}<br><span class="badge ${n&&d===n?'ok':''}">${d} / ${n}</span>${report(l.id)?` <span class="badge ok">✓ ${T('Report sent')}</span>`:''}</button>`}).join('')}</div>`};
+  <div class="tiles">${lists().map((l,i)=>{const [d,n]=progress({...l});return `<button class="tile" data-act="open" data-id="${l.id}" style="background:var(--c${i%4+1})"><b>${bi(l.title)}</b><br><span class="badge ${n&&d===n?'ok':''}">${d} / ${n}</span>${report(l.id)?` <span class="badge ok">✓ ${T('Report sent')}</span>`:''}</button>`}).join('')}</div>`};
 
 V.learn=()=>{const ls=all('lesson').sort((a,b)=>a.title.localeCompare(b.title));
   if(sub&&get('lesson',sub)){const l=get('lesson',sub),p=me&&get('learn',me+'_'+sub);
     return `<button class="s" data-act="back">← ${T('Back','Kembali')}</button><h2 style="margin:12px 0">${bi(l.title)}</h2>
-    ${[l.en,l.ru||RU[l.en]].filter(Boolean).map(x=>`<div class="card" style="white-space:pre-wrap">${esc(x)}</div>`).join('')}
+    ${[lang==='ru'&&(l.ru||RU[l.en])||l.en].map(x=>`<div class="card" style="white-space:pre-wrap">${esc(x)}</div>`).join('')}
     ${p?`<span class="badge ok">✓ ${T('Passed','Lulus')}</span>`:l.q?`<button class="p" data-act="quiz">${T('Take the quiz','Kerjakan kuis')}</button>`:`<button class="p" data-act="read">${T('I have read it','Sudah dibaca')}</button>`}`}
   return `<h2>${T('Learn','Belajar')}</h2>${ls.map(l=>`<div class="card row"><div class="grow"><b>${bi(l.title)}</b><div class="mute">${bi(l.cat||'')}</div></div>${me&&get('learn',me+'_'+l.id)?`<span class="badge ok">✓ ${T('Passed','Lulus')}</span>`:''}<button data-act="open" data-id="${l.id}">${T('Open','Buka')}</button></div>`).join('')}
   ${me?'':`<p class="mute">${T('Sign in to see your progress','Masuk untuk melihat progres')}</p>`}`};
@@ -267,7 +270,7 @@ const bingoAt=i=>get('bingo',ymd()+'_'+i);
 V.bingo=()=>{const s=squares(),cells=s.map((t,i)=>({t,i,on:bingoAt(i)?.on}));cells.splice(4,0,{free:true,on:true});
   const win=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(l=>l.every(i=>cells[i]?.on));
   return `<div class="row"><h2>${T('Hospitality Bingo','Hospitality Bingo')}</h2><span class="badge">${cells.filter(c=>c.on&&!c.free).length} / ${s.length}</span></div>
-  <div class="bingo">${cells.map(c=>c.free?'<button class="free" disabled>♥</button>':`<button class="${c.on?'done':''}" data-act="bingo" data-id="${c.i}">${c.on?'✓ ':''}${esc(half(c.t)[0])}<small>${esc(half(c.t)[1])}</small>${c.on?`<small>${nameOf(bingoAt(c.i).by)}</small>`:''}</button>`).join('')}</div>
+  <div class="bingo">${cells.map(c=>c.free?'<button class="free" disabled>♥</button>':`<button class="${c.on?'done':''}" data-act="bingo" data-id="${c.i}">${c.on?'✓ ':''}${bi(c.t)}${c.on?`<small>${nameOf(bingoAt(c.i).by)}</small>`:''}</button>`).join('')}</div>
   ${win?`<div class="card" style="text-align:center"><h3>${T('BINGO!','BINGO!')} 🎉</h3></div>`:''}
   ${P('One board for the whole team each day. Do it, then tap the square. Three in a row is bingo.','Satu papan untuk seluruh tim setiap hari. Lakukan, lalu ketuk kotaknya. Tiga sebaris berarti bingo.')}`};
 
@@ -283,7 +286,7 @@ function reviewRow(r){return `<div class="card row"><img class="ph" alt="review 
 
 V.problem=()=>{const p=all('problem').sort((a,b)=>(!!a.fixed)-(!!b.fixed)||b.at-a.at).slice(0,20);
   return `<div class="row"><h2>${T('Problems','Masalah')}</h2><button class="p" data-act="newProblem">+ ${T('Report','Laporkan')}</button></div>
-  ${p.map(x=>`<div class="card row"><div class="grow">${esc(x.text)}<div class="mute">${nameOf(x.by)} · ${nice(ymd(new Date(x.at)))}</div></div><span class="badge ${x.fixed?'ok':'warn'}">${x.fixed?T('Fixed','Beres'):'Open / Открыта'}</span>${isBoss()&&!x.fixed?`<button class="s" data-act="toTask" data-id="${x.id}">${T('Make task','Jadikan tugas')}</button><button class="s" data-act="fix" data-id="${x.id}">✓ ${T('Fixed','Beres')}</button>`:''}</div>`).join('')||`<p class="mute">${T('No problems','Tidak ada masalah')}</p>`}`};
+  ${p.map(x=>`<div class="card row"><div class="grow">${esc(x.text)}<div class="mute">${nameOf(x.by)} · ${nice(ymd(new Date(x.at)))}</div></div><span class="badge ${x.fixed?'ok':'warn'}">${x.fixed?T('Fixed','Beres'):lang==='ru'?'Открыта':'Open'}</span>${isBoss()&&!x.fixed?`<button class="s" data-act="toTask" data-id="${x.id}">${T('Make task','Jadikan tugas')}</button><button class="s" data-act="fix" data-id="${x.id}">✓ ${T('Fixed','Beres')}</button>`:''}</div>`).join('')||`<p class="mute">${T('No problems','Tidak ada masalah')}</p>`}`};
 
 let range=0;
 V.boss=()=>{if(!isBoss())return `<div class="card"><p>${T('Manager or director only','Khusus manajer atau direktur')}</p><button class="p" data-act="who">${T('Sign in','Masuk')}</button></div>`;
@@ -301,20 +304,22 @@ V.boss=()=>{if(!isBoss())return `<div class="card"><p>${T('Manager or director o
   <div class="card scroll"><h3>${T('By person','Per orang')}</h3><table><tr><th>${T('Name','Nama')}</th><th>${T('Tasks done','Tugas')}</th><th>${T('Waiting','Menunggu')}</th><th>${T('Reviews','Ulasan')}</th><th>${T('Checklist','Checklist')}</th><th>${T('Bingo','Bingo')}</th><th>${T('Training','Belajar')}</th></tr>
   ${staff().map(s=>{const n=ls.filter(l=>get('learn',s.id+'_'+l.id)).length;return `<tr><td>${esc(s.name)}<div class="mute">${esc(s.position||'')}</div></td><td>${done.filter(t=>t.doneBy===s.id).length}</td><td>${open.filter(t=>t.assignee===s.id).length}</td><td>${sum(rv,s.id)}</td><td>${ticks.filter(t=>t.by===s.id).length}</td><td>${bg.filter(t=>t.by===s.id).length}</td><td><div class="bar"><i style="width:${ls.length?n/ls.length*100:0}%"></i></div><span class="mute">${n}/${ls.length}</span></td></tr>`}).join('')}</table></div>
   <div class="card"><b>${T('Deleted tasks','Tugas terhapus')} (${gone.length})</b>${gone.map(t=>`<div class="row" style="margin-top:8px"><div class="grow">${bi(t.title)}<div class="mute">🗑 ${nameOf(t.deletedBy)} · ${nice(ymd(new Date(t.deletedAt)))}</div></div><button class="s" data-act="restoreTask" data-id="${esc(t.id)}">${T('Restore','Pulihkan')}</button></div>`).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}</div>
-  <h3>${T('Checklist reports')}</h3>${all('report').filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.at-a.at).map(r=>`<div class="card"><b>${bi(r.title)}</b> · ${r.items.filter(x=>x.on).length}/${r.items.length}<div class="mute">${nameOf(r.by)} · ${stamp(r.at)}</div>${r.items.filter(x=>!x.on).map(x=>`<div class="mute">✗ ${bi(x.text)}</div>`).join('')}<div class="row" style="justify-content:flex-start">${r.items.filter(x=>x.photo).map(x=>thumb(x.photo,x.file,half(x.text).filter(Boolean)[0])).join('')}</div></div>`).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
+  <h3>${T('Checklist reports')}</h3>${all('report').filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.at-a.at).map(r=>`<div class="card"><b>${bi(r.title)}</b> · ${r.items.filter(x=>x.on).length}/${r.items.length}<div class="mute">${nameOf(r.by)} · ${stamp(r.at)}</div>${r.items.filter(x=>!x.on).map(x=>`<div class="mute">✗ ${bi(x.text)}</div>`).join('')}<div class="row" style="justify-content:flex-start">${r.items.filter(x=>x.photo).map(x=>thumb(x.photo,x.file,tx(x.text))).join('')}</div></div>`).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
   <h3>${T('Check review photos','Cek foto ulasan')}</h3>${entries.map(reviewRow).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
   <h3 style="margin-top:20px">${T('Manage','Kelola')}</h3>
   <div class="card"><div class="row"><b>${T('Team','Tim')}</b><button class="s" data-act="editStaff" data-id="">+ ${T('Add','Tambah')}</button></div>${staff().map(s=>`<div class="row" style="margin-top:8px"><span>${esc(s.name)} <span class="mute">${esc(s.position||'')}</span> <span class="badge">${roleName(s.role)}</span></span>${s.role!=='owner'||isOwner()?`<button class="s" data-act="editStaff" data-id="${s.id}">${T('Edit','Ubah')}</button>`:''}</div>`).join('')}</div>
-  <div class="card"><b>${T('Checklists','Daftar')}</b><div class="row" style="justify-content:flex-start;margin-top:8px">${lists().map(l=>`<button class="s" data-act="editList" data-id="${l.id}">${esc(half(l.title)[0])}</button>`).join('')}<button class="s" data-act="editBingo">${T('Bingo','Bingo')}</button></div></div>
+  <div class="card"><b>${T('Checklists','Daftar')}</b><div class="row" style="justify-content:flex-start;margin-top:8px">${lists().map(l=>`<button class="s" data-act="editList" data-id="${l.id}">${bi(l.title)}</button>`).join('')}<button class="s" data-act="editBingo">${T('Bingo','Bingo')}</button></div></div>
   <div class="card"><div class="row"><b>${T('Lessons','Materi')}</b><button class="s" data-act="editLesson" data-id="">+ ${T('Add','Tambah')}</button></div>${ls.map(l=>`<div class="row" style="margin-top:8px"><span class="grow">${bi(l.title)}</span><button class="s" data-act="editLesson" data-id="${l.id}">${T('Edit','Ubah')}</button></div>`).join('')}</div>
   <div class="card"><div class="row"><b>${T('Events','Acara')}</b><button class="s" data-act="newEvent">+ ${T('Add','Tambah')}</button></div>${events(ymd(),'9999').map(e=>`<div class="row" style="margin-top:8px"><span class="grow">${nice(e.date)} ${esc(e.time)} · ${bi(e.title)}</span><button class="s" data-act="delEvent" data-id="${e.id}">${T('Remove','Hapus')}</button></div>`).join('')}</div>`};
 
 const TABS=()=>[['tasks',T('To do','Tugas')],['checks',T('Checklists','Daftar')],['learn',T('Learn','Belajar')],['bingo',T('Bingo','Bingo')],['reviews',T('Reviews','Ulasan')],['problem',T('Problem','Masalah')],['boss',T('Manager','Manajer')]];
 function render(){
   const n=tasks().filter(t=>!t.doneAt).length;
-  $('#eyebrow').textContent=T('Front of house','Tim depan');document.documentElement.lang='en';
+  $('#eyebrow').textContent=T('Front of house','Tim depan');document.documentElement.lang=lang;
+  document.querySelectorAll('#motto [data-l]').forEach(p=>p.hidden=p.dataset.l!==lang);
+  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.id===lang);b.setAttribute('aria-pressed',b.dataset.id===lang)});
   $('#nav').innerHTML=TABS().map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${tab===k?'on':''}">${l}${k==='tasks'&&n?` (${n})`:''}</button>`).join('');
-  $('#who').innerHTML=user()?`${esc(user().name)}<span class="wide"> · ${T('Sign out','Keluar')}</span><span class="narrow"> ⎋</span>`:`<span class="wide">${T('Sign in','Masuk')}</span><span class="narrow">Войти</span>`;
+  $('#who').innerHTML=user()?`${esc(user().name)}<span class="wide"> · ${T('Sign out','Keluar')}</span><span class="narrow"> ⎋</span>`:`<span class="wide">${T('Sign in','Masuk')}</span><span class="narrow">${T('Sign in')}</span>`;
   $('#demo').innerHTML=cfg.url?'':`<div class="demo">${T('Demo: data stays on this device.','Demo: data hanya di perangkat ini.')}</div>`;
   $('#view').innerHTML=V[tab]();bellState();autoBell();
   status();
@@ -356,7 +361,7 @@ const A={
   tab:id=>{tab=id;sub=null;render();if(id==='boss'&&!isBoss())signIn()},
   who:()=>{if(user()){me=null;render()}else signIn()},
   close:()=>$('#dlg').close(), back:()=>{sub=null;render()}, open:id=>{sub=id;render()},
-  newTask:()=>need(()=>modal(`<h3>${T('New task','Tugas baru')}</h3><label>${T('What to do','Apa yang dikerjakan')}</label><input name="t" required maxlength="200" placeholder="In English / На английском"><label>${T('Deadline')}</label><input type="date" name="dl" required value="${ymd()}" min="${ymd()}"><label>${T('Assign (optional)','Untuk (opsional)')}</label><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions()}</select><label>${T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" name="need" style="width:20px;min-height:20px">${T('Photo required to complete','Wajib foto saat selesai')}</label>`,
+  newTask:()=>need(()=>modal(`<h3>${T('New task','Tugas baru')}</h3><label>${T('What to do','Apa yang dikerjakan')}</label><input name="t" required maxlength="200" placeholder="${lang==='ru'?'На английском':'In English'}"><label>${T('Deadline')}</label><input type="date" name="dl" required value="${ymd()}" min="${ymd()}"><label>${T('Assign (optional)','Untuk (opsional)')}</label><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions()}</select><label>${T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" name="need" style="width:20px;min-height:20px">${T('Photo required to complete','Wajib foto saat selesai')}</label>`,
     async f=>{const t=f.get('t').trim();if(!t)return T('Write the task','Tulis tugasnya');
       let ref='';const file=f.get('p');
       if(file&&file.size){let data;try{data=await shrink(file)}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}ref=uid();await photoSet(ref,data)}
@@ -369,6 +374,7 @@ const A={
     modal(`<h3>${T('Deadline')}</h3><p>${bi(t.title)}</p><input type="date" name="dl" value="${esc(t.deadline||ymd())}" required>`,f=>{if(isBoss())put('task',id,{...get('task',id),deadline:f.get('dl')})})}),
   showDone:()=>{showDone=!showDone;render()},
   bell:()=>showBell(),
+  lang:v=>{lang=v;LS.set('ft_lang',v);render()},
   addRow:()=>{const box=$('#rows'),n=box.children.length;box.insertAdjacentHTML('beforeend',itemRow('',false,n));box.lastElementChild.querySelector('input').focus()},
   restoreTask:id=>{if(!isBoss())return;const {deletedAt,deletedBy,...t}=get('task',id);put('task',id,t)},
   doneTask:id=>need(()=>{const t=get('task',id);if(!t||t.doneAt||t.deletedAt)return;
@@ -401,7 +407,7 @@ const A={
       const id=uid();await photoSet(id,data);put('review',id,{by:me,date:f.get('d'),count:parseInt(f.get('n'),10),at:Date.now()})})),
   zoom:async id=>{const d=await photoGet(id);if(d)modal(`<img src="${d}" alt="photo" style="max-width:100%;border-radius:12px">`)},
   reject:id=>{const r=get('review',id);put('review',id,{...r,rejected:!r.rejected})},
-  newProblem:()=>need(()=>modal(`<h3>${T('Report a problem','Laporkan masalah')}</h3><textarea name="t" required maxlength="500" placeholder="In English / На английском"></textarea>`,f=>{put('problem',uid(),{text:f.get('t'),by:me,at:Date.now()})})),
+  newProblem:()=>need(()=>modal(`<h3>${T('Report a problem','Laporkan masalah')}</h3><textarea name="t" required maxlength="500" placeholder="${lang==='ru'?'На английском':'In English'}"></textarea>`,f=>{put('problem',uid(),{text:f.get('t'),by:me,at:Date.now()})})),
   fix:id=>{put('problem',id,{...get('problem',id),fixed:true})},
   toTask:id=>{const p=get('problem',id);put('task','pr_'+id,{title:p.text,assignee:'',by:me,createdAt:Date.now()});tab='tasks';render()},
   editStaff:id=>{const s=id?get('staff',id):{name:'',position:'',pin:'',role:'staff'};
