@@ -8,6 +8,7 @@
 <style>
 :root{--bg:#faf8fc;--card:#fff;--ink:#2e2735;--mute:#7d7386;--line:#e8e2ee;--acc:#6b4a8e;--accs:#efe8f6;--ok:#dcefe3;--oki:#24603f;--warn:#fbecd5;--wi:#80540f;--bad:#f8dede;--bi:#8c2f2f;--c1:#d8e8f4;--c2:#f5eedc;--c3:#eedcee;--c4:#dbe2fb;--dark:#121b29}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
 h2{font-size:24px}h3{font-size:17px}
@@ -68,6 +69,13 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(460px,94vw);color:var(
 dialog::backdrop{background:#2e273580}
 .bar{height:8px;border-radius:9px;background:var(--accs);overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--acc)}
 .demo{background:var(--warn);color:var(--wi);padding:6px 12px;border-radius:10px;font-size:13px;margin-top:10px}
+#notif{position:absolute;z-index:20;width:min(340px,calc(100vw - 20px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px #2e273533;padding:10px}
+#notif::before{content:"";position:absolute;top:-7px;left:var(--tip,50%);margin-left:-6px;width:12px;height:12px;background:var(--card);border:solid var(--line);border-width:1px 0 0 1px;transform:rotate(45deg)}
+#notif .head{display:block;padding:4px 8px 8px}
+#notif .note{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:10px 8px}
+#notif .note b,#notif .note span{display:block}
+#notif .note.late{background:var(--bad);color:var(--bi)}#notif .note.late span{color:var(--bi)}
+#notif p{padding:0 8px}
 #bell{position:relative;min-width:40px}#bell i{position:absolute;top:-6px;right:-6px;background:#c0392b;color:#fff;border-radius:99px;font:600 11px/18px system-ui;min-width:18px;padding:0 4px}#bell.new{border-color:#c0392b;background:var(--bad)}
 .card.late{background:var(--bad);border:2px solid #c0392b}.card.late .mute{color:var(--bi)}.card.late .badge.bad{background:#c0392b;color:#fff}
 .item{display:flex;gap:8px;align-items:center;margin:8px 0}.item .check{margin:0;flex:1}.item img.ph{width:48px;height:48px}.cam.req{background:var(--warn)}
@@ -104,6 +112,7 @@ body.scrolls .wrap{padding-right:38px}
   <main id="view"></main>
 </div>
 <div id="vs" hidden><button type="button" class="up" aria-label="Scroll up"></button><div id="vtrack" role="slider" aria-label="Page position"><div id="vfill"></div><div id="vknob"></div></div><button type="button" class="down" aria-label="Scroll down"></button></div>
+<div id="notif" hidden></div>
 <dialog id="dlg"></dialog>
 <script>
 "use strict";
@@ -335,13 +344,22 @@ const staffOptions=sel=>staff().map(s=>`<option value="${esc(s.id)}" ${s.id===se
 const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
 
 const itemRow=(v,c,n)=>`<div class="item"><input name="i${n}" value="${esc(v)}" aria-label="${T('Item')}"><label class="need"><input type="checkbox" name="c${n}" ${c?'checked':''}>📷</label></div>`;
-function showBell(){const list=mine(),seen=LS.get('ft_bell',{});seen[me]=ymd();LS.set('ft_bell',seen);
-  modal(`<h3>🔔 ${T('My tasks')}</h3>${list.map(t=>`<div class="card ${late(t)?'late':''}"><b>${bi(t.title)}</b><div class="mute">${t.deadline?`${T('Deadline')}: ${nice(t.deadline)}`:''} ${late(t)?`<span class="badge bad">${T('Overdue')}</span>`:''}</div></div>`).join('')||`<p class="mute">${T('No tasks assigned to you')}</p>`}`);
-  bellState()}
-function bellState(){const b=$('#bell');b.hidden=!user();if(b.hidden)return;const n=mine().length;
-  b.innerHTML='🔔'+(n?`<i>${n}</i>`:'');b.classList.toggle('new',!!n&&LS.get('ft_bell',{})[me]!==ymd())}
+/* notification list that drops down under the bell */
+function drawBell(){const box=$('#notif'),list=mine();
+  box.innerHTML=`<b class="head">${T('My tasks')}</b>${list.map(t=>`<button type="button" class="note ${late(t)?'late':''}" data-act="goTask"><b>${bi(t.title)}</b>${t.deadline?`<span class="mute">${T('Deadline')}: ${nice(t.deadline)}${late(t)?` · ${T('Overdue')}`:''}</span>`:''}</button>`).join('')||`<p class="mute">${T('No tasks assigned to you')}</p>`}`;
+  const r=$('#bell').getBoundingClientRect(),w=box.offsetWidth,vw=document.documentElement.clientWidth;
+  box.style.top=r.bottom+scrollY+10+'px';
+  const left=Math.max(10,Math.min(r.left+r.width/2-w/2,vw-w-10));box.style.left=left+'px';
+  box.style.setProperty('--tip',r.left+r.width/2-left+'px')}
+function openBell(){const seen=LS.get('ft_bell',{});seen[me]=ymd();LS.set('ft_bell',seen);$('#notif').hidden=false;bellState()}
+const closeBell=()=>{$('#notif').hidden=true};
+addEventListener('click',e=>{if(!e.target.closest('#notif,#bell'))closeBell()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeBell()});
+addEventListener('resize',()=>{if(!$('#notif').hidden)drawBell()});
+function bellState(){const b=$('#bell');b.hidden=!user();if(b.hidden)return closeBell();const n=mine().length;
+  b.innerHTML='🔔'+(n?`<i>${n}</i>`:'');if(!$('#notif').hidden)drawBell();b.classList.toggle('new',!!n&&LS.get('ft_bell',{})[me]!==ymd())}
 /* opens once a day by itself for the person who has tasks */
-const autoBell=()=>setTimeout(()=>{if(user()&&!$('#dlg').open&&mine().length&&LS.get('ft_bell',{})[me]!==ymd())showBell()},300);
+const autoBell=()=>setTimeout(()=>{if(user()&&!$('#dlg').open&&mine().length&&LS.get('ft_bell',{})[me]!==ymd())openBell()},300);
 
 /* ---------- scroll slider ---------- */
 const scrollMax=()=>document.documentElement.scrollHeight-innerHeight;
@@ -373,7 +391,8 @@ const A={
   deadline:id=>need(()=>{const t=get('task',id);if(!t||!isBoss())return;
     modal(`<h3>${T('Deadline')}</h3><p>${bi(t.title)}</p><input type="date" name="dl" value="${esc(t.deadline||ymd())}" required>`,f=>{if(isBoss())put('task',id,{...get('task',id),deadline:f.get('dl')})})}),
   showDone:()=>{showDone=!showDone;render()},
-  bell:()=>showBell(),
+  bell:()=>$('#notif').hidden?openBell():closeBell(),
+  goTask:()=>{closeBell();tab='tasks';sub=null;render()},
   lang:v=>{lang=v;LS.set('ft_lang',v);render()},
   addRow:()=>{const box=$('#rows'),n=box.children.length;box.insertAdjacentHTML('beforeend',itemRow('',false,n));box.lastElementChild.querySelector('input').focus()},
   restoreTask:id=>{if(!isBoss())return;const {deletedAt,deletedBy,...t}=get('task',id);put('task',id,t)},
