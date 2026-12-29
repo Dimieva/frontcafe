@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Front Team · Tim Depan</title>
-<meta name="claude:search" content="A bilingual English and Indonesian cafe front-of-house tool with shared tasks, shift checklists, training lessons and quizzes, team bingo, a review leaderboard with photos, and a manager dashboard. It shows demo data with a soft lavender look.">
+<title>Front Team</title>
+<meta name="claude:search" content="A bilingual English and Russian cafe front-of-house tool with shared tasks, shift checklists, training lessons and quizzes, team bingo, a review leaderboard with photos, and a manager dashboard. It shows demo data with a soft lavender look.">
 <style>
 :root{--bg:#faf8fc;--card:#fff;--ink:#2e2735;--mute:#7d7386;--line:#e8e2ee;--acc:#6b4a8e;--accs:#efe8f6;--ok:#dcefe3;--oki:#24603f;--warn:#fbecd5;--wi:#80540f;--bad:#f8dede;--bi:#8c2f2f;--c1:#d8e8f4;--c2:#f5eedc;--c3:#eedcee;--c4:#dbe2fb}
 *{box-sizing:border-box}
@@ -19,11 +19,19 @@ input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px
 textarea{min-height:90px}
 label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mute)}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px 48px}
-header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-header h1{font-size:26px}
-.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+header{display:grid;grid-template-columns:1fr auto;grid-template-areas:"brand actions" "motto motto";gap:14px 16px;align-items:center;padding:20px 0 18px;border-bottom:1px solid var(--line)}
+header h1{font-size:34px;font-weight:500;line-height:1.1;white-space:nowrap}
+.brand{grid-area:brand}
+.actions{grid-area:actions;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.actions button{border-radius:99px}
+#motto{grid-area:motto;text-align:center;text-wrap:balance}
+#motto p{margin:0}
+#motto .serif{font-weight:400;font-size:18px;line-height:1.45}
+#motto .mute{margin-top:6px}
+@media(min-width:760px){header{grid-template-columns:auto 1fr auto;grid-template-areas:"brand motto actions";gap:28px}#motto .serif{font-size:19px}}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
-nav button{white-space:nowrap;background:var(--accs);border-color:transparent}
+nav button{white-space:nowrap;background:var(--accs);border-color:transparent;border-radius:18px;font-weight:600;min-height:48px;padding:10px 20px}
 nav button.on{background:var(--acc);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -60,8 +68,9 @@ dialog::backdrop{background:#2e273580}
 <body>
 <div class="wrap">
   <header>
-    <div><div class="eyebrow" id="eyebrow"></div><h1 id="h1">Team Mode</h1></div>
-    <div class="row"><span class="mute" id="sync"></span><select id="lang" class="s" aria-label="Language" style="width:auto;min-height:34px;padding:4px 8px"><option value="both">EN / ID</option><option value="ru">EN / RU</option></select><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div>
+    <div class="brand"><div class="eyebrow" id="eyebrow"></div><h1 id="h1">Team Mode</h1></div>
+    <div id="motto"><p class="serif">Hospitality is the ability to make someone <em>feel comfortable</em> in an unfamiliar environment.</p><p class="mute">Гостеприимство — это умение сделать так, чтобы человеку было комфортно в незнакомой обстановке.</p></div>
+    <div class="actions"><div class="row"><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div><span class="mute" id="sync"></span></div>
   </header>
   <div id="demo"></div>
   <nav id="nav"></nav>
@@ -90,13 +99,13 @@ async function photoSet(id,v){pmem[id]=v;const db=await idb;if(db)db.transaction
 async function photoGet(id){if(pmem[id])return pmem[id];if(SEED_PHOTOS[id])return SEED_PHOTOS[id];const db=await idb;if(!db)return null;return new Promise(r=>{const q=db.transaction('p').objectStore('p').get(id);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}
 
 /* ---------- language ---------- */
-const RU={"Task": "Задача", "Result": "Результат", "Photo required": "Нужно фото", "Photo (optional)": "Фото (необязательно)", "Photo required to complete": "Фото обязательно при выполнении", "Position": "Должность", "Close": "Закрыть", "OK": "Сохранить", "Front of house": "Зал", "Team Mode": "Команда", "staff": "сотрудник", "One board for the whole team each day. Do it, then tap the square. Three in a row is bingo.": "Одна доска на всю команду на день. Сделайте действие и нажмите на клетку. Три в ряд означают бинго.", "Only they or a manager can undo it.": "Отменить может только этот сотрудник или управляющий.", "Marked by": "Отметил", "Bingo": "Бинго", "Hospitality Bingo": "Бинго гостеприимства", "BINGO!": "БИНГО!", "Demo: data stays on this device.": "Демо: данные хранятся только на этом устройстве.", "Syncing…": "Синхронизация…", "Offline, waiting:": "Нет связи, в очереди:", "Saved": "Сохранено", "One item per line: English | Indonesian | Russian. Edit in the morning: today's ticks follow line order.": "Один пункт в строке: английский | индонезийский | русский. Меняйте утром: сегодняшние отметки привязаны к порядку строк.", "8 lines: English | Indonesian | Russian": "8 строк: английский | индонезийский | русский", "Google Apps Script URL and access key. Empty = demo on this device.": "Адрес Google Apps Script и ключ доступа. Пусто = демо на этом устройстве.", "Title: EN | ID | RU": "Название: EN | ID | RU", "Category": "Категория", "Text (English)": "Текст на английском", "Text (Indonesian)": "Текст на индонезийском", "Text (Russian, optional)": "Текст на русском (необязательно)", "Quiz question (optional): EN | ID | RU": "Вопрос теста (необязательно): EN | ID | RU", "Quiz needs a correct and a wrong answer": "Нужен правильный и хотя бы один неправильный ответ", "Use a script.google.com address": "Нужен адрес на script.google.com", "No connection:": "Нет соединения:", "Key": "Ключ", "Edit": "Изменить", "Total": "Всего", "Checklist": "Чек-листы", "d": "дн.", "Sign in to see your progress": "Войдите, чтобы видеть прогресс", "Manager or director only": "Только для управляющего или директора", "Unsaved data. Wait for “Saved” first": "Есть несохранённые данные. Дождитесь «Сохранено»", "Keep at least one manager": "Нужен хотя бы один управляющий", "Cannot read this photo": "Не получается открыть фото", "Not yet, read again": "Пока неверно, перечитайте", "Check review photos": "Проверка фото отзывов", "Assign (optional)": "Исполнитель (необязательно)", "Need exactly 8 lines": "Нужно ровно 8 строк", "Report a problem": "Сообщить о проблеме", "No reviews yet": "Отзывов пока нет", "What to do": "Что сделать", "No problems": "Проблем нет", "Write the task": "Напишите задачу", "Photo (required)": "Фото (обязательно)", "Correct answer": "Правильный ответ", "Take the quiz": "Пройти тест", "I have read it": "Прочитано", "Recently done": "Недавно выполнено", "Recorded for": "Запишется на", "No events": "Событий нет", "Checklists today": "Чек-листы сегодня", "Who are you?": "Кто вы?", "Open tasks": "Открытые задачи", "Make task": "Сделать задачей", "Team member": "Сотрудник", "All done": "Всё сделано", "Add mine": "Добавить свои", "My reviews": "Мои отзывы", "Last week": "Прошлая неделя", "Open problems": "Открытые проблемы", "Nothing yet": "Пока пусто", "This week": "Эта неделя", "My entries": "Мои записи", "Wrong PIN": "Неверный PIN", "New task": "Новая задача", "Dashboard": "Сводка", "By person": "По сотрудникам", "Tasks done": "Сделано задач", "Connection": "Подключение", "Anyone": "Любой", "Checklists": "Чек-листы", "Rejected": "Отклонено", "Restore": "Вернуть", "Problems": "Проблемы", "Waiting": "Ждут", "Training": "Обучение", "Works here": "Работает", "Coming up": "Ближайшие события", "Report": "Сообщить", "Problem": "Проблемы", "Manager": "Управляющий", "Sign out": "Выйти", "How many": "Сколько", "Today": "Сегодня", "Reviews": "Отзывы", "Lessons": "Уроки", "Done?": "Выполнено?", "Learn": "Обучение", "Sign in": "Войти", "Manage": "Управление", "Lesson": "Урок", "Done": "Готово", "Back": "Назад", "Passed": "Пройдено", "Reject": "Отклонить", "Open (status)": "Открыта", "Events": "События", "Remove": "Удалить", "Date": "Дата", "To do": "Задачи", "Week": "Неделя", "Month": "Месяц", "Fixed": "Решено", "Left": "Уволен", "Wrong": "Неправильный", "Event": "Событие", "Add": "Добавить", "Role": "Роль", "Name": "Имя", "Open": "Открыть", "Team": "Команда", "Time": "Время", "Opening": "Открытие", "Mid shift": "Середина дня", "Closing": "Закрытие", "Tidy": "Порядок", "Turn on coffee machine and grinder": "Включить кофемашину и кофемолку", "Check milk and dates": "Проверить молоко и сроки", "Wipe tables and chairs": "Протереть столы и стулья", "Check toilet: soap, paper": "Проверить туалет: мыло, бумага", "Count cash float": "Пересчитать размен в кассе", "Restock cups, lids, straws": "Пополнить стаканы, крышки, трубочки", "Clean milk station": "Убрать молочную станцию", "Check toilet": "Проверить туалет", "Hand over tasks to 2nd shift": "Передать дела второй смене", "Clean coffee machine": "Помыть кофемашину", "Put milk in fridge": "Убрать молоко в холодильник", "Take out trash": "Вынести мусор", "Close cash report": "Закрыть кассовый отчёт", "Turn off tablet and lights": "Выключить планшет и свет", "Arrange menus": "Разложить меню", "Clean display window": "Помыть витрину", "Water plants": "Полить цветы", "Greet within 10 seconds": "Поздороваться за 10 секунд", "Use the guest’s name": "Обратиться по имени", "Ask how the drink tastes": "Спросить, как напиток", "Walk around the tables": "Обойти столы", "Recommend your favourite": "Посоветовать своё любимое", "Offer time to decide": "Дать время выбрать", "Invite them back": "Пригласить снова", "Ask for a review": "Попросить отзыв", "Greeting a guest": "Приветствие гостя", "Handling a complaint": "Работа с жалобой", "Latte (sample recipe)": "Латте (пример рецепта)", "Service": "Сервис", "Recipes": "Рецепты", "You are busy and a guest comes in. What do you do?": "Вы заняты, и заходит гость. Что делать?", "Greet and say you will be right there": "Поздороваться и сказать, что сейчас подойдёте", "Finish your work first": "Сначала доделать свои дела", "Wait until the guest calls": "Ждать, пока гость позовёт", "The drink is wrong. What is first?": "Напиток не тот. Что сделать сначала?", "Listen and apologise": "Выслушать и извиниться", "Explain it is the barista’s mistake": "Объяснить, что ошибся бариста", "Offer a discount at once": "Сразу предложить скидку", "Fix the wobbly table by the window": "Починить шатающийся стол у окна", "Print new table numbers": "Напечатать новые номера столов", "Refill napkin holders": "Заполнить салфетницы", "Birthday table, 8 guests": "День рождения, стол на 8 гостей", "Look up, smile and say hello within 10 seconds, even if you are busy.\nIf you cannot serve yet, say: \"I will be with you in a moment.\"": "Поднимите глаза, улыбнитесь и поздоровайтесь за 10 секунд, даже если заняты.\nЕсли пока не можете обслужить, скажите: «Одну минуту, сейчас подойду».", "Listen without interrupting. Apologise. Offer a fix (remake or replace). Tell the manager.": "Выслушайте, не перебивая. Извинитесь. Предложите решение (переделать или заменить). Сообщите управляющему.", "SAMPLE: replace with your recipe.\n1. Espresso 1 shot.\n2. Steam milk to 60–65 °C.\n3. Pour with a thin layer of foam.": "ПРИМЕР: замените своим рецептом.\n1. Эспрессо, 1 шот.\n2. Взбейте молоко до 60–65 °C.\n3. Влейте с тонким слоем пены."};
-let lang=LS.get('ft_lang','both')==='ru'?'ru':'both';
+const RU={"Owner": "Владелец", "Change assignee": "Сменить ответственного", "Delete": "Удалить", "Delete task?": "Удалить задачу?", "Deleted tasks": "Удалённые задачи", "Keep at least one owner": "Нужен хотя бы один владелец", "Task": "Задача", "Result": "Результат", "Photo required": "Нужно фото", "Photo (optional)": "Фото (необязательно)", "Photo required to complete": "Фото обязательно при выполнении", "Position": "Должность", "Close": "Закрыть", "OK": "Сохранить", "Front of house": "Зал", "Team Mode": "Команда", "staff": "сотрудник", "One board for the whole team each day. Do it, then tap the square. Three in a row is bingo.": "Одна доска на всю команду на день. Сделайте действие и нажмите на клетку. Три в ряд означают бинго.", "Only they or a manager can undo it.": "Отменить может только этот сотрудник или управляющий.", "Marked by": "Отметил", "Bingo": "Бинго", "Hospitality Bingo": "Бинго гостеприимства", "BINGO!": "БИНГО!", "Demo: data stays on this device.": "Демо: данные хранятся только на этом устройстве.", "Syncing…": "Синхронизация…", "Offline, waiting:": "Нет связи, в очереди:", "Saved": "Сохранено", "One item per line: English | Russian. Edit in the morning: today's ticks follow line order.": "Один пункт в строке: английский | русский. Меняйте утром: сегодняшние отметки привязаны к порядку строк.", "8 lines: English | Russian": "8 строк: английский | русский", "Google Apps Script URL and access key. Empty = demo on this device.": "Адрес Google Apps Script и ключ доступа. Пусто = демо на этом устройстве.", "Title: EN | ID | RU": "Название: EN | ID | RU", "Category": "Категория", "Text (English)": "Текст на английском", "Text (Indonesian)": "Текст на индонезийском", "Title: EN | RU": "Название: EN | RU", "Quiz question (optional): EN | RU": "Вопрос теста (необязательно): EN | RU", "Text (Russian, optional)": "Текст на русском (необязательно)", "Quiz question (optional): EN | ID | RU": "Вопрос теста (необязательно): EN | ID | RU", "Quiz needs a correct and a wrong answer": "Нужен правильный и хотя бы один неправильный ответ", "Use a script.google.com address": "Нужен адрес на script.google.com", "No connection:": "Нет соединения:", "Key": "Ключ", "Edit": "Изменить", "Total": "Всего", "Checklist": "Чек-листы", "d": "дн.", "Sign in to see your progress": "Войдите, чтобы видеть прогресс", "Manager or director only": "Только для управляющего или директора", "Unsaved data. Wait for “Saved” first": "Есть несохранённые данные. Дождитесь «Сохранено»", "Keep at least one manager": "Нужен хотя бы один управляющий", "Cannot read this photo": "Не получается открыть фото", "Not yet, read again": "Пока неверно, перечитайте", "Check review photos": "Проверка фото отзывов", "Assign (optional)": "Исполнитель (необязательно)", "Need exactly 8 lines": "Нужно ровно 8 строк", "Report a problem": "Сообщить о проблеме", "No reviews yet": "Отзывов пока нет", "What to do": "Что сделать", "No problems": "Проблем нет", "Write the task": "Напишите задачу", "Photo (required)": "Фото (обязательно)", "Correct answer": "Правильный ответ", "Take the quiz": "Пройти тест", "I have read it": "Прочитано", "Recently done": "Недавно выполнено", "Recorded for": "Запишется на", "No events": "Событий нет", "Checklists today": "Чек-листы сегодня", "Who are you?": "Кто вы?", "Open tasks": "Открытые задачи", "Make task": "Сделать задачей", "Team member": "Сотрудник", "All done": "Всё сделано", "Add mine": "Добавить свои", "My reviews": "Мои отзывы", "Last week": "Прошлая неделя", "Open problems": "Открытые проблемы", "Nothing yet": "Пока пусто", "This week": "Эта неделя", "My entries": "Мои записи", "Wrong PIN": "Неверный PIN", "New task": "Новая задача", "Dashboard": "Сводка", "By person": "По сотрудникам", "Tasks done": "Сделано задач", "Connection": "Подключение", "Anyone": "Любой", "Checklists": "Чек-листы", "Rejected": "Отклонено", "Restore": "Вернуть", "Problems": "Проблемы", "Waiting": "Ждут", "Training": "Обучение", "Works here": "Работает", "Coming up": "Ближайшие события", "Report": "Сообщить", "Problem": "Проблемы", "Manager": "Управляющий", "Sign out": "Выйти", "How many": "Сколько", "Today": "Сегодня", "Reviews": "Отзывы", "Lessons": "Уроки", "Done?": "Выполнено?", "Learn": "Обучение", "Sign in": "Войти", "Manage": "Управление", "Lesson": "Урок", "Done": "Готово", "Back": "Назад", "Passed": "Пройдено", "Reject": "Отклонить", "Open (status)": "Открыта", "Events": "События", "Remove": "Удалить", "Date": "Дата", "To do": "Задачи", "Week": "Неделя", "Month": "Месяц", "Fixed": "Решено", "Left": "Уволен", "Wrong": "Неправильный", "Event": "Событие", "Add": "Добавить", "Role": "Роль", "Name": "Имя", "Open": "Открыть", "Team": "Команда", "Time": "Время", "Opening": "Открытие", "Mid shift": "Середина дня", "Closing": "Закрытие", "Tidy": "Порядок", "Turn on coffee machine and grinder": "Включить кофемашину и кофемолку", "Check milk and dates": "Проверить молоко и сроки", "Wipe tables and chairs": "Протереть столы и стулья", "Check toilet: soap, paper": "Проверить туалет: мыло, бумага", "Count cash float": "Пересчитать размен в кассе", "Restock cups, lids, straws": "Пополнить стаканы, крышки, трубочки", "Clean milk station": "Убрать молочную станцию", "Check toilet": "Проверить туалет", "Hand over tasks to 2nd shift": "Передать дела второй смене", "Clean coffee machine": "Помыть кофемашину", "Put milk in fridge": "Убрать молоко в холодильник", "Take out trash": "Вынести мусор", "Close cash report": "Закрыть кассовый отчёт", "Turn off tablet and lights": "Выключить планшет и свет", "Arrange menus": "Разложить меню", "Clean display window": "Помыть витрину", "Water plants": "Полить цветы", "Greet within 10 seconds": "Поздороваться за 10 секунд", "Use the guest’s name": "Обратиться по имени", "Ask how the drink tastes": "Спросить, как напиток", "Walk around the tables": "Обойти столы", "Recommend your favourite": "Посоветовать своё любимое", "Offer time to decide": "Дать время выбрать", "Invite them back": "Пригласить снова", "Ask for a review": "Попросить отзыв", "Greeting a guest": "Приветствие гостя", "Handling a complaint": "Работа с жалобой", "Latte (sample recipe)": "Латте (пример рецепта)", "Service": "Сервис", "Recipes": "Рецепты", "You are busy and a guest comes in. What do you do?": "Вы заняты, и заходит гость. Что делать?", "Greet and say you will be right there": "Поздороваться и сказать, что сейчас подойдёте", "Finish your work first": "Сначала доделать свои дела", "Wait until the guest calls": "Ждать, пока гость позовёт", "The drink is wrong. What is first?": "Напиток не тот. Что сделать сначала?", "Listen and apologise": "Выслушать и извиниться", "Explain it is the barista’s mistake": "Объяснить, что ошибся бариста", "Offer a discount at once": "Сразу предложить скидку", "Fix the wobbly table by the window": "Починить шатающийся стол у окна", "Print new table numbers": "Напечатать новые номера столов", "Refill napkin holders": "Заполнить салфетницы", "Birthday table, 8 guests": "День рождения, стол на 8 гостей", "Look up, smile and say hello within 10 seconds, even if you are busy.\nIf you cannot serve yet, say: \"I will be with you in a moment.\"": "Поднимите глаза, улыбнитесь и поздоровайтесь за 10 секунд, даже если заняты.\nЕсли пока не можете обслужить, скажите: «Одну минуту, сейчас подойду».", "Listen without interrupting. Apologise. Offer a fix (remake or replace). Tell the manager.": "Выслушайте, не перебивая. Извинитесь. Предложите решение (переделать или заменить). Сообщите управляющему.", "SAMPLE: replace with your recipe.\n1. Espresso 1 shot.\n2. Steam milk to 60–65 °C.\n3. Pour with a thin layer of foam.": "ПРИМЕР: замените своим рецептом.\n1. Эспрессо, 1 шот.\n2. Взбейте молоко до 60–65 °C.\n3. Влейте с тонким слоем пены."};
+
 const pair=(a,b)=>b&&b!==a?a+' / '+b:a;
-const second=(en,id)=>lang==='ru'?RU[en]:id;
-const T=(en,id)=>pair(en,second(en,id));
-const P=(en,id)=>[en,second(en,id)||en].map(x=>`<p class="mute">${x}</p>`).join('');
-const roleName=r=>r==='manager'?T('Manager','Manajer'):T('staff','staf');
+const second=en=>RU[en];
+const T=en=>pair(en,second(en));
+const P=en=>[en,second(en)||en].map(x=>`<p class="mute">${x}</p>`).join('');
+const roleName=r=>r==='owner'?T('Owner','Pemilik'):r==='manager'?T('Manager','Manajer'):T('staff','staf');
 
 /* ---------- sync with Google Apps Script ---------- */
 async function api(body){const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,...body})});
@@ -134,7 +143,10 @@ function status(){const n=Object.keys(outbox).length;
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const half=s=>{const [a,b,c]=String(s??'').split('|').map(x=>x.trim());return [a,(lang==='ru'?c||RU[a]:b)||'']};
+const cyr=x=>/[\u0400-\u04FF]/.test(x);
+/* "English | Russian"; older entries may still carry an Indonesian part, which is skipped */
+const half=s=>{const [a,...rest]=String(s??'').split('|').map(x=>x.trim());return [a,rest.find(cyr)||RU[a]||'']};
+const enru=s=>half(s).filter(Boolean).join(' | ');
 const tx=s=>pair(...half(s));
 const bi=s=>esc(tx(s));
 const ymd=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -147,7 +159,9 @@ const nameOf=id=>esc(get('staff',id)?.name||'—');
 /* ---------- session ---------- */
 let me=null,tab='tasks',sub=null,last=Date.now();
 const user=()=>me&&get('staff',me);
-const isBoss=()=>user()?.role==='manager';
+const isOwner=()=>user()?.role==='owner';
+const isBoss=()=>isOwner()||user()?.role==='manager';
+const tasks=()=>all('task').filter(t=>!t.deletedAt);
 function modal(html,onOk){const d=$('#dlg');
   d.innerHTML=`<form>${html}<div class="row" style="margin-top:16px"><button type="button" data-act="close">${T('Close','Tutup')}</button>${onOk?`<button class="p">${T('OK','Simpan')}</button>`:''}</div><p class="badge bad" id="err" hidden></p></form>`;
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const msg=await onOk?.(new FormData(e.target));
@@ -172,12 +186,13 @@ function board(from){const l=leaders(from).filter(x=>x.n>0);
 
 /* ---------- views ---------- */
 const V={};
-V.tasks=()=>{const t=all('task'),open=t.filter(x=>!x.doneAt).sort((a,b)=>(b.assignee===me)-(a.assignee===me)||a.createdAt-b.createdAt),
+const delBtn=id=>isBoss()?`<button class="s" data-act="delTask" data-id="${esc(id)}">🗑 ${T('Delete','Hapus')}</button>`:'';
+V.tasks=()=>{const t=tasks(),open=t.filter(x=>!x.doneAt).sort((a,b)=>(b.assignee===me)-(a.assignee===me)||a.createdAt-b.createdAt),
   done=t.filter(x=>x.doneAt).sort((a,b)=>b.doneAt-a.doneAt).slice(0,10);
   return `<div class="row"><h2>${T('To do','Tugas')}</h2><button class="p" data-act="newTask">+ ${T('New task','Tugas baru')}</button></div>
   ${open.map(x=>{const age=Math.floor((Date.parse(ymd()+'T12:00')-Date.parse(ymd(new Date(x.createdAt))+'T12:00'))/864e5);
-   return `<div class="card row">${thumb(x.ref,x.refFile,T('Task','Tugas'))}<div class="grow"><b>${bi(x.title)}</b><div class="mute">${x.assignee?'👤 '+nameOf(x.assignee):T('Anyone','Siapa saja')} ${age?`· <span class="badge ${age>2?'bad':'warn'}">${age} ${T('d','hari')}</span>`:''} ${x.needPhoto?`<span class="badge warn">📷 ${T('Photo required','Foto wajib')}</span>`:''}</div></div><button data-act="doneTask" data-id="${x.id}">✓ ${T('Done','Selesai')}</button></div>`}).join('')||`<p class="mute">${T('All done','Semua selesai')} 🎉</p>`}
-  ${done.length?`<h3 style="margin-top:22px">${T('Recently done','Baru selesai')}</h3>${done.map(x=>`<div class="card row"><span class="grow">${bi(x.title)}</span>${thumb(x.proof,x.proofFile,T('Result','Hasil'))}<span class="badge ok">✓ ${nameOf(x.doneBy)} · ${nice(ymd(new Date(x.doneAt)))}</span></div>`).join('')}`:''}`};
+   return `<div class="card row">${thumb(x.ref,x.refFile,T('Task','Tugas'))}<div class="grow"><b>${bi(x.title)}</b><div class="mute">${x.assignee?'👤 '+nameOf(x.assignee):T('Anyone','Siapa saja')} ${age?`· <span class="badge ${age>2?'bad':'warn'}">${age} ${T('d','hari')}</span>`:''} ${x.needPhoto?`<span class="badge warn">📷 ${T('Photo required','Foto wajib')}</span>`:''}</div></div><div class="row"><button data-act="doneTask" data-id="${x.id}">✓ ${T('Done','Selesai')}</button><button class="s" data-act="assignTask" data-id="${x.id}">👤 ${T('Change assignee','Ganti petugas')}</button>${delBtn(x.id)}</div></div>`}).join('')||`<p class="mute">${T('All done','Semua selesai')} 🎉</p>`}
+  ${done.length?`<h3 style="margin-top:22px">${T('Recently done','Baru selesai')}</h3>${done.map(x=>`<div class="card row"><span class="grow">${bi(x.title)}</span>${thumb(x.proof,x.proofFile,T('Result','Hasil'))}<span class="badge ok">✓ ${nameOf(x.doneBy)} · ${nice(ymd(new Date(x.doneAt)))}</span>${delBtn(x.id)}</div>`).join('')}`:''}`};
 
 const events=(a,b)=>all('event').filter(e=>e.date>=a&&e.date<=b).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
 const tick=(list,item)=>get('tick',`${ymd()}_${list}_${item}`);
@@ -194,7 +209,7 @@ V.checks=()=>{
 V.learn=()=>{const ls=all('lesson').sort((a,b)=>a.title.localeCompare(b.title));
   if(sub&&get('lesson',sub)){const l=get('lesson',sub),p=me&&get('learn',me+'_'+sub);
     return `<button class="s" data-act="back">← ${T('Back','Kembali')}</button><h2 style="margin:12px 0">${bi(l.title)}</h2>
-    ${[l.en,lang==='ru'?l.ru||RU[l.en]:l.idn].filter(Boolean).map(x=>`<div class="card" style="white-space:pre-wrap">${esc(x)}</div>`).join('')}
+    ${[l.en,l.ru||RU[l.en]].filter(Boolean).map(x=>`<div class="card" style="white-space:pre-wrap">${esc(x)}</div>`).join('')}
     ${p?`<span class="badge ok">✓ ${T('Passed','Lulus')}</span>`:l.q?`<button class="p" data-act="quiz">${T('Take the quiz','Kerjakan kuis')}</button>`:`<button class="p" data-act="read">${T('I have read it','Sudah dibaca')}</button>`}`}
   return `<h2>${T('Learn','Belajar')}</h2>${ls.map(l=>`<div class="card row"><div class="grow"><b>${bi(l.title)}</b><div class="mute">${bi(l.cat||'')}</div></div>${me&&get('learn',me+'_'+l.id)?`<span class="badge ok">✓ ${T('Passed','Lulus')}</span>`:''}<button data-act="open" data-id="${l.id}">${T('Open','Buka')}</button></div>`).join('')}
   ${me?'':`<p class="mute">${T('Sign in to see your progress','Masuk untuk melihat progres')}</p>`}`};
@@ -220,12 +235,12 @@ function reviewRow(r){return `<div class="card row"><img class="ph" alt="review 
 
 V.problem=()=>{const p=all('problem').sort((a,b)=>(!!a.fixed)-(!!b.fixed)||b.at-a.at).slice(0,20);
   return `<div class="row"><h2>${T('Problems','Masalah')}</h2><button class="p" data-act="newProblem">+ ${T('Report','Laporkan')}</button></div>
-  ${p.map(x=>`<div class="card row"><div class="grow">${esc(x.text)}<div class="mute">${nameOf(x.by)} · ${nice(ymd(new Date(x.at)))}</div></div><span class="badge ${x.fixed?'ok':'warn'}">${x.fixed?T('Fixed','Beres'):(lang==='both'?`${(lang==='ru'?'Open / Открыта':'Open / Terbuka')}`:lang==='ru'?'Открыта':'Open')}</span>${isBoss()&&!x.fixed?`<button class="s" data-act="toTask" data-id="${x.id}">${T('Make task','Jadikan tugas')}</button><button class="s" data-act="fix" data-id="${x.id}">✓ ${T('Fixed','Beres')}</button>`:''}</div>`).join('')||`<p class="mute">${T('No problems','Tidak ada masalah')}</p>`}`};
+  ${p.map(x=>`<div class="card row"><div class="grow">${esc(x.text)}<div class="mute">${nameOf(x.by)} · ${nice(ymd(new Date(x.at)))}</div></div><span class="badge ${x.fixed?'ok':'warn'}">${x.fixed?T('Fixed','Beres'):'Open / Открыта'}</span>${isBoss()&&!x.fixed?`<button class="s" data-act="toTask" data-id="${x.id}">${T('Make task','Jadikan tugas')}</button><button class="s" data-act="fix" data-id="${x.id}">✓ ${T('Fixed','Beres')}</button>`:''}</div>`).join('')||`<p class="mute">${T('No problems','Tidak ada masalah')}</p>`}`};
 
 let range=0;
 V.boss=()=>{if(!isBoss())return `<div class="card"><p>${T('Manager or director only','Khusus manajer atau direktur')}</p><button class="p" data-act="who">${T('Sign in','Masuk')}</button></div>`;
   const from=addDays(monday(),-7*range),to=addDays(from,6),inW=ts=>{const d=ymd(new Date(ts));return d>=from&&d<=to};
-  const tasks=all('task'),open=tasks.filter(t=>!t.doneAt),done=tasks.filter(t=>t.doneAt&&inW(t.doneAt)),rv=reviews(from,to),ls=all('lesson'),ck=lists().map(progress),
+  const list=tasks(),gone=all('task').filter(t=>t.deletedAt).sort((a,b)=>b.deletedAt-a.deletedAt),open=list.filter(t=>!t.doneAt),done=list.filter(t=>t.doneAt&&inW(t.doneAt)),rv=reviews(from,to),ls=all('lesson'),ck=lists().map(progress),
     ticks=all('tick').filter(t=>t.on&&t.date>=from&&t.date<=to),bg=all('bingo').filter(t=>t.on&&t.date>=from&&t.date<=to);
   const entries=all('review').filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.at-a.at);
   return `<div class="row"><h2>${T('Dashboard','Ringkasan')}</h2><select id="range" style="width:auto"><option value="0">${T('This week','Minggu ini')}</option><option value="1" ${range===1?'selected':''}>${T('Last week','Minggu lalu')}</option></select></div>
@@ -237,17 +252,18 @@ V.boss=()=>{if(!isBoss())return `<div class="card"><p>${T('Manager or director o
    <div class="kpi"><span class="mute">${T('Open problems','Masalah')}</span><b>${all('problem').filter(p=>!p.fixed).length}</b></div></div>
   <div class="card scroll"><h3>${T('By person','Per orang')}</h3><table><tr><th>${T('Name','Nama')}</th><th>${T('Tasks done','Tugas')}</th><th>${T('Waiting','Menunggu')}</th><th>${T('Reviews','Ulasan')}</th><th>${T('Checklist','Checklist')}</th><th>${T('Bingo','Bingo')}</th><th>${T('Training','Belajar')}</th></tr>
   ${staff().map(s=>{const n=ls.filter(l=>get('learn',s.id+'_'+l.id)).length;return `<tr><td>${esc(s.name)}<div class="mute">${esc(s.position||'')}</div></td><td>${done.filter(t=>t.doneBy===s.id).length}</td><td>${open.filter(t=>t.assignee===s.id).length}</td><td>${sum(rv,s.id)}</td><td>${ticks.filter(t=>t.by===s.id).length}</td><td>${bg.filter(t=>t.by===s.id).length}</td><td><div class="bar"><i style="width:${ls.length?n/ls.length*100:0}%"></i></div><span class="mute">${n}/${ls.length}</span></td></tr>`}).join('')}</table></div>
+  <div class="card"><b>${T('Deleted tasks','Tugas terhapus')} (${gone.length})</b>${gone.map(t=>`<div class="row" style="margin-top:8px"><div class="grow">${bi(t.title)}<div class="mute">🗑 ${nameOf(t.deletedBy)} · ${nice(ymd(new Date(t.deletedAt)))}</div></div><button class="s" data-act="restoreTask" data-id="${esc(t.id)}">${T('Restore','Pulihkan')}</button></div>`).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}</div>
   <h3>${T('Check review photos','Cek foto ulasan')}</h3>${entries.map(reviewRow).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
   <h3 style="margin-top:20px">${T('Manage','Kelola')}</h3>
-  <div class="card"><div class="row"><b>${T('Team','Tim')}</b><button class="s" data-act="editStaff" data-id="">+ ${T('Add','Tambah')}</button></div>${staff().map(s=>`<div class="row" style="margin-top:8px"><span>${esc(s.name)} <span class="mute">${esc(s.position||'')}</span> <span class="badge">${roleName(s.role)}</span></span><button class="s" data-act="editStaff" data-id="${s.id}">${T('Edit','Ubah')}</button></div>`).join('')}</div>
+  <div class="card"><div class="row"><b>${T('Team','Tim')}</b><button class="s" data-act="editStaff" data-id="">+ ${T('Add','Tambah')}</button></div>${staff().map(s=>`<div class="row" style="margin-top:8px"><span>${esc(s.name)} <span class="mute">${esc(s.position||'')}</span> <span class="badge">${roleName(s.role)}</span></span>${s.role!=='owner'||isOwner()?`<button class="s" data-act="editStaff" data-id="${s.id}">${T('Edit','Ubah')}</button>`:''}</div>`).join('')}</div>
   <div class="card"><b>${T('Checklists','Daftar')}</b><div class="row" style="justify-content:flex-start;margin-top:8px">${lists().map(l=>`<button class="s" data-act="editList" data-id="${l.id}">${esc(half(l.title)[0])}</button>`).join('')}<button class="s" data-act="editBingo">${T('Bingo','Bingo')}</button></div></div>
   <div class="card"><div class="row"><b>${T('Lessons','Materi')}</b><button class="s" data-act="editLesson" data-id="">+ ${T('Add','Tambah')}</button></div>${ls.map(l=>`<div class="row" style="margin-top:8px"><span class="grow">${bi(l.title)}</span><button class="s" data-act="editLesson" data-id="${l.id}">${T('Edit','Ubah')}</button></div>`).join('')}</div>
   <div class="card"><div class="row"><b>${T('Events','Acara')}</b><button class="s" data-act="newEvent">+ ${T('Add','Tambah')}</button></div>${events(ymd(),'9999').map(e=>`<div class="row" style="margin-top:8px"><span class="grow">${nice(e.date)} ${esc(e.time)} · ${bi(e.title)}</span><button class="s" data-act="delEvent" data-id="${e.id}">${T('Remove','Hapus')}</button></div>`).join('')}</div>`};
 
 const TABS=()=>[['tasks',T('To do','Tugas')],['checks',T('Checklists','Daftar')],['learn',T('Learn','Belajar')],['bingo',T('Bingo','Bingo')],['reviews',T('Reviews','Ulasan')],['problem',T('Problem','Masalah')],['boss',T('Manager','Manajer')]];
 function render(){
-  const n=all('task').filter(t=>!t.doneAt).length;
-  $('#eyebrow').textContent=T('Front of house','Tim depan');$('#lang').value=lang;document.documentElement.lang='en';
+  const n=tasks().filter(t=>!t.doneAt).length;
+  $('#eyebrow').textContent=T('Front of house','Tim depan');document.documentElement.lang='en';
   $('#nav').innerHTML=TABS().map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${tab===k?'on':''}">${l}${k==='tasks'&&n?` (${n})`:''}</button>`).join('');
   $('#who').textContent=user()?`${user().name} · ${T('Sign out','Keluar')}`:T('Sign in','Masuk');
   $('#demo').innerHTML=cfg.url?'':`<div class="demo">${T('Demo: data stays on this device.','Demo: data hanya di perangkat ini.')}</div>`;
@@ -269,12 +285,17 @@ const A={
   tab:id=>{tab=id;sub=null;render();if(id==='boss'&&!isBoss())signIn()},
   who:()=>{if(user()){me=null;render()}else signIn()},
   close:()=>$('#dlg').close(), back:()=>{sub=null;render()}, open:id=>{sub=id;render()},
-  newTask:()=>need(()=>modal(`<h3>${T('New task','Tugas baru')}</h3><label>${T('What to do','Apa yang dikerjakan')}</label><input name="t" required maxlength="200"><label>${T('Assign (optional)','Untuk (opsional)')}</label><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions()}</select><label>${T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" name="need" style="width:20px;min-height:20px">${T('Photo required to complete','Wajib foto saat selesai')}</label>`,
+  newTask:()=>need(()=>modal(`<h3>${T('New task','Tugas baru')}</h3><label>${T('What to do','Apa yang dikerjakan')}</label><input name="t" required maxlength="200" placeholder="In English / На английском"><label>${T('Assign (optional)','Untuk (opsional)')}</label><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions()}</select><label>${T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*"><label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" name="need" style="width:20px;min-height:20px">${T('Photo required to complete','Wajib foto saat selesai')}</label>`,
     async f=>{const t=f.get('t').trim();if(!t)return T('Write the task','Tulis tugasnya');
       let ref='';const file=f.get('p');
       if(file&&file.size){let data;try{data=await shrink(file)}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}ref=uid();await photoSet(ref,data)}
       put('task',uid(),{title:t,assignee:f.get('a'),by:me,createdAt:Date.now(),ref,needPhoto:f.get('need')==='on'})})),
-  doneTask:id=>need(()=>{const t=get('task',id);if(!t||t.doneAt)return;
+  assignTask:id=>need(()=>{const t=get('task',id);if(!t||t.doneAt||t.deletedAt)return;
+    modal(`<h3>${T('Change assignee','Ganti petugas')}</h3><p>${bi(t.title)}</p><select name="a"><option value="">${T('Anyone','Siapa saja')}</option>${staffOptions(t.assignee)}</select>`,f=>{put('task',id,{...get('task',id),assignee:f.get('a')})})}),
+  delTask:id=>need(()=>{const t=get('task',id);if(!t||!isBoss())return;
+    modal(`<h3>${T('Delete task?','Hapus tugas?')}</h3><p>${bi(t.title)}</p>`,()=>{if(isBoss())put('task',id,{...get('task',id),deletedBy:me,deletedAt:Date.now()})})}),
+  restoreTask:id=>{if(!isBoss())return;const {deletedAt,deletedBy,...t}=get('task',id);put('task',id,t)},
+  doneTask:id=>need(()=>{const t=get('task',id);if(!t||t.doneAt||t.deletedAt)return;
     modal(`<h3>${T('Done?','Selesai?')}</h3><p>${bi(t.title)}</p><p class="mute">${T('Recorded for','Dicatat untuk')}: <b>${nameOf(me)}</b></p><label>${t.needPhoto?T('Photo (required)','Foto (wajib)'):T('Photo (optional)','Foto (opsional)')}</label><input type="file" name="p" accept="image/*" ${t.needPhoto?'required':''}>`,
     async f=>{let proof='';const file=f.get('p');
       if(file&&file.size){let data;try{data=await shrink(file)}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}proof=uid();await photoSet(proof,data)}
@@ -293,21 +314,23 @@ const A={
       const id=uid();await photoSet(id,data);put('review',id,{by:me,date:f.get('d'),count:parseInt(f.get('n'),10),at:Date.now()})})),
   zoom:async id=>{const d=await photoGet(id);if(d)modal(`<img src="${d}" alt="photo" style="max-width:100%;border-radius:12px">`)},
   reject:id=>{const r=get('review',id);put('review',id,{...r,rejected:!r.rejected})},
-  newProblem:()=>need(()=>modal(`<h3>${T('Report a problem','Laporkan masalah')}</h3><textarea name="t" required maxlength="500"></textarea>`,f=>{put('problem',uid(),{text:f.get('t'),by:me,at:Date.now()})})),
+  newProblem:()=>need(()=>modal(`<h3>${T('Report a problem','Laporkan masalah')}</h3><textarea name="t" required maxlength="500" placeholder="In English / На английском"></textarea>`,f=>{put('problem',uid(),{text:f.get('t'),by:me,at:Date.now()})})),
   fix:id=>{put('problem',id,{...get('problem',id),fixed:true})},
   toTask:id=>{const p=get('problem',id);put('task','pr_'+id,{title:p.text,assignee:'',by:me,createdAt:Date.now()});tab='tasks';render()},
   editStaff:id=>{const s=id?get('staff',id):{name:'',position:'',pin:'',role:'staff'};
-    modal(`<h3>${T('Team member','Anggota tim')}</h3><label>${T('Name','Nama')}</label><input name="n" required value="${esc(s.name)}"><label>${T('Position','Jabatan')}</label><input name="j" value="${esc(s.position||'')}"><label>PIN (4–8)</label><input name="p" required pattern="[0-9]{4,8}" inputmode="numeric" value="${esc(s.pin)}"><label>${T('Role','Peran')}</label><select name="r"><option value="staff">${roleName('staff')}</option><option value="manager" ${s.role==='manager'?'selected':''}>${roleName('manager')}</option></select>${id?`<label>Status</label><select name="x"><option value="1">${T('Works here','Aktif')}</option><option value="0">${T('Left','Keluar')}</option></select>`:''}`,
+    if(!isBoss()||(s.role==='owner'&&!isOwner()))return;
+    modal(`<h3>${T('Team member','Anggota tim')}</h3><label>${T('Name','Nama')}</label><input name="n" required value="${esc(s.name)}"><label>${T('Position','Jabatan')}</label><input name="j" value="${esc(s.position||'')}"><label>PIN (4–8)</label><input name="p" required pattern="[0-9]{4,8}" inputmode="numeric" value="${esc(s.pin)}"><label>${T('Role','Peran')}</label><select name="r"><option value="staff">${roleName('staff')}</option><option value="manager" ${s.role==='manager'?'selected':''}>${roleName('manager')}</option>${isOwner()?`<option value="owner" ${s.role==='owner'?'selected':''}>${roleName('owner')}</option>`:''}</select>${id?`<label>Status</label><select name="x"><option value="1">${T('Works here','Aktif')}</option><option value="0">${T('Left','Keluar')}</option></select>`:''}`,
     f=>{const active=f.get('x')!=='0',role=f.get('r');
-      if(s.role==='manager'&&(role!=='manager'||!active)&&staff().filter(x=>x.role==='manager').length<2)return T('Keep at least one manager','Minimal satu manajer');
+      if(role==='owner'&&!isOwner())return;
+      if(s.role==='owner'&&(role!=='owner'||!active)&&staff().filter(x=>x.role==='owner').length<2)return T('Keep at least one owner','Minimal satu pemilik');
       put('staff',id||uid(),{name:f.get('n').trim(),position:f.get('j').trim(),pin:f.get('p'),role,active})})},
-  editList:id=>{const l=get('list',id);modal(`<h3>${bi(l.title)}</h3>${P('One item per line: English | Indonesian | Russian. Edit in the morning: today\'s ticks follow line order.','Satu baris satu item: Inggris | Indonesia | Rusia. Ubah di pagi hari: centang hari ini mengikuti urutan baris.')}<textarea name="i" style="min-height:220px">${esc(l.items.join('\n'))}</textarea>`,f=>{put('list',id,{...l,items:lines(f.get('i'))})})},
-  editBingo:()=>{modal(`<h3>Bingo</h3>${P('8 lines: English | Indonesian | Russian','8 baris: Inggris | Indonesia | Rusia')}<textarea name="i" style="min-height:220px">${esc(squares().join('\n'))}</textarea>`,f=>{const i=lines(f.get('i'));if(i.length!==8)return T('Need exactly 8 lines','Harus 8 baris');put('config','bingo',{items:i})})},
+  editList:id=>{const l=get('list',id);modal(`<h3>${bi(l.title)}</h3>${P('One item per line: English | Russian. Edit in the morning: today\'s ticks follow line order.')}<textarea name="i" style="min-height:220px">${esc(l.items.map(enru).join('\n'))}</textarea>`,f=>{put('list',id,{...l,items:lines(f.get('i'))})})},
+  editBingo:()=>{modal(`<h3>Bingo</h3>${P('8 lines: English | Russian')}<textarea name="i" style="min-height:220px">${esc(squares().map(enru).join('\n'))}</textarea>`,f=>{const i=lines(f.get('i'));if(i.length!==8)return T('Need exactly 8 lines','Harus 8 baris');put('config','bingo',{items:i})})},
   editLesson:id=>{const l=id?get('lesson',id):{title:'',cat:'',en:'',idn:'',q:'',a:['','','']};
-    modal(`<h3>${T('Lesson','Materi')}</h3><label>${T('Title: EN | ID | RU','Judul: EN | ID | RU')}</label><input name="title" required value="${esc(l.title)}"><label>${T('Category','Kategori')}</label><input name="cat" value="${esc(l.cat)}"><label>${T('Text (English)','Teks (Inggris)')}</label><textarea name="en" required>${esc(l.en)}</textarea><label>${T('Text (Indonesian)','Teks (Indonesia)')}</label><textarea name="idn" required>${esc(l.idn)}</textarea><label>${T('Text (Russian, optional)','Teks (Rusia, opsional)')}</label><textarea name="ru">${esc(l.ru||RU[l.en]||'')}</textarea><label>${T('Quiz question (optional): EN | ID | RU','Pertanyaan kuis (opsional): EN | ID | RU')}</label><input name="q" value="${esc(l.q)}"><label>${T('Correct answer','Jawaban benar')}</label><input name="a0" value="${esc(l.a?.[0])}"><label>${T('Wrong','Salah')}</label><input name="a1" value="${esc(l.a?.[1])}"><label>${T('Wrong','Salah')}</label><input name="a2" value="${esc(l.a?.[2])}">`,
+    modal(`<h3>${T('Lesson','Materi')}</h3><label>${T('Title: EN | RU')}</label><input name="title" required value="${esc(enru(l.title))}"><label>${T('Category','Kategori')}</label><input name="cat" value="${esc(enru(l.cat))}"><label>${T('Text (English)','Teks (Inggris)')}</label><textarea name="en" required>${esc(l.en)}</textarea><label>${T('Text (Russian, optional)','Teks (Rusia, opsional)')}</label><textarea name="ru">${esc(l.ru||RU[l.en]||'')}</textarea><label>${T('Quiz question (optional): EN | RU')}</label><input name="q" value="${esc(enru(l.q))}"><label>${T('Correct answer','Jawaban benar')}</label><input name="a0" value="${esc(enru(l.a?.[0]))}"><label>${T('Wrong','Salah')}</label><input name="a1" value="${esc(enru(l.a?.[1]))}"><label>${T('Wrong','Salah')}</label><input name="a2" value="${esc(enru(l.a?.[2]))}">`,
     f=>{const q=f.get('q').trim(),a=[0,1,2].map(i=>f.get('a'+i).trim()).filter(Boolean);
       if(q&&(!f.get('a0').trim()||a.length<2))return T('Quiz needs a correct and a wrong answer','Kuis perlu jawaban benar dan salah');
-      put('lesson',id||uid(),{title:f.get('title'),cat:f.get('cat'),en:f.get('en'),idn:f.get('idn'),ru:f.get('ru').trim(),q,a})})},
+      put('lesson',id||uid(),{title:f.get('title'),cat:f.get('cat'),en:f.get('en'),ru:f.get('ru').trim(),q,a})})},
   newEvent:()=>modal(`<h3>${T('Event','Acara')}</h3><label>${T('Date','Tanggal')}</label><input type="date" name="d" required value="${ymd()}"><label>${T('Time','Jam')}</label><input type="time" name="h"><label>${T('Name','Nama')}</label><input name="t" required>`,f=>{put('event',uid(),{date:f.get('d'),time:f.get('h'),title:f.get('t')})}),
   delEvent:id=>del('event',id),
   settings:()=>modal(`<h3>${T('Connection','Koneksi')}</h3>${P('Google Apps Script URL and access key. Empty = demo on this device.','URL Google Apps Script dan kunci akses. Kosong = demo di perangkat ini.')}<label>URL (…/exec)</label><input name="u" value="${esc(cfg.url)}"><label>${T('Key','Kunci')}</label><input name="k" type="password" value="${esc(cfg.key)}">`,
@@ -323,16 +346,16 @@ const A={
       save();render();sync()})
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el)A[el.dataset.act]?.(el.dataset.id)});
-document.addEventListener('change',e=>{if(e.target.id==='lang'){lang=e.target.value;LS.set('ft_lang',lang);render()}if(e.target.id==='range'){range=+e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='range'){range=+e.target.value;render()}});
 
 /* ---------- starter content (edit in Manager) ---------- */
 const TEAM=[['shandy','Shandy','Head barista','1111'],['indra','Indra','Barista','2222'],['ria','Ria','Waitress + Bar','3333'],['ari','Ari','Waitress + Cashier','4444'],['putri','Putri','Waitress + Cashier','5555'],['enik','Enik','Waiter','6666'],['andini','ANDINI','Waiter','7777']];
 /* made-up tasks and reviews, demo mode only */
 function demoData(){
   const p=(t,id,d)=>{if(!R[t+':'+id])put(t,id,d,{quiet:true,u:1})},now=Date.now();
-  p('task','t1',{title:'Fix the wobbly table by the window',assignee:'',createdAt:now-3*864e5});
-  p('task','t2',{title:'Print new table numbers',assignee:'shandy',createdAt:now-864e5});
-  p('task','t3',{title:'Refill napkin holders',assignee:'',createdAt:now});
+  p('task','t1',{title:'Fix the wobbly table by the window | Починить шатающийся стол у окна',assignee:'',createdAt:now-3*864e5});
+  p('task','t2',{title:'Print new table numbers | Напечатать новые номера столов',assignee:'shandy',createdAt:now-864e5});
+  p('task','t3',{title:'Refill napkin holders | Пополнить салфетницы',assignee:'',createdAt:now});
   p('event','e1',{date:ymd(),time:'17:00',title:'Birthday table, 8 guests'});
   [['shandy',4],['indra',6],['ria',3]].forEach(([by,count],i)=>p('review','demo'+i,{by,count,date:addDays(monday(),-3),at:now-i}));
 }
@@ -345,8 +368,9 @@ function todoList(){
    ['todo3','Launch Gojek delivery | Aktifkan layanan antar Gojek | Запустить доставку Gojek'],
    ['todo4','Launch Grab delivery for Bowl Bite | Aktifkan layanan antar Grab untuk Bowl Bite | Запустить доставку Grab для Bowl Bite'],
    ['todo5','At 21:00 wash all the cups at the bar | Jam 21:00 cuci semua cangkir di bar | В 21:00 помыть все чашки в баре','seedcup']
-  ].forEach(([id,title,ref,needPhoto],i)=>{if(!R['task:'+id])put('task',id,{title,assignee:'',createdAt:at+i,ref:ref||'',needPhoto:!!needPhoto},{quiet:true,u:1})});
+  ].forEach(([id,title,ref,needPhoto],i)=>{if(!R['task:'+id])put('task',id,{title:enru(title),assignee:'',createdAt:at+i,ref:ref||'',needPhoto:!!needPhoto},{quiet:true,u:1})});
 }
+const OWNER={name:'Owner',pin:'9999',role:'owner'};
 function upgrade(){
   if(LS.get('ft_team',0)>=2)return;
   if(!cfg.url&&Object.keys(R).length){
@@ -357,8 +381,11 @@ function upgrade(){
   LS.set('ft_team',2);save();
 }
 function seed(demo){
-  const p=(t,id,d)=>put(t,id,d,{quiet:true,u:1});
+  const conv=(t,d)=>t==='list'?{...d,title:enru(d.title),items:d.items.map(enru)}:t==='config'?{items:d.items.map(enru)}
+    :t==='lesson'?{title:enru(d.title),cat:enru(d.cat),en:d.en,ru:d.ru||RU[d.en]||'',q:enru(d.q),a:(d.a||[]).map(enru)}:d;
+  const p=(t,id,d)=>put(t,id,conv(t,d),{quiet:true,u:1});
   p('staff','boss',{name:'Manager',pin:'0000',role:'manager'});
+  p('staff','owner',{...OWNER});
   TEAM.forEach(([id,name,position,pin])=>p('staff',id,{name,position,pin,role:'staff'}));
   [['opening','Opening | Buka',['Turn on coffee machine and grinder | Nyalakan mesin kopi dan grinder','Check milk and dates | Cek susu dan tanggalnya','Wipe tables and chairs | Lap meja dan kursi','Check toilet: soap, paper | Cek toilet: sabun, tisu','Count cash float | Hitung uang modal']],
    ['mid','Mid shift | Tengah hari',['Restock cups, lids, straws | Isi ulang gelas, tutup, sedotan','Clean milk station | Bersihkan area susu','Check toilet | Cek toilet','Hand over tasks to 2nd shift | Serah terima ke shift 2']],
@@ -374,6 +401,7 @@ function seed(demo){
 }
 upgrade();
 if(!LS.get('ft_todo',0)){if(Object.keys(R).length)todoList();LS.set('ft_todo',1)}
+if(Object.keys(R).length&&!R['staff:owner'])put('staff','owner',{...OWNER},{quiet:true,u:1});
 if(!Object.keys(R).length&&!cfg.url)seed(true);
 render();sync();
 setInterval(sync,30000);
