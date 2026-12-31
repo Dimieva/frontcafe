@@ -99,6 +99,77 @@ body.scrolls .wrap{padding-right:38px}
 #vknob{position:absolute;left:4px;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--dark);box-shadow:0 0 0 6px #2e273526;cursor:grab}
 @media(min-width:980px){#vs{right:calc(50% - 490px)}}
 @media(max-width:520px){.bingo button{font-size:13px}}
+/* schedule: soft glass cards over a pastel wash */
+.sched{margin:6px 0;padding:14px;border-radius:30px;border:1px solid #fff;background:#f2f7f6;box-shadow:0 10px 30px #2e27350f}
+.weeknav{display:flex;gap:6px;flex-wrap:wrap}.weeknav button,.pills>div,.publish{background:#ffffff8c;border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 4px 14px #2e27350d}
+.weeknav button{border-radius:99px}
+.pills{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.pills>div{flex:1;min-width:96px;border-radius:99px;padding:8px 18px;display:flex;flex-direction:column}
+.pills span{font-size:12px;color:var(--mute)}.pills b{font-size:24px;font-weight:500;line-height:1.15}.pills .warnpill{background:#fbe3d4cc}.pills .warnpill b{color:#c0392b}
+.publish{display:flex;gap:10px;align-items:center;justify-content:space-between;border-radius:99px;padding:6px 6px 6px 18px;margin-bottom:10px}
+.publish button{border-radius:99px}
+.gridwrap{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#316a6566 transparent;border-radius:20px}
+.grid{display:grid;grid-template-columns:112px repeat(7,minmax(112px,1fr));gap:6px;padding-bottom:6px;min-width:max-content}
+.gh{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 2px}.gh b{font-size:24px;font-weight:500}.gh span{font-size:13px;line-height:1.2}.gh small{display:block;font-size:11px;color:var(--mute)}
+.gh.today{border-radius:18px;background:#fff;box-shadow:0 4px 14px #2e27350f}.gh.today b{color:#316a65}
+.grid .who{position:sticky;left:0;z-index:2;display:flex;gap:6px;align-items:center;background:#f2f7f6;border-radius:16px;padding:4px 6px;min-width:0}
+.grid .gh.who{background:transparent}
+.who b,.who small,.person small,.change small{display:block;line-height:1.2}.who b{font-size:13px}.who small{font-size:10px;color:var(--mute)}.who>span:last-child{min-width:0;overflow:hidden}
+.ava{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#d9cbef,#cfe8e2);display:grid;place-items:center;font-weight:600;color:var(--acc)}
+.sc{position:relative;min-height:72px;border-radius:22px;border:1px solid #fff;background:#ffffffa8;box-shadow:inset 0 1px 0 #fff,0 3px 10px #2e27350d;padding:8px 10px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sc b{font-size:13px;white-space:nowrap}.sc b span{font-size:13px;color:inherit;font-weight:inherit}.sc>span{font-size:12px;color:var(--mute);white-space:nowrap}
+.sc.now{background:linear-gradient(150deg,#e3f4ea,#cfeadd)}.sc.now>span{color:var(--oki);font-weight:600}
+.sc.done{opacity:.72}
+.sc.off{background:#ebddee;align-items:center;color:var(--acc)}
+.sc.sick{background:linear-gradient(150deg,#fdeee2,#f9dccb)}
+.sc.empty{background:transparent;border:1.5px dashed #b9aecb;box-shadow:none;align-items:center;font-size:22px;color:var(--mute)}
+.sc.none{background:#ffffff40;box-shadow:none}
+.sc.draft{border:2px dashed #316a65}.sc em{position:absolute;top:3px;right:9px;font-style:normal;font-size:9px;color:#316a65;font-weight:700;text-transform:uppercase}
+.sc.gone s{font-size:11px}
+.sc .dot{position:absolute;right:8px;bottom:8px;width:11px;height:11px;border-radius:50%;background:#d93025;box-shadow:0 0 0 2px #fff}
+.sc .leaf{position:absolute;right:7px;bottom:6px;line-height:0}
+.sc.lift{opacity:.3}.sc.over{outline:3px solid #316a65;outline-offset:-1px}
+.sc.ghost{position:fixed;z-index:40;pointer-events:none;box-shadow:0 14px 30px #2e273540;transform:scale(1.04);opacity:.95;margin:0}
+.person,.total,.counts,.info,.change{background:#f4f1f8;border-radius:18px;padding:10px 14px;margin:10px 0}
+.person{display:flex;gap:10px;align-items:center}.person small,.change small{font-size:12px;color:var(--mute)}
+.seg{display:flex;gap:4px;background:var(--accs);border-radius:99px;padding:3px}.seg label{flex:1;margin:0;color:var(--ink)}.seg input{position:absolute;opacity:0;width:1px;min-height:0}
+.seg span{display:block;text-align:center;border-radius:99px;padding:8px 4px;font-size:13px;cursor:pointer}.seg input:checked+span{background:linear-gradient(#3b7f79,#316a65);color:#fff;font-weight:600}.seg input:focus-visible+span{outline:2px solid var(--acc)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.total{display:flex;justify-content:space-between}.total span{font-size:13px;color:var(--mute)}.total b,.total strong{display:block;color:var(--ink)}.total b{font-size:24px}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);font-size:13px;color:var(--mute)}.counts b{display:block;font-size:26px;color:var(--ink);font-weight:500}
+.info{font-size:14px}.change{display:flex;justify-content:space-between;gap:10px;font-size:14px}.change s{color:var(--mute)}
+#sickbox button svg{vertical-align:middle}
+.grid{grid-template-columns:112px repeat(7,minmax(78px,1fr)) 84px}
+.sc{padding:6px 4px;align-items:center;text-align:center}.sc b{display:flex;flex-direction:column;line-height:1.25}.sc b i{display:none}
+.gh{flex-direction:column;gap:0}.gh>span{text-align:center}
+.grid .sum{position:sticky;right:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #fff;border-radius:18px;background:#e9f2f0f5;box-shadow:-6px 0 12px #2e27350f;padding:4px;min-height:72px;line-height:1.2}
+.grid button.sum{cursor:pointer}.sum b{font-size:17px}.sum span{font-size:13px}.sum small{font-size:10px;color:var(--mute);white-space:nowrap}
+.gh.sumh{position:sticky;right:0;z-index:2;background:#f2f7f6;border-radius:16px;font-size:12px;text-align:center;flex-direction:column;gap:0;font-weight:600}
+.sc b i{font-style:normal}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border-radius:99px;background:#f4f1f8}.chips button span{margin-left:6px;color:var(--mute);font-size:13px}.chips button.on{border-color:#316a65;background:#e6efee}
+.typerow{display:grid;grid-template-columns:1fr 1fr 44px;gap:6px;margin:10px 0}.typerow input{grid-column:1/-1}.typerow button{padding:0}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14px}.line b{white-space:nowrap}.line.grand{border-top:1px solid var(--line);margin-top:4px;font-size:18px}
+.paybox{background:#f4f1f8;border-radius:18px;padding:8px 14px;margin:10px 0}
+.monthcard{margin-top:12px;background:#ffffffb3;border:1px solid #fff;border-radius:22px;padding:12px}
+.paytable td,.paytable th{white-space:nowrap}
+@media(max-width:520px){
+  .sched{padding:10px}
+  .grid{grid-template-columns:70px repeat(7,minmax(70px,1fr)) 62px;gap:4px}
+  .grid .who{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}.grid .who .ava:not(.pic){display:none}
+  .sc{border-radius:16px;padding:6px 4px;align-items:center;text-align:center}.sc b{display:flex;flex-direction:column;line-height:1.25}.sc b i{display:none}.sc span{font-size:11px;white-space:normal}
+  .gh{flex-direction:column;gap:0}.gh span{text-align:center;font-size:11px}
+  .sum small{white-space:normal;text-align:center}
+  dialog.sheet{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:26px 26px 0 0}
+}
+.sc.unconf{border:2px solid #d98a00;background-image:repeating-linear-gradient(135deg,#ffedc2aa 0 6px,transparent 6px 12px);opacity:1}
+.sc .wait{position:absolute;top:-4px;right:-3px;width:17px;height:17px;border-radius:50%;background:#d98a00;color:#fff;font-style:normal;font-weight:700;font-size:11px;line-height:17px;text-align:center}
+.confirmbar,.waitbox{background:#ffefc9;border:1px solid #e9b949;border-radius:22px;padding:8px 8px 8px 16px;margin-bottom:10px}
+.confirmbar{display:flex;gap:10px;align-items:center;justify-content:space-between}.confirmbar button{border-radius:99px}
+.waitbox{padding:10px 14px}.waitbox small{display:block;margin:2px 0}.waitbox button{margin-top:8px}
+.ava.pic{overflow:hidden}.ava img{width:100%;height:100%;object-fit:cover}.ava.big{flex:0 0 64px;width:64px;height:64px;font-size:22px}
+.filebtn{display:inline-block;margin:0;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:#fff;color:var(--ink);font-size:14px}.filebtn input{position:absolute;opacity:0;width:1px;height:1px}
+.monthpick{width:auto;margin:0}.hist{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:6px;text-align:left}.hist.on{border-color:#316a65;background:#e6efee}
+.paidbox{background:var(--ok);color:var(--oki);border-radius:18px;padding:10px 14px;margin:10px 0}.paidtag{color:var(--oki);font-weight:600}.paybtn{width:100%;margin-top:6px;border:2px solid #316a65;color:#316a65;font-weight:600;border-radius:99px}
+.tick{display:flex;gap:8px;align-items:center;margin:8px 0}.tick input{width:auto;min-width:18px;margin:0}
 </style>
 </head>
 <body>
@@ -106,7 +177,7 @@ body.scrolls .wrap{padding-right:38px}
   <header>
     <div class="brand"><div class="eyebrow" id="eyebrow"></div><h1 id="h1">Cafe TEAM</h1></div>
     <div id="motto"><p class="serif" data-l="en">Hospitality is the ability to make someone <em>feel comfortable</em> in an unfamiliar environment.</p><p class="serif" data-l="ru" hidden>Гостеприимство — это умение сделать так, чтобы человеку было <em>комфортно</em> в незнакомой обстановке.</p></div>
-    <div class="actions"><div class="row"><button class="s" id="bell" data-act="bell" aria-label="Notifications" hidden></button><button class="s" id="who" data-act="who"></button><button class="s" data-act="settings" aria-label="Settings">⚙</button></div><div class="row"><span class="mute" id="sync"></span><div class="lang" role="group" aria-label="Language"><button type="button" data-act="lang" data-id="en">EN</button><button type="button" data-act="lang" data-id="ru">RU</button></div></div></div>
+    <div class="actions"><div class="row"><button class="s" id="bell" data-act="bell" aria-label="Notifications" hidden></button><button class="s" id="who" data-act="who"></button></div><div class="row"><span class="mute" id="sync"></span><div class="lang" role="group" aria-label="Language"><button type="button" data-act="lang" data-id="en">EN</button><button type="button" data-act="lang" data-id="ru">RU</button></div></div></div>
   </header>
   <div id="demo"></div>
   <nav id="nav"></nav>
@@ -115,13 +186,20 @@ body.scrolls .wrap{padding-right:38px}
 <div id="vs" hidden><button type="button" class="up" aria-label="Scroll up"></button><div id="vtrack" role="slider" aria-label="Page position"><div id="vfill"></div><div id="vknob"></div></div><button type="button" class="down" aria-label="Scroll down"></button></div>
 <div id="notif" hidden></div>
 <dialog id="dlg"></dialog>
+<script src="config.js"></script>
 <script>
 "use strict";
 /* ---------- storage ---------- */
 const mem={};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}},
   set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let cfg=LS.get('ft_cfg',{url:'',key:''}), R=LS.get('ft_rec',{}), outbox=LS.get('ft_out',{}), since=LS.get('ft_since',0);
+/* the address of the Apps Script web app comes from config.js; empty = demo on this device */
+const SERVER=String(window.SERVER||'').trim();
+let cfg={url:SERVER,token:LS.get('ft_token','')};
+/* switching between demo and the sheet starts with a clean device */
+if(LS.get('ft_server','')!==SERVER){['ft_rec','ft_out','ft_since','ft_token','ft_todo','ft_team'].forEach(k=>{delete mem[k];try{localStorage.removeItem(k)}catch(e){}});LS.set('ft_server',SERVER);cfg.token=''}
+let R=LS.get('ft_rec',{}), outbox=LS.get('ft_out',{}), since=LS.get('ft_since',0);
+if(LS.get('ft_schema',1)<2){since=0;LS.set('ft_since',0);LS.set('ft_schema',2)}
 const save=()=>{LS.set('ft_rec',R);LS.set('ft_out',outbox);LS.set('ft_since',since)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function put(t,id,data,opt={}){const k=t+':'+id;R[k]={t,id,u:opt.u||Date.now(),x:!!opt.del,d:data};outbox[k]=1;save();if(!opt.quiet){render();sync()}}
@@ -140,7 +218,7 @@ async function photoGet(id){if(pmem[id])return pmem[id];if(SEED_PHOTOS[id])retur
 const RU={"Owner": "Владелец", "Change assignee": "Сменить ответственного", "Delete": "Удалить", "Delete task?": "Удалить задачу?", "Deleted tasks": "Удалённые задачи", "Keep at least one owner": "Нужен хотя бы один владелец", "Task": "Задача", "Result": "Результат", "Photo required": "Нужно фото", "Photo (optional)": "Фото (необязательно)", "Photo required to complete": "Фото обязательно при выполнении", "Position": "Должность", "Close": "Закрыть", "OK": "Сохранить", "Front of house": "Зал", "Team Mode": "Команда", "staff": "сотрудник", "One board for the whole team each day. Do it, then tap the square. Three in a row is bingo.": "Одна доска на всю команду на день. Сделайте действие и нажмите на клетку. Три в ряд означают бинго.", "Only they or a manager can undo it.": "Отменить может только этот сотрудник или управляющий.", "Marked by": "Отметил", "Bingo": "Бинго", "Hospitality Bingo": "Бинго гостеприимства", "BINGO!": "БИНГО!", "Demo: data stays on this device.": "Демо: данные хранятся только на этом устройстве.", "Syncing…": "Синхронизация…", "Offline, waiting:": "Нет связи, в очереди:", "Saved": "Сохранено", "One item per line: English | Russian. Edit in the morning: today's ticks follow line order.": "Один пункт в строке: английский | русский. Меняйте утром: сегодняшние отметки привязаны к порядку строк.", "8 lines: English | Russian": "8 строк: английский | русский", "Google Apps Script URL and access key. Empty = demo on this device.": "Адрес Google Apps Script и ключ доступа. Пусто = демо на этом устройстве.", "Title: EN | ID | RU": "Название: EN | ID | RU", "Category": "Категория", "Text (English)": "Текст на английском", "Text (Indonesian)": "Текст на индонезийском", "Title: EN | RU": "Название: EN | RU", "Quiz question (optional): EN | RU": "Вопрос теста (необязательно): EN | RU", "Text (Russian, optional)": "Текст на русском (необязательно)", "Quiz question (optional): EN | ID | RU": "Вопрос теста (необязательно): EN | ID | RU", "Quiz needs a correct and a wrong answer": "Нужен правильный и хотя бы один неправильный ответ", "Use a script.google.com address": "Нужен адрес на script.google.com", "No connection:": "Нет соединения:", "Key": "Ключ", "Edit": "Изменить", "Total": "Всего", "Checklist": "Чек-листы", "d": "дн.", "Sign in to see your progress": "Войдите, чтобы видеть прогресс", "Manager or director only": "Только для управляющего или директора", "Unsaved data. Wait for “Saved” first": "Есть несохранённые данные. Дождитесь «Сохранено»", "Keep at least one manager": "Нужен хотя бы один управляющий", "Cannot read this photo": "Не получается открыть фото", "Not yet, read again": "Пока неверно, перечитайте", "Check review photos": "Проверка фото отзывов", "Assign (optional)": "Исполнитель (необязательно)", "Need exactly 8 lines": "Нужно ровно 8 строк", "Report a problem": "Сообщить о проблеме", "No reviews yet": "Отзывов пока нет", "What to do": "Что сделать", "No problems": "Проблем нет", "Write the task": "Напишите задачу", "Photo (required)": "Фото (обязательно)", "Correct answer": "Правильный ответ", "Take the quiz": "Пройти тест", "I have read it": "Прочитано", "Recently done": "Недавно выполнено", "Recorded for": "Запишется на", "No events": "Событий нет", "Checklists today": "Чек-листы сегодня", "Who are you?": "Кто вы?", "Open tasks": "Открытые задачи", "Make task": "Сделать задачей", "Team member": "Сотрудник", "All done": "Всё сделано", "Add mine": "Добавить свои", "My reviews": "Мои отзывы", "Last week": "Прошлая неделя", "Open problems": "Открытые проблемы", "Nothing yet": "Пока пусто", "This week": "Эта неделя", "My entries": "Мои записи", "Wrong PIN": "Неверный PIN", "New task": "Новая задача", "Dashboard": "Сводка", "By person": "По сотрудникам", "Tasks done": "Сделано задач", "Connection": "Подключение", "Anyone": "Любой", "Checklists": "Чек-листы", "Rejected": "Отклонено", "Restore": "Вернуть", "Problems": "Проблемы", "Waiting": "Ждут", "Training": "Обучение", "Works here": "Работает", "Coming up": "Ближайшие события", "Report": "Сообщить", "Problem": "Проблемы", "Manager": "Управляющий", "Sign out": "Выйти", "How many": "Сколько", "Today": "Сегодня", "Reviews": "Отзывы", "Lessons": "Уроки", "Done?": "Выполнено?", "Learn": "Обучение", "Sign in": "Войти", "Manage": "Управление", "Lesson": "Урок", "Done": "Готово", "Back": "Назад", "Passed": "Пройдено", "Reject": "Отклонить", "Open (status)": "Открыта", "Events": "События", "Remove": "Удалить", "Date": "Дата", "To do": "Задачи", "Week": "Неделя", "Month": "Месяц", "Fixed": "Решено", "Left": "Уволен", "Wrong": "Неправильный", "Event": "Событие", "Add": "Добавить", "Role": "Роль", "Name": "Имя", "Open": "Открыть", "Team": "Команда", "Time": "Время", "Opening": "Открытие", "Mid shift": "Середина дня", "Closing": "Закрытие", "Tidy": "Порядок", "Turn on coffee machine and grinder": "Включить кофемашину и кофемолку", "Check milk and dates": "Проверить молоко и сроки", "Wipe tables and chairs": "Протереть столы и стулья", "Check toilet: soap, paper": "Проверить туалет: мыло, бумага", "Count cash float": "Пересчитать размен в кассе", "Restock cups, lids, straws": "Пополнить стаканы, крышки, трубочки", "Clean milk station": "Убрать молочную станцию", "Check toilet": "Проверить туалет", "Hand over tasks to 2nd shift": "Передать дела второй смене", "Clean coffee machine": "Помыть кофемашину", "Put milk in fridge": "Убрать молоко в холодильник", "Take out trash": "Вынести мусор", "Close cash report": "Закрыть кассовый отчёт", "Turn off tablet and lights": "Выключить планшет и свет", "Arrange menus": "Разложить меню", "Clean display window": "Помыть витрину", "Water plants": "Полить цветы", "Greet within 10 seconds": "Поздороваться за 10 секунд", "Use the guest’s name": "Обратиться по имени", "Ask how the drink tastes": "Спросить, как напиток", "Walk around the tables": "Обойти столы", "Recommend your favourite": "Посоветовать своё любимое", "Offer time to decide": "Дать время выбрать", "Invite them back": "Пригласить снова", "Ask for a review": "Попросить отзыв", "Greeting a guest": "Приветствие гостя", "Handling a complaint": "Работа с жалобой", "Latte (sample recipe)": "Латте (пример рецепта)", "Service": "Сервис", "Recipes": "Рецепты", "You are busy and a guest comes in. What do you do?": "Вы заняты, и заходит гость. Что делать?", "Greet and say you will be right there": "Поздороваться и сказать, что сейчас подойдёте", "Finish your work first": "Сначала доделать свои дела", "Wait until the guest calls": "Ждать, пока гость позовёт", "The drink is wrong. What is first?": "Напиток не тот. Что сделать сначала?", "Listen and apologise": "Выслушать и извиниться", "Explain it is the barista’s mistake": "Объяснить, что ошибся бариста", "Offer a discount at once": "Сразу предложить скидку", "Fix the wobbly table by the window": "Починить шатающийся стол у окна", "Print new table numbers": "Напечатать новые номера столов", "Refill napkin holders": "Заполнить салфетницы", "Birthday table, 8 guests": "День рождения, стол на 8 гостей", "Look up, smile and say hello within 10 seconds, even if you are busy.\nIf you cannot serve yet, say: \"I will be with you in a moment.\"": "Поднимите глаза, улыбнитесь и поздоровайтесь за 10 секунд, даже если заняты.\nЕсли пока не можете обслужить, скажите: «Одну минуту, сейчас подойду».", "Listen without interrupting. Apologise. Offer a fix (remake or replace). Tell the manager.": "Выслушайте, не перебивая. Извинитесь. Предложите решение (переделать или заменить). Сообщите управляющему.", "SAMPLE: replace with your recipe.\n1. Espresso 1 shot.\n2. Steam milk to 60–65 °C.\n3. Pour with a thin layer of foam.": "ПРИМЕР: замените своим рецептом.\n1. Эспрессо, 1 шот.\n2. Взбейте молоко до 60–65 °C.\n3. Влейте с тонким слоем пены."};
 
 const pair=(a,b)=>b&&b!==a?a+' / '+b:a;
-Object.assign(RU,{"Bingo by day":"Бинго по дням","Edit list":"Редактировать список","Keep at least one item":"Оставьте хотя бы один пункт","Tick the box if a photo is required.":"Поставьте галочку, если нужно фото.","Created":"Создана","Deadline":"Дедлайн","Overdue":"Просрочена","Done tasks":"Выполненные задачи","Hide":"Скрыть","late":"с опозданием",
+Object.assign(RU,{"Sign in with your name and PIN.":"Войдите: имя и PIN.","Loading…":"Загрузка…","No internet. Signing in needs a connection.":"Нет интернета. Для входа нужна связь.","Too many wrong PINs. Try again later.":"Слишком много неверных PIN. Попробуйте позже.","New PIN (empty = keep)":"Новый PIN (пусто = не менять)","4–8 digits; manager and owner at least 6.":"4–8 цифр; у менеджера и владельца не меньше 6.","Manager and owner need at least 6 digits":"Менеджеру и владельцу нужно не меньше 6 цифр","No PIN yet":"PIN не задан","Delete event?":"Удалить событие?","Bingo by day":"Бинго по дням","Edit list":"Редактировать список","Keep at least one item":"Оставьте хотя бы один пункт","Tick the box if a photo is required.":"Поставьте галочку, если нужно фото.","Created":"Создана","Deadline":"Дедлайн","Overdue":"Просрочена","Done tasks":"Выполненные задачи","Hide":"Скрыть","late":"с опозданием",
 "My tasks":"Мои задачи","No tasks assigned to you":"Назначенных вам задач нет","Send report":"Отправить отчёт","Send again":"Отправить ещё раз","Report sent":"Отчёт отправлен",
 "Take photo first for":"Сначала приложите фото","Not done":"Не выполнено","Done":"Готово","Add item":"Добавить пункт","Item":"Пункт","Photo":"Фото","Checklist reports":"Отчёты чек-листов",
 "Tick the box if a photo is required. Clear a line to delete it.":"Поставьте галочку, если нужно фото. Чтобы удалить пункт, сотрите строку."});
@@ -150,11 +228,12 @@ const P=en=>`<p class="mute">${T(en)}</p>`;
 const roleName=r=>r==='owner'?T('Owner','Pemilik'):r==='manager'?T('Manager','Manajer'):T('staff','staf');
 
 /* ---------- sync with Google Apps Script ---------- */
-async function api(body){const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:cfg.key,...body})});
-  const j=await r.json();if(!j.ok)throw new Error(j.error||'server error');return j}
+async function api(body){const r=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:cfg.token,...body})});
+  const j=await r.json();if(!j.ok){if(j.error==='auth')signedOut();throw new Error(j.error||'server error')}return j}
+function signedOut(){cfg.token='';LS.set('ft_token','');me=null;$('#dlg').close();render()}
 let syncing=false,again=false,syncErr='';
 async function sync(){
-  if(!cfg.url)return status();
+  if(!cfg.url||!cfg.token)return status();
   if(syncing){again=true;return}
   syncing=true;status();
   try{
@@ -178,9 +257,14 @@ async function sync(){
         it.file=(await api({action:'photo',id:it.photo,data:data.split(',')[1]})).fileId;added=true}
       if(added){const {id,...d}=rp;put('report',id,d,{quiet:true})}
     }
+    for(const nt of all('note').filter(n=>n.photo&&!n.file)){
+      const data=await photoGet(nt.photo);if(!data)continue;
+      const j=await api({action:'photo',id:nt.photo,kind:'sick',owner:nt.id.slice(11),data:data.split(',')[1]});
+      const now=get('note',nt.id);if(now&&now.photo===nt.photo)put('note',nt.id,{...now,file:j.fileId},{quiet:true});
+    }
     const sent=Object.keys(outbox).map(k=>R[k]).filter(Boolean);
     const j=await api({action:'sync',since,changes:sent});
-    sent.forEach(r=>{const k=r.t+':'+r.id;if(R[k]&&R[k].u===r.u)delete outbox[k]});
+    sent.forEach(r=>{const k=r.t+':'+r.id;if(R[k]&&R[k].u===r.u){delete outbox[k];if(cfg.url&&r.t==='staff')delete R[k].d.pin}});
     let changed=false;
     j.records.forEach(r=>{const k=r.t+':'+r.id;if(!outbox[k]&&(!R[k]||R[k].u!==r.u)){R[k]=r;changed=true}});
     since=j.seq;syncErr='';save();if(changed)render();
@@ -217,14 +301,35 @@ const user=()=>me&&get('staff',me);
 const isOwner=()=>user()?.role==='owner';
 const isBoss=()=>isOwner()||user()?.role==='manager';
 const tasks=()=>all('task').filter(t=>!t.deletedAt);
-function modal(html,onOk){const d=$('#dlg');
+function modal(html,onOk){const d=$('#dlg');d.classList.remove('sheet');
   d.innerHTML=`<form>${html}<div class="row" style="margin-top:16px"><button type="button" data-act="close">${T('Close','Tutup')}</button>${onOk?`<button class="p">${T('OK','Simpan')}</button>`:''}</div><p class="badge bad" id="err" hidden></p></form>`;
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const msg=await onOk?.(new FormData(e.target));
     if(typeof msg==='string'){$('#err').hidden=false;$('#err').textContent=msg}else if(msg!==false)d.close()};
   if(!d.open)d.showModal()}
 function signIn(then){
+  if(SERVER)return serverSignIn(then);
   modal(`<h3>${T('Who are you?','Siapa kamu?')}</h3><label>${T('Name','Nama')}</label><select name="id">${staff().map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('')}</select><label>PIN</label><input name="pin" type="password" inputmode="numeric" maxlength="8" required autocomplete="off">`,
   f=>{const s=get('staff',f.get('id'));if(!s||s.pin!==f.get('pin'))return T('Wrong PIN','PIN salah');me=f.get('id');render();if(then){setTimeout(then,0)}})}
+async function serverSignIn(then){
+  const head=`<h3>${T('Who are you?','Siapa kamu?')}</h3>`;
+  modal(head+P('Loading…'));
+  let list;try{list=(await api({action:'names'})).names}catch(e){return modal(head+P('No internet. Signing in needs a connection.'))}
+  if(!$('#dlg').open)return;
+  const lastId=LS.get('ft_last','');
+  modal(head+`<label>${T('Name','Nama')}</label><select name="id">${list.map(s=>`<option value="${esc(s.id)}" ${s.id===lastId?'selected':''}>${esc(s.name)}</option>`).join('')}</select><label>PIN</label><input name="pin" type="password" inputmode="numeric" maxlength="8" required autocomplete="off">`,
+  async f=>{let j;
+    try{j=await api({action:'login',id:f.get('id'),pin:f.get('pin')})}catch(e){return e.message==='locked'?T('Too many wrong PINs. Try again later.'):e.message==='wrong pin'?T('Wrong PIN','PIN salah'):T('No internet. Signing in needs a connection.')}
+    if(cfg.token&&Object.keys(outbox).length)await sync();
+    cfg.token=j.token;LS.set('ft_token',j.token);LS.set('ft_last',j.id);
+    while(syncing)await new Promise(r=>setTimeout(r,200));
+    if(LS.get('ft_viewer','')!==j.id){for(const k in R)if(!outbox[k])delete R[k];since=0;save();LS.set('ft_viewer',j.id)}
+    while(syncing)await new Promise(r=>setTimeout(r,200));
+    await sync();
+    if(!get('staff',j.id))return T('No internet. Signing in needs a connection.');
+    me=j.id;
+    /* an empty sheet gets the starting checklists, lessons and tasks from the first manager */
+    if(isBoss()&&!Object.values(R).some(r=>r.t==='list')){seed(false,true);sync()}
+    render();if(then){setTimeout(then,0)}})}
 const need=fn=>user()?fn():signIn(fn);
 setInterval(()=>{if(me&&Date.now()-last>5*60e3){me=null;$('#dlg').close();render()}},15000);
 document.addEventListener('pointerdown',()=>last=Date.now());
@@ -251,6 +356,8 @@ V.tasks=()=>{const t=tasks(),open=t.filter(x=>!x.doneAt).sort((a,b)=>late(b)-lat
   ${isBoss()?`<button style="margin-top:14px" data-act="showDone">${showDone?T('Hide'):T('Done tasks')} (${done.length})</button>
   ${showDone?done.map(x=>`<div class="card row"><div class="grow"><b>${bi(x.title)}</b><div class="mute">${dates(x)}</div><div class="mute">✓ ${nameOf(x.doneBy)} · ${stamp(x.doneAt)} ${late(x)?`<span class="badge bad">${T('late')}</span>`:''}</div></div>${thumb(x.proof,x.proofFile,T('Result','Hasil'))}${delBtn(x.id)}</div>`).join(''):''}`:''}`};
 
+function eventForm(id){need(()=>{if(!isBoss())return;const e=(id&&get('event',id))||{date:ymd(),time:'',title:''};
+  modal(`<h3>${T('Event','Acara')}</h3><label>${T('Date','Tanggal')}</label><input type="date" name="d" required value="${esc(e.date)}"><label>${T('Time','Jam')}</label><input type="time" name="h" value="${esc(e.time)}"><label>${T('Name','Nama')}</label><input name="t" required value="${esc(e.title)}">`,f=>{if(isBoss())put('event',id||uid(),{date:f.get('d'),time:f.get('h'),title:f.get('t')})})})}
 const events=(a,b)=>all('event').filter(e=>e.date>=a&&e.date<=b).sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
 const tick=(list,item)=>get('tick',`${ymd()}_${list}_${item}`);
 const progress=l=>{const n=l.items.length;return [l.items.filter((_,i)=>tick(l.id,i)?.on).length,n]};
@@ -263,8 +370,8 @@ V.checks=()=>{
     ${l.items.map((it,i)=>{const k=tick(sub,i),on=k?.on,req=needs(l,i);return `<div class="item"><button class="check ${on?'done':''}" data-act="tick" data-id="${i}"><span class="box">${on?'✓':''}</span><span class="grow">${bi(it)}${req?` <span class="badge warn">📷 ${T('Photo required','Foto wajib')}</span>`:''}</span><span class="mute">${on?nameOf(k.by):''}</span></button>${on&&k.photo?thumb(k.photo,k.file,T('Photo')):`<button class="s cam ${req?'req':''}" data-act="itemPhoto" data-id="${i}" aria-label="${T('Photo')}">📷</button>`}</div>`}).join('')}
     ${r?`<div class="card">✓ <b>${T('Report sent')}</b> · ${nameOf(r.by)} · ${stamp(r.at)} · ${r.items.filter(x=>x.on).length}/${r.items.length}</div>`:''}
     <button class="p" style="width:100%;margin-top:10px" data-act="sendReport">${r?T('Send again'):T('Send report')}</button>`}
-  const ev=events(ymd(),addDays(ymd(),7));
-  return `<div class="card"><h3>${T('Coming up','Acara')}</h3>${ev.map(e=>`<div class="row" style="margin-top:8px"><span class="grow"><span class="mute">${e.date===ymd()?T('Today','Hari ini'):nice(e.date)} ${esc(e.time)}</span> <b>${bi(e.title)}</b></span></div>`).join('')||`<p class="mute">${T('No events','Tidak ada acara')}</p>`}</div>
+  const ev=events(ymd(),isBoss()?'9999':addDays(ymd(),7));
+  return `<div class="card"><div class="row"><h3 class="grow">${T('Coming up','Acara')}</h3>${isBoss()?`<button class="s" data-act="newEvent">+ ${T('Add','Tambah')}</button>`:''}</div>${ev.map(e=>`<div class="row" style="margin-top:8px"><span class="grow"><span class="mute">${e.date===ymd()?T('Today','Hari ini'):nice(e.date)} ${esc(e.time)}</span> <b>${bi(e.title)}</b></span>${isBoss()?`<button class="s" data-act="editEvent" data-id="${esc(e.id)}" aria-label="${T('Edit','Ubah')}">✎</button><button class="s" data-act="delEvent" data-id="${esc(e.id)}" aria-label="${T('Delete','Hapus')}">🗑</button>`:''}</div>`).join('')||`<p class="mute">${T('No events','Tidak ada acara')}</p>`}</div>
   <div class="tiles">${lists().map((l,i)=>{const [d,n]=progress({...l});return `<button class="tile" data-act="open" data-id="${l.id}" style="background:var(--c${i%4+1})"><b>${bi(l.title)}</b><br><span class="badge ${n&&d===n?'ok':''}">${d} / ${n}</span>${report(l.id)?` <span class="badge ok">✓ ${T('Report sent')}</span>`:''}</button>`}).join('')}</div>`};
 
 V.learn=()=>{const ls=all('lesson').sort((a,b)=>a.title.localeCompare(b.title));
@@ -319,22 +426,25 @@ V.boss=()=>{if(!isBoss())return `<div class="card"><p>${T('Manager or director o
   <h3>${T('Checklist reports')}</h3>${all('report').filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>b.at-a.at).map(r=>`<div class="card"><b>${bi(r.title)}</b> · ${r.items.filter(x=>x.on).length}/${r.items.length}<div class="mute">${nameOf(r.by)} · ${stamp(r.at)}</div>${r.items.filter(x=>!x.on).map(x=>`<div class="mute">✗ ${bi(x.text)}</div>`).join('')}<div class="row" style="justify-content:flex-start">${r.items.filter(x=>x.photo).map(x=>thumb(x.photo,x.file,tx(x.text))).join('')}</div></div>`).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
   <h3>${T('Check review photos','Cek foto ulasan')}</h3>${entries.map(reviewRow).join('')||`<p class="mute">${T('Nothing yet','Belum ada')}</p>`}
   <h3 style="margin-top:20px">${T('Manage','Kelola')}</h3>
-  <div class="card"><div class="row"><b>${T('Team','Tim')}</b><button class="s" data-act="editStaff" data-id="">+ ${T('Add','Tambah')}</button></div>${staff().map(s=>`<div class="row" style="margin-top:8px"><span>${esc(s.name)} <span class="mute">${esc(s.position||'')}</span> <span class="badge">${roleName(s.role)}</span></span>${s.role!=='owner'||isOwner()?`<button class="s" data-act="editStaff" data-id="${s.id}">${T('Edit','Ubah')}</button>`:''}</div>`).join('')}</div>
+  <div class="card"><div class="row"><b>${T('Team','Tim')}</b><button class="s" data-act="editStaff" data-id="">+ ${T('Add','Tambah')}</button></div>${staff().map(s=>`<div class="row" style="margin-top:8px">${avatar(s)}<span style="flex:1">${esc(s.name)} <span class="mute">${esc(s.position||'')}</span> <span class="badge">${roleName(s.role)}</span>${SERVER&&!s.hasPin?` <span class="badge warn">${T('No PIN yet')}</span>`:''}</span>${s.role!=='owner'||isOwner()?`<button class="s" data-act="editStaff" data-id="${s.id}">${T('Edit','Ubah')}</button>`:''}</div>`).join('')}</div>
   <div class="card"><b>${T('Checklists','Daftar')}</b><div class="row" style="justify-content:flex-start;margin-top:8px">${lists().map(l=>`<button class="s" data-act="editList" data-id="${l.id}">${bi(l.title)}</button>`).join('')}<button class="s" data-act="editBingo">${T('Bingo','Bingo')}</button></div></div>
   <div class="card"><div class="row"><b>${T('Lessons','Materi')}</b><button class="s" data-act="editLesson" data-id="">+ ${T('Add','Tambah')}</button></div>${ls.map(l=>`<div class="row" style="margin-top:8px"><span class="grow">${bi(l.title)}</span><button class="s" data-act="editLesson" data-id="${l.id}">${T('Edit','Ubah')}</button></div>`).join('')}</div>
   <div class="card"><div class="row"><b>${T('Events','Acara')}</b><button class="s" data-act="newEvent">+ ${T('Add','Tambah')}</button></div>${events(ymd(),'9999').map(e=>`<div class="row" style="margin-top:8px"><span class="grow">${nice(e.date)} ${esc(e.time)} · ${bi(e.title)}</span><button class="s" data-act="delEvent" data-id="${e.id}">${T('Remove','Hapus')}</button></div>`).join('')}</div>`};
 
-const TABS=()=>[['tasks',T('To do','Tugas')],['checks',T('Checklists','Daftar')],['learn',T('Learn','Belajar')],['bingo',T('Bingo','Bingo')],['reviews',T('Reviews','Ulasan')],['problem',T('Problem','Masalah')],['boss',T('Manager','Manajer')]];
+const TABS=()=>[['tasks',T('To do','Tugas')],['checks',T('Checklists','Daftar')],['schedule',T('Schedule')],['learn',T('Learn','Belajar')],['bingo',T('Bingo','Bingo')],['reviews',T('Reviews','Ulasan')],['problem',T('Problem','Masalah')],['boss',T('Manager','Manajer')]];
 function render(){
+  if(dragging?.on)return;
   const n=tasks().filter(t=>!t.doneAt).length;
   $('#eyebrow').textContent=T('Front of house','Tim depan');document.documentElement.lang=lang;
   document.querySelectorAll('#motto [data-l]').forEach(p=>p.hidden=p.dataset.l!==lang);
   document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.id===lang);b.setAttribute('aria-pressed',b.dataset.id===lang)});
   $('#nav').innerHTML=TABS().map(([k,l])=>`<button data-act="tab" data-id="${k}" class="${tab===k?'on':''}">${l}${k==='tasks'&&n?` (${n})`:''}</button>`).join('');
   $('#who').innerHTML=user()?`${esc(user().name)}<span class="wide"> · ${T('Sign out','Keluar')}</span><span class="narrow"> ⎋</span>`:`<span class="wide">${T('Sign in','Masuk')}</span><span class="narrow">${T('Sign in')}</span>`;
+  const locked=!!SERVER&&!cfg.token;document.querySelector('nav').hidden=locked;
   $('#demo').innerHTML=cfg.url?'':`<div class="demo">${T('Demo: data stays on this device.','Demo: data hanya di perangkat ini.')}</div>`;
-  $('#view').innerHTML=V[tab]();bellState();autoBell();
+  $('#view').innerHTML=locked?`<div class="card"><p>${T('Sign in with your name and PIN.')}</p><button class="p" data-act="who">${T('Sign in','Masuk')}</button></div>`:V[tab]();bellState();autoBell();
   status();
+  if($('#gridwrap'))$('#gridwrap').scrollLeft=schedX;
   document.querySelectorAll('img[data-photo]').forEach(async img=>{let d=await photoGet(img.dataset.photo);
     if(!d&&img.dataset.file&&cfg.url){try{d='data:image/jpeg;base64,'+(await api({action:'getPhoto',fileId:img.dataset.file})).data;await photoSet(img.dataset.photo,d)}catch(e){}}
     if(d)img.src=d});
@@ -361,7 +471,8 @@ function saveList(id){const l=get('list',id),items=[],photo=[],from=[];
   put('list',id,{...l,items,photo})}
 /* notification list that drops down under the bell */
 function drawBell(){const box=$('#notif'),list=mine();
-  box.innerHTML=`<b class="head">${T('My tasks')}</b>${list.map(t=>`<button type="button" class="note ${late(t)?'late':''}" data-act="goTask"><b>${bi(t.title)}</b>${t.deadline?`<span class="mute">${T('Deadline')}: ${nice(t.deadline)}${late(t)?` · ${T('Overdue')}`:''}</span>`:''}</button>`).join('')||`<p class="mute">${T('No tasks assigned to you')}</p>`}`;
+  const news=notices(),toConfirm=isOwner()?unconfirmed():[];
+  box.innerHTML=`${toConfirm.length?`<button type="button" class="note" data-act="goSched" data-id="${esc(toConfirm[0].id.slice(0,10))}"><b>${T('Schedule changes to confirm')}</b><span class="mute">${toConfirm.length}</span></button>`:''}${news.length?`<b class="head">${T('Schedule')}</b>${news.map(n=>`<button type="button" class="note" data-act="goSched" data-id="${esc(n.dates[0])}"><b>${T('Schedule changed')}</b><span class="mute">${n.dates.map(nice).join(', ')}</span></button>`).join('')}`:''}<b class="head">${T('My tasks')}</b>${list.map(t=>`<button type="button" class="note ${late(t)?'late':''}" data-act="goTask"><b>${bi(t.title)}</b>${t.deadline?`<span class="mute">${T('Deadline')}: ${nice(t.deadline)}${late(t)?` · ${T('Overdue')}`:''}</span>`:''}</button>`).join('')||`<p class="mute">${T('No tasks assigned to you')}</p>`}`;
   const r=$('#bell').getBoundingClientRect(),w=box.offsetWidth,vw=document.documentElement.clientWidth;
   box.style.top=r.bottom+scrollY+10+'px';
   const left=Math.max(10,Math.min(r.left+r.width/2-w/2,vw-w-10));box.style.left=left+'px';
@@ -371,10 +482,10 @@ const closeBell=()=>{$('#notif').hidden=true};
 addEventListener('click',e=>{if(!e.target.closest('#notif,#bell'))closeBell()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')closeBell()});
 addEventListener('resize',()=>{if(!$('#notif').hidden)drawBell()});
-function bellState(){const b=$('#bell');b.hidden=!user();if(b.hidden)return closeBell();const n=mine().length;
+function bellState(){const b=$('#bell');b.hidden=!user();if(b.hidden)return closeBell();const n=mine().length+notices().length+(isOwner()&&unconfirmed().length?1:0);
   b.innerHTML='🔔'+(n?`<i>${n}</i>`:'');if(!$('#notif').hidden)drawBell();b.classList.toggle('new',!!n&&LS.get('ft_bell',{})[me]!==ymd())}
 /* opens once a day by itself for the person who has tasks */
-const autoBell=()=>setTimeout(()=>{if(user()&&!$('#dlg').open&&mine().length&&LS.get('ft_bell',{})[me]!==ymd())openBell()},300);
+const autoBell=()=>setTimeout(()=>{if(user()&&!$('#dlg').open&&(mine().length||notices().length||(isOwner()&&unconfirmed().length))&&LS.get('ft_bell',{})[me]!==ymd())openBell()},300);
 
 /* ---------- scroll slider ---------- */
 const scrollMax=()=>document.documentElement.scrollHeight-innerHeight;
@@ -447,11 +558,15 @@ const A={
   toTask:id=>{const p=get('problem',id);put('task','pr_'+id,{title:p.text,assignee:'',by:me,createdAt:Date.now()});tab='tasks';render()},
   editStaff:id=>{const s=id?get('staff',id):{name:'',position:'',pin:'',role:'staff'};
     if(!isBoss()||(s.role==='owner'&&!isOwner()))return;
-    modal(`<h3>${T('Team member','Anggota tim')}</h3><label>${T('Name','Nama')}</label><input name="n" required value="${esc(s.name)}"><label>${T('Position','Jabatan')}</label><input name="j" value="${esc(s.position||'')}"><label>PIN (4–8)</label><input name="p" required pattern="[0-9]{4,8}" inputmode="numeric" value="${esc(s.pin)}"><label>${T('Role','Peran')}</label><select name="r"><option value="staff">${roleName('staff')}</option><option value="manager" ${s.role==='manager'?'selected':''}>${roleName('manager')}</option>${isOwner()?`<option value="owner" ${s.role==='owner'?'selected':''}>${roleName('owner')}</option>`:''}</select>${id?`<label>Status</label><select name="x"><option value="1">${T('Works here','Aktif')}</option><option value="0">${T('Left','Keluar')}</option></select>`:''}`,
-    f=>{const active=f.get('x')!=='0',role=f.get('r');
+    modal(`<h3>${T('Team member','Anggota tim')}</h3><label>${T('Photo')}</label><div class="row">${avatar(s.name?s:{name:'+'},'big')}<input type="file" name="ph" accept="image/*"></div>${s.photo?`<label class="tick"><input type="checkbox" name="nophoto"> ${T('Remove photo')}</label>`:''}<label>${T('Name','Nama')}</label><input name="n" required value="${esc(s.name)}"><label>${T('Position','Jabatan')}</label><input name="j" value="${esc(s.position||'')}"><label>${SERVER?T('New PIN (empty = keep)'):'PIN (4–8)'}</label><input name="p" ${SERVER?'':'required'} pattern="[0-9]{4,8}" inputmode="numeric" value="${SERVER?'':esc(s.pin)}">${SERVER?P('4–8 digits; manager and owner at least 6.'):''}<label>${T('Role','Peran')}</label><select name="r"><option value="staff">${roleName('staff')}</option><option value="manager" ${s.role==='manager'?'selected':''}>${roleName('manager')}</option>${isOwner()?`<option value="owner" ${s.role==='owner'?'selected':''}>${roleName('owner')}</option>`:''}</select>${id?`<label>Status</label><select name="x"><option value="1">${T('Works here','Aktif')}</option><option value="0">${T('Left','Keluar')}</option></select>`:''}`,
+    async f=>{const active=f.get('x')!=='0',role=f.get('r');
       if(role==='owner'&&!isOwner())return;
       if(s.role==='owner'&&(role!=='owner'||!active)&&staff().filter(x=>x.role==='owner').length<2)return T('Keep at least one owner','Minimal satu pemilik');
-      put('staff',id||uid(),{name:f.get('n').trim(),position:f.get('j').trim(),pin:f.get('p'),role,active})})},
+      const pin=f.get('p'),newBoss=role!=='staff';
+      if(SERVER&&pin&&newBoss&&pin.length<6)return T('Manager and owner need at least 6 digits');
+      let photo=f.get('nophoto')?'':(id&&get('staff',id)?.photo)||'';
+      const file=f.get('ph');if(file&&file.size){try{photo=await squarePhoto(file)}catch(e){return T('This file is not a picture')}}
+      put('staff',id||uid(),{...(photo?{photo}:{}),name:f.get('n').trim(),position:f.get('j').trim(),role,active,...(pin?{pin,hasPin:true}:{hasPin:!!s.hasPin})})})},
   editList:id=>{if(!isBoss())return;const l=get('list',id);modal(`<h3>${bi(l.title)}</h3><p class="mute">English | Russian. ${T('Tick the box if a photo is required.')}</p><div id="rows">${l.items.map((it,i)=>itemRow(enru(it),needs(l,i),i,i)).join('')}</div><button type="button" class="s" data-act="addRow">+ ${T('Add item')}</button>`,
     ()=>isBoss()?saveList(id):false)},
   editBingo:()=>{modal(`<h3>Bingo</h3>${P('8 lines: English | Russian')}<textarea name="i" style="min-height:220px">${esc(squares().map(enru).join('\n'))}</textarea>`,f=>{const i=lines(f.get('i'));if(i.length!==8)return T('Need exactly 8 lines','Harus 8 baris');put('config','bingo',{items:i})})},
@@ -460,19 +575,11 @@ const A={
     f=>{const q=f.get('q').trim(),a=[0,1,2].map(i=>f.get('a'+i).trim()).filter(Boolean);
       if(q&&(!f.get('a0').trim()||a.length<2))return T('Quiz needs a correct and a wrong answer','Kuis perlu jawaban benar dan salah');
       put('lesson',id||uid(),{title:f.get('title'),cat:f.get('cat'),en:f.get('en'),ru:f.get('ru').trim(),q,a})})},
-  newEvent:()=>modal(`<h3>${T('Event','Acara')}</h3><label>${T('Date','Tanggal')}</label><input type="date" name="d" required value="${ymd()}"><label>${T('Time','Jam')}</label><input type="time" name="h"><label>${T('Name','Nama')}</label><input name="t" required>`,f=>{put('event',uid(),{date:f.get('d'),time:f.get('h'),title:f.get('t')})}),
-  delEvent:id=>del('event',id),
-  settings:()=>modal(`<h3>${T('Connection','Koneksi')}</h3>${P('Google Apps Script URL and access key. Empty = demo on this device.','URL Google Apps Script dan kunci akses. Kosong = demo di perangkat ini.')}<label>URL (…/exec)</label><input name="u" value="${esc(cfg.url)}"><label>${T('Key','Kunci')}</label><input name="k" type="password" value="${esc(cfg.key)}">`,
-    async f=>{const url=f.get('u').trim(),key=f.get('k').trim(),old=cfg;
-      if(url===old.url&&key===old.key)return;
-      if(old.url&&Object.keys(outbox).length)return T('Unsaved data. Wait for “Saved” first','Tunggu tersimpan');
-      if(url&&!/^https:\/\/script\.google\.com\//.test(url))return T('Use a script.google.com address','Gunakan alamat script.google.com');
-      let got={records:[],seq:0};
-      if(url){cfg={url,key};try{got=await api({action:'sync',since:0,changes:[]})}catch(e){cfg=old;return T('No connection:','Tidak terhubung:')+' '+e.message}}
-      cfg={url,key};LS.set('ft_cfg',cfg);R={};outbox={};since=got.seq;me=null;
-      got.records.forEach(r=>R[r.t+':'+r.id]=r);
-      if(!got.records.length)seed(!url);
-      save();render();sync()})
+  newEvent:()=>eventForm(),
+  editEvent:id=>eventForm(id),
+  delEvent:id=>need(()=>{const e=get('event',id);if(!e||!isBoss())return;
+    modal(`<h3>${T('Delete event?')}</h3><p>${bi(e.title)}</p>`,()=>{if(isBoss())del('event',id)})}),
+
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el)A[el.dataset.act]?.(el.dataset.id,el)});
 document.addEventListener('change',e=>{if(e.target.id==='range'){range=+e.target.value;render()}});
@@ -509,13 +616,15 @@ function upgrade(){
   }
   LS.set('ft_team',2);save();
 }
-function seed(demo){
+function seed(demo,contentOnly){
   const conv=(t,d)=>t==='list'?{...d,title:enru(d.title),items:d.items.map(enru)}:t==='config'?{items:d.items.map(enru)}
     :t==='lesson'?{title:enru(d.title),cat:enru(d.cat),en:d.en,ru:d.ru||RU[d.en]||'',q:enru(d.q),a:(d.a||[]).map(enru)}:d;
   const p=(t,id,d)=>put(t,id,conv(t,d),{quiet:true,u:1});
-  p('staff','boss',{name:'Manager',pin:'0000',role:'manager'});
-  p('staff','owner',{...OWNER});
-  TEAM.forEach(([id,name,position,pin])=>p('staff',id,{name,position,pin,role:'staff'}));
+  if(!contentOnly){
+    p('staff','boss',{name:'Manager',pin:'0000',role:'manager'});
+    p('staff','owner',{...OWNER});
+    TEAM.forEach(([id,name,position,pin])=>p('staff',id,{name,position,pin,role:'staff'}));
+  }
   [['opening','Opening | Buka',['Turn on coffee machine and grinder | Nyalakan mesin kopi dan grinder','Check milk and dates | Cek susu dan tanggalnya','Wipe tables and chairs | Lap meja dan kursi','Check toilet: soap, paper | Cek toilet: sabun, tisu','Count cash float | Hitung uang modal']],
    ['mid','Mid shift | Tengah hari',['Restock cups, lids, straws | Isi ulang gelas, tutup, sedotan','Clean milk station | Bersihkan area susu','Check toilet | Cek toilet','Hand over tasks to 2nd shift | Serah terima ke shift 2']],
    ['closing','Closing | Tutup',['Clean coffee machine | Bersihkan mesin kopi','Put milk in fridge | Simpan susu di kulkas','Take out trash | Buang sampah','Close cash report | Tutup laporan kas','Turn off tablet and lights | Matikan tablet dan lampu']],
@@ -528,11 +637,350 @@ function seed(demo){
   todoList();
   if(demo)demoData();
 }
-upgrade();
-if(!LS.get('ft_todo',0)){if(Object.keys(R).length)todoList();LS.set('ft_todo',1)}
-if(Object.keys(R).length&&!R['staff:owner'])put('staff','owner',{...OWNER},{quiet:true,u:1});
-if(!Object.keys(R).length&&!cfg.url)seed(true);
+/* ---------- shift schedule ----------
+   shift  id date_staff  {pub:{k,s,e}|null, draft?:{k,s,e}|null}  staff only ever see pub
+   note   id date_staff  {photo,file,by,at}                        doctor's certificate
+   notice id             {to,at,dates}                             "your shifts changed"      */
+let week=monday(), schedX=0, dragging=null, swallow=false;
+const sid=(date,who)=>date+'_'+who;
+const workers=()=>staff().filter(s=>s.role!=='owner'&&s.id!=='boss');
+const shiftRec=id=>get('shift',id)||{pub:null};
+const shown=id=>{const r=shiftRec(id);return isBoss()&&'draft' in r?r.draft:r.pub};
+const sameShift=(a,b)=>(!a&&!b)||!!(a&&b&&a.k===b.k&&(a.k!=='w'||(a.s===b.s&&a.e===b.e)));
+function setShift(id,v){const r=shiftRec(id);const base={pub:r.pub,...(r.review?{review:r.review}:{})};put('shift',id,sameShift(v,r.pub)?base:{...base,draft:v},{quiet:true})}
+const unconfirmed=()=>all('shift').filter(r=>r.review).sort((a,b)=>a.id.localeCompare(b.id));
+const weekWasPublished=date=>{const w=monday(date);return all('shift').some(r=>r.pub&&monday(r.id.slice(0,10))===w)};
+/* what a shift looks like after publishing: a change to a published week waits for the owner */
+function published(r,live,now){
+  const next={pub:r.draft},was=r.review?r.review.was:r.pub;
+  if(!isOwner()&&(r.review||r.pub||live)&&!sameShift(r.draft,was))next.review={was:was||null,by:me,at:now};
+  return next}
+function confirmShift(id){const r=get('shift',id);if(!r||!isOwner())return;const {id:_,review,...rest}=r;put('shift',id,rest,{quiet:true})}
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3);
+const hours=v=>v&&v.k==='w'?((mins(v.e)-mins(v.s)+1440)%1440||1440)/60:0;
+const hrs=n=>`${Math.round(n*10)/10} ${lang==='ru'?'ч':'h'}`;
+const avatar=(s,cls='')=>s.photo?`<span class="ava pic ${cls}"><img src="${esc(s.photo)}" alt=""></span>`:`<span class="ava ${cls}">${esc(s.name.slice(0,1).toUpperCase())}</span>`;
+/* employee photo: a small square picture kept inside the staff record, so everyone receives it */
+const squarePhoto=file=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();
+  i.onload=()=>{const side=Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(i,(i.width-side)/2,(i.height-side)/2,side,side,0,0,160,160);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.75))};
+  i.onerror=rej;i.src=u});
+const DOC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="#fff" stroke="#316a65" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 2v5h5M9 12h7M9 16h7" fill="none" stroke="#316a65" stroke-width="1.6"/></svg>';
+const wday=d=>new Date(d+'T12:00').toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{weekday:'short'});
+const kindName=k=>k==='off'?T('Day off'):k==='sick'?T('Sick'):T('Work day');
+const describe=v=>!v?T('No shift'):v.k==='w'?`${v.s} — ${v.e}`:kindName(v.k);
+function shiftState(date,v){
+  const start=new Date(date+'T'+v.s).getTime(),end=start+hours(v)*36e5,now=Date.now();
+  return now>=end?['done','✓ ']:now>=start?['now','▶ '+T('On shift')+' · ']:['next','🕘 ']}
+function cell(date,s){
+  const id=sid(date,s.id),r=shiftRec(id),v=shown(id),draft=isBoss()&&'draft' in r,boss=isBoss();
+  const attr=`data-k="${esc(id)}" data-act="shift" data-id="${esc(id)}"`;
+  const wait=!!r.review&&!draft,mark=wait?`<i class="wait" title="${T('Not confirmed by the owner')}">!</i>`:'';
+  if(!v&&wait)return `<button type="button" class="sc empty unconf" ${attr} aria-label="${esc(s.name)}, ${nice(date)}: ${T('Not confirmed by the owner')}"><s>${esc(describe(r.review.was))}</s>${mark}</button>`;
+  if(!v)return boss?`<button type="button" class="sc empty ${draft?'draft gone':''}" ${attr} aria-label="${esc(s.name)}, ${nice(date)}: ${T('Add')}">${draft?`<s>${esc(describe(r.pub))}</s>`:'+'}</button>`:'<div class="sc none"></div>';
+  let body,cls;
+  if(v.k==='w'){const [st,icon]=shiftState(date,v);cls='w '+st;body=`<b><span>${v.s}</span><i> — </i><span>${v.e}</span></b><span>${icon}${hrs(hours(v))}</span>`}
+  else if(v.k==='off'){cls='off';body=`<b>${T('Day off')}</b>`}
+  else{const has=!!get('note',id);cls='sick';body=`<b>${T('Sick')}</b>${has?`<i class="leaf" title="${T('Certificate attached')}">${DOC}</i>`:`<i class="dot" title="${T('No certificate')}"></i>`}`}
+  return `<button type="button" class="sc ${cls} ${draft?'draft':''} ${wait?'unconf':''}" ${attr}>${mark}${body}${draft?`<em>${T('draft')}</em>`:''}</button>`}
+const changes=()=>all('shift').filter(r=>'draft' in r).sort((a,b)=>a.id.localeCompare(b.id));
+V.schedule=()=>{
+  const days=[0,1,2,3,4,5,6].map(i=>addDays(week,i)),people=workers(),boss=isBoss(),today=ymd();
+  const vals=days.flatMap(d=>people.map(s=>({d,s,v:shown(sid(d,s.id))})));
+  const work=vals.filter(x=>x.v?.k==='w'),noDoc=vals.filter(x=>x.v?.k==='sick'&&!get('note',sid(x.d,x.s.id))).length;
+  const pending=boss?changes():[];
+  return `<div class="sched">
+  <div class="row"><h2>${T('Schedule')}</h2><div class="weeknav"><button type="button" class="s" data-act="week" data-id="-7" aria-label="${T('Previous week')}">‹</button><button type="button" class="s" data-act="week" data-id="0">${nice(days[0])} – ${nice(days[6])}</button><button type="button" class="s" data-act="week" data-id="7" aria-label="${T('Next week')}">›</button>${boss?`<button type="button" class="s" data-act="types">⚙ ${T('Shift types')}</button>`:''}</div></div>
+  <div class="pills"><div><span>${T('Shifts this week')}</span><b>${work.length}</b></div><div><span>${T('Hours')}</span><b>${Math.round(work.reduce((n,x)=>n+hours(x.v),0))}</b></div><div class="${noDoc?'warnpill':''}"><span>${T('Sick, no certificate')}</span><b>${noDoc}</b></div></div>
+  ${pending.length?`<div class="publish"><span>${T('Draft: unpublished changes')}: <b>${pending.length}</b></span><button type="button" class="p" data-act="publish">${T('Publish')}</button></div>`:''}
+  ${unconfirmed().length?`<div class="confirmbar"><span>${isOwner()?T('Changes waiting for your confirmation'):T('Changes not confirmed by the owner')}: <b>${unconfirmed().length}</b></span>${isOwner()?`<button type="button" class="p" data-act="confirmList">${T('Review')}</button>`:''}</div>`:''}
+  <div class="gridwrap" id="gridwrap"><div class="grid"><div class="gh who"></div>
+  ${days.map(d=>{const n=people.filter(s=>shown(sid(d,s.id))?.k==='w').length;return `<div class="gh ${d===today?'today':''}"><b>${+d.slice(8)}</b><span>${wday(d)}<small>${T('shifts')}: ${n}</small></span></div>`}).join('')}<div class="gh sumh"><span>${T('Month')}</span><small>${monthName(monthOf()).split(' ')[0]}</small></div>
+  ${people.map(s=>`<div class="who">${avatar(s)}<span><b>${esc(s.name)}</b><small>${esc(s.position||'')}</small></span></div>${days.map(d=>cell(d,s)).join('')}${sumCell(monthOf(),s)}`).join('')}
+  </div></div>
+  ${boss?`<p class="mute">${T('Tap a cell to edit. Hold and drag a shift to move it; dropping on another shift swaps them.')}</p>`:''}${paySummary(people)}</div>`};
+
+const times=sel=>{let o='';for(let m=0;m<1440;m+=30){const t=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');o+=`<option ${t===sel?'selected':''}>${t}</option>`}return o};
+const readImage=async file=>{const data=await shrink(file),photo=uid();await photoSet(photo,data);return photo};
+async function showNote(id){const n=get('note',id);if(!n)return;
+  let d=n.photo&&await photoGet(n.photo);
+  if(!d&&n.file&&cfg.url){try{d='data:image/jpeg;base64,'+(await api({action:'getPhoto',fileId:n.file})).data}catch(e){}}
+  modal(`<h3>${T('Certificate')}</h3>${d?`<img src="${d}" alt="certificate" style="max-width:100%;border-radius:12px">`:P('The photo is not available yet.')}`)}
+function shiftDialog(id){
+  const date=id.slice(0,10),who=id.slice(11),s=get('staff',who);if(!s)return;
+  const note=get('note',id),card=`<div class="person">${avatar(s)}<span><b>${esc(s.name)}</b><small>${esc(s.position||'')}</small></span></div>`;
+  const view=note?`<button type="button" class="s" data-act="viewNote" data-id="${esc(id)}">${DOC} ${T('View certificate')}</button>`:'';
+  if(!isBoss()){const v=shiftRec(id).pub;if(!v&&!shiftRec(id).review)return;
+    const own=who===me;
+    return modal(`<h3>${nice(date)}, ${wday(date)}</h3>${card}<p><b>${describe(v)}</b></p>${shiftRec(id).review?`<p class="mute">${T('Not confirmed by the owner')}</p>`:''}${v.k==='sick'&&own?`${view}<label>${T("Photo of the doctor's certificate")}</label><input type="file" name="p" accept="image/*" required>`:''}`,
+      v.k==='sick'&&own?async f=>{try{put('note',id,{photo:await readImage(f.get('p')),by:me,at:Date.now()})}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}}:null)}
+  const r=shiftRec(id),v=shown(id),k=v?.k||'w',s0=v?.s||'07:00',e0=v?.e||'15:00';
+  modal(`<h3>${'draft' in r?T('Shift in draft'):T('Shift')}</h3>${card}
+   ${r.review?`<div class="waitbox"><b>${T('Not confirmed by the owner')}</b><small>${T('Was')}: ${esc(describe(r.review.was))} → ${esc(describe(r.pub))}</small>${isOwner()?`<button type="button" class="p" data-act="confirmOne" data-id="${esc(id)}">✓ ${T('Confirm')}</button>`:''}</div>`:''}
+   <div class="seg">${[['w',T('Work day')],['off',T('Day off')],['sick',T('Sick')]].map(([val,l])=>`<label><input type="radio" name="k" value="${val}" ${val===k?'checked':''}><span>${l}</span></label>`).join('')}</div>
+   <label>${T('Shift date')}</label><input type="date" name="d" value="${date}" required>
+   <div id="timebox"><label>${T('Shift templates')}</label><div class="chips">${shiftTypes().map((t,i)=>`<button type="button" data-act="pickType" data-id="${i}" data-s="${t.s}" data-e="${t.e}"><b>${bi(t.n)}</b><span>${t.s}–${t.e}</span></button>`).join('')}<button type="button" class="s" data-act="typesFrom" data-id="${esc(id)}">✎ ${T('Edit types')}</button></div><div class="two"><div><label>${T('Start')}</label><select name="s">${times(s0)}</select></div><div><label>${T('End')}</label><select name="e">${times(e0)}</select></div></div>
+   <div class="total"><span>${T('Shift total')}<b id="tot"></b></span><span>${T('Ends')}<strong id="ends"></strong></span></div></div>
+   <div id="sickbox">${view}<label>${T("Photo of the doctor's certificate")}</label><input type="file" name="p" accept="image/*"></div>
+   ${v?`<button type="button" class="s" style="margin-top:12px" data-act="dropShift" data-id="${esc(id)}">🗑 ${T('Remove shift')}</button>`:''}`,
+  async f=>{if(!isBoss())return;
+    const kind=f.get('k'),date2=f.get('d'),to=sid(date2,who),val=kind==='w'?{k:'w',s:f.get('s'),e:f.get('e')}:{k:kind};
+    const file=f.get('p');let photo='';
+    if(kind==='sick'&&file&&file.size){try{photo=await readImage(file)}catch(e){return T('Cannot read this photo','Foto tidak bisa dibaca')}}
+    if(to!==id)setShift(id,null);
+    setShift(to,val);
+    if(photo)put('note',to,{photo,by:me,at:Date.now()},{quiet:true});
+    week=monday(date2);render();sync()});
+  $('#dlg').classList.add('sheet');
+  const form=$('#dlg form');form.querySelector('button.p:not([type=button])').textContent=T('Save to draft');
+  const upd=()=>{const kind=form.elements.k.value,a=form.elements.s.value,b=form.elements.e.value,d=form.elements.d.value||date;
+    $('#timebox').hidden=kind!=='w';form.querySelectorAll('.chips [data-s]').forEach(c=>c.classList.toggle('on',c.dataset.s===a&&c.dataset.e===b));$('#sickbox').hidden=kind!=='sick';
+    $('#tot').textContent=hrs(hours({k:'w',s:a,e:b}));$('#ends').textContent=`${nice(mins(b)<=mins(a)?addDays(d,1):d)} · ${b}`};
+  form.addEventListener('change',upd);upd()}
+function publishDialog(){
+  if(!isBoss())return;const list=changes();if(!list.length)return;
+  const added=list.filter(r=>!r.pub&&r.draft).length,removed=list.filter(r=>r.pub&&!r.draft).length;
+  const people=[...new Set(list.map(r=>r.id.slice(11)))];
+  modal(`<h3>${T('Publish the schedule?')}</h3>
+   <div class="counts"><div>${T('Added')}<b>${added}</b></div><div>${T('Changed')}<b>${list.length-added-removed}</b></div><div>${T('Removed')}<b>${removed}</b></div></div>
+   <p class="info">${T('The schedule updates at once. Staff who get one notification')}: <b>${people.length}</b></p>
+   <h3>${T('Changes')}</h3>${list.map(r=>{const s=get('staff',r.id.slice(11));return `<div class="change"><span><b>${esc(s?.name||'—')}</b><small>${nice(r.id.slice(0,10))}, ${wday(r.id.slice(0,10))} · ${!r.pub?T('New shift'):!r.draft?T('Removed'):T('Changed')}</small></span><span>${r.pub?`<s>${esc(describe(r.pub))}</s> `:''}${r.draft?esc(describe(r.draft)):''}</span></div>`}).join('')}
+   <button type="button" class="s" style="margin-top:12px" data-act="dropDraft">${T('Discard draft')}</button>`,
+  ()=>{if(!isBoss())return;const now=Date.now();
+    const todo=changes(),live=new Set(todo.filter(r=>weekWasPublished(r.id.slice(0,10))).map(r=>r.id));
+    for(const r of todo)put('shift',r.id,published(r,live.has(r.id),now),{quiet:true});
+    for(const who of people)put('notice',uid(),{to:who,at:now,dates:list.filter(r=>r.id.slice(11)===who).map(r=>r.id.slice(0,10))},{quiet:true});
+    render();sync()});
+  const form=$('#dlg form');form.querySelector('button.p').textContent=T('Publish');form.querySelector('[data-act=close]').textContent=T('Back to schedule')}
+/* notifications about published changes, shown under the bell */
+const notices=()=>all('notice').filter(n=>n.to===me&&n.at>(LS.get('ft_seen',{})[me]||0)).sort((a,b)=>b.at-a.at);
+
+function confirmDialog(){
+  if(!isOwner())return;const list=unconfirmed();if(!list.length)return;
+  modal(`<h3>${T('Changes to confirm')}</h3>${list.map(r=>{const s=get('staff',r.id.slice(11)),d=r.id.slice(0,10);return `<div class="change"><span><b>${esc(s?.name||'—')}</b><small>${nice(d)}, ${wday(d)} · ${esc(get('staff',r.review.by)?.name||'')}</small></span><span><s>${esc(describe(r.review.was))}</s> ${esc(describe(r.pub))}</span></div>`}).join('')}`,
+  ()=>{for(const r of list)confirmShift(r.id);render();sync()});
+  $('#dlg form').querySelector('button.p').textContent=T('Confirm all')}
+Object.assign(A,{
+  confirmList:()=>need(confirmDialog),
+  confirmOne:id=>{if(!isOwner())return;confirmShift(id);$('#dlg').close();render();sync()},
+  week:n=>{week=+n?addDays(week,+n):monday();payMonth=null;schedX=0;render()},
+  shift:id=>need(()=>shiftDialog(id)),
+  viewNote:id=>showNote(id),
+  dropShift:id=>{if(!isBoss())return;setShift(id,null);$('#dlg').close();render();sync()},
+  publish:()=>need(publishDialog),
+  dropDraft:()=>{if(!isBoss())return;for(const r of changes())put('shift',r.id,{pub:r.pub,...(r.review?{review:r.review}:{})},{quiet:true});$('#dlg').close();render();sync()},
+  goSched:id=>{const seen=LS.get('ft_seen',{});seen[me]=Date.now();LS.set('ft_seen',seen);closeBell();tab='schedule';sub=null;week=monday(id||ymd());schedX=0;render()},
+});
+
+/* drag to move: mouse drags at once, a finger has to hold first so the page can still scroll */
+function dragStart(){const d=dragging;d.on=true;
+  d.ghost=d.el.cloneNode(true);d.ghost.className+=' ghost';d.ghost.removeAttribute('data-act');d.ghost.style.width=d.el.offsetWidth+'px';d.ghost.style.height=d.el.offsetHeight+'px';
+  document.body.appendChild(d.ghost);d.el.classList.add('lift');dragMove(d.x,d.y);navigator.vibrate?.(15)}
+function dragMove(x,y){const d=dragging;d.ghost.style.left=x-d.ghost.offsetWidth/2+'px';d.ghost.style.top=y-d.ghost.offsetHeight/2+'px';
+  const t=document.elementFromPoint(x,y)?.closest('.sc[data-k]');
+  document.querySelectorAll('.sc.over').forEach(e=>e.classList.remove('over'));
+  d.to=t&&t!==d.el&&!t.classList.contains('sick')?t:null;d.to?.classList.add('over');
+  const w=$('#gridwrap'),r=w.getBoundingClientRect();if(x>r.right-36)w.scrollLeft+=12;else if(x<r.left+130)w.scrollLeft-=12;
+  if(y>innerHeight-50)scrollBy(0,12);else if(y<50)scrollBy(0,-12)}
+function dragEnd(drop){const d=dragging;if(!d)return;clearTimeout(d.timer);dragging=null;if(!d.on)return;
+  d.ghost.remove();swallow=true;setTimeout(()=>swallow=false,50);
+  if(drop&&d.to&&isBoss()){const a=d.el.dataset.k,b=d.to.dataset.k,va=shown(a),vb=shown(b);setShift(b,va);setShift(a,vb)}
+  render();sync()}
+addEventListener('pointerdown',e=>{const el=e.target.closest?.('.sc[data-k]');if(!el||!isBoss()||e.button||el.classList.contains('empty')||el.classList.contains('sick'))return;
+  dragging={el,x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',on:false};
+  if(dragging.touch)dragging.timer=setTimeout(dragStart,300)});
+addEventListener('pointermove',e=>{const d=dragging;if(!d)return;
+  if(d.on)return dragMove(e.clientX,e.clientY);
+  if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>7){if(d.touch)dragEnd(false);else{d.x=e.clientX;d.y=e.clientY;dragStart()}}});
+addEventListener('pointerup',()=>dragEnd(true));
+addEventListener('pointercancel',()=>dragEnd(false));
+addEventListener('touchmove',e=>{if(dragging?.on){e.preventDefault()}},{passive:false});
+addEventListener('click',e=>{if(swallow){e.stopPropagation();e.preventDefault()}},true);
+addEventListener('contextmenu',e=>{if(e.target.closest?.('.sc'))e.preventDefault()});
+addEventListener('scroll',e=>{if(e.target.id==='gridwrap')schedX=e.target.scrollLeft},true);
+
+Object.assign(RU,{"Schedule":"График","Day off":"Выходной","Sick":"Больничный","Work day":"Рабочий день","No shift":"Нет смены","On shift":"Идёт смена","Certificate attached":"Справка прикреплена","No certificate":"Нет справки","draft":"черновик","Add":"Добавить","Previous week":"Предыдущая неделя","Next week":"Следующая неделя","Shifts this week":"Смен за неделю","Hours":"Часов","Sick, no certificate":"Без справки","Draft: unpublished changes":"Черновик, неопубликованных изменений","Publish":"Опубликовать","shifts":"смен","Tap a cell to edit. Hold and drag a shift to move it; dropping on another shift swaps them.":"Нажмите на ячейку, чтобы изменить. Зажмите и перетащите смену, чтобы перенести; если отпустить на другой смене, они поменяются местами.","Certificate":"Справка","The photo is not available yet.":"Фото пока недоступно.","View certificate":"Посмотреть справку","Photo of the doctor's certificate":"Фото справки от врача","Shift in draft":"Смена в черновике","Shift":"Смена","Shift date":"Дата смены","Start":"Начало","End":"Окончание","Shift total":"Всего за смену","Ends":"Закончится","Remove shift":"Убрать смену","Save to draft":"Сохранить в черновик","Publish the schedule?":"Опубликовать график?","Added":"Добавлено","Changed":"Изменено","Removed":"Удалено","The schedule updates at once. Staff who get one notification":"График обновится сразу. Сотрудников получат по одному уведомлению","Changes":"Изменения в расписании","New shift":"Новая смена","Discard draft":"Отменить черновик","Back to schedule":"Назад к графику","My notifications":"Мои уведомления","Schedule changed":"График изменён"});
+
+/* ---------- shift types (templates) ---------- */
+const DEF_TYPES=[{n:'Morning | Утренняя',s:'07:00',e:'15:00'},{n:'Day | Дневная',s:'10:00',e:'18:00'},{n:'Evening | Вечерняя',s:'15:00',e:'23:00'}];
+const shiftTypes=()=>get('config','shifts')?.items||DEF_TYPES;
+const typeRow=t=>`<div class="typerow"><input type="text" value="${esc(t.n)}" placeholder="English | Русский" aria-label="${T('Name','Nama')}"><select aria-label="${T('Start')}">${times(t.s)}</select><select aria-label="${T('End')}">${times(t.e)}</select><button type="button" class="s" data-act="delType" aria-label="${T('Delete')}">🗑</button></div>`;
+function typesDialog(back){
+  if(!isBoss())return;
+  modal(`<h3>${T('Shift types')}</h3><div id="types">${shiftTypes().map(typeRow).join('')}</div><button type="button" class="s" data-act="addType">+ ${T('Add')}</button>`,
+  ()=>{if(!isBoss())return;
+    const items=[...$('#types').children].map(r=>{const [n]=r.getElementsByTagName('input'),[s,e]=r.getElementsByTagName('select');return {n:n.value.trim(),s:s.value,e:e.value}}).filter(t=>t.n);
+    put('config','shifts',{items});
+    if(back){setTimeout(()=>shiftDialog(back),0)}});
+}
+
+/* ---------- month totals and pay (money is for manager and owner only) ---------- */
+/* Indonesian payroll: BPJS contributions and PPh 21. Rates as of 2026; editable ones live in the pay rules. */
+const PAY_DEF={days:26,sick:100,kesOn:1,kes:1,kesC:4,kesCap:12000000,umk:0,tkOn:1,jht:2,jhtC:3.7,jp:1,jpC:2,jpCap:11086300,jkk:0.24,jkm:0.3,pph:1,dtp:0};
+/* monthly effective rates (PP 58/2023): "upper limit of gross, thousand Rp : %" */
+const TER={
+A:'5400:0 5650:.25 5950:.5 6300:.75 6750:1 7500:1.25 8550:1.5 9650:1.75 10050:2 10350:2.25 10700:2.5 11050:3 11600:3.5 12500:4 13750:5 15100:6 16950:7 19750:8 24150:9 26450:10 28000:11 30050:12 32400:13 35400:14 39100:15 43850:16 47800:17 51400:18 56300:19 62200:20 68600:21 77500:22 89000:23 103000:24 125000:25 157000:26 206000:27 337000:28 454000:29 550000:30 695000:31 910000:32 1400000:33',
+B:'6200:0 6500:.25 6850:.5 7300:.75 9200:1 10750:1.5 11250:2 11600:2.5 12600:3 13600:4 14950:5 16400:6 18450:7 21850:8 26000:9 27700:10 29350:11 31450:12 33950:13 37100:14 41100:15 45800:16 49500:17 53800:18 58500:19 64000:20 71000:21 80000:22 93000:23 109000:24 129000:25 163000:26 211000:27 374000:28 459000:29 555000:30 704000:31 957000:32 1405000:33',
+C:'6600:0 6950:.25 7350:.5 7800:.75 8850:1 9800:1.25 10950:1.5 11200:1.75 12050:2 12950:3 14150:4 15550:5 17050:6 19500:7 22700:8 26600:9 28100:10 30100:11 32600:12 35400:13 38900:14 43000:15 47400:16 51200:17 55800:18 60400:19 66700:20 74500:21 83200:22 95600:23 110000:24 134000:25 169000:26 221000:27 390000:28 463000:29 561000:30 709000:31 965000:32 1419000:33'};
+/* non-taxable income per year and the TER table that goes with each family status */
+const PTKP={'TK/0':[54000000,'A'],'TK/1':[58500000,'A'],'K/0':[58500000,'A'],'TK/2':[63000000,'B'],'K/1':[63000000,'B'],'TK/3':[67500000,'B'],'K/2':[67500000,'B'],'K/3':[72000000,'C']};
+function terRate(cat,gross){for(const step of TER[cat].split(' ')){const [upTo,rate]=step.split(':');if(gross<=upTo*1000)return +rate}return 34}
+function yearTax(taxable){let tax=0,low=0;
+  for(const [high,rate] of [[60e6,5],[250e6,15],[500e6,25],[5e9,30],[Infinity,35]]){if(taxable>low)tax+=(Math.min(taxable,high)-low)*rate/100;low=high}
+  return Math.floor(tax)}
+/* m: {base,bonus,minus,sickPay}; who: {ptkp,kes,tk}; prior: totals of earlier months of the year, only for the December recalculation */
+function payslip(m,who,r,prior){
+  const pct=(sum,p)=>Math.round(sum*p/100),base=m.base||0;
+  const pay=Math.round(base-m.minus+m.sickPay+(m.bonus||0));
+  const kesOn=!!r.kesOn&&who.kes!==false&&base>0,tkOn=!!r.tkOn&&who.tk!==false&&base>0;
+  const kesBase=Math.min(Math.max(base,r.umk||0),r.kesCap),jpBase=Math.min(base,r.jpCap);
+  const s={pay:pay,
+    kes:kesOn?pct(kesBase,r.kes):0,kesC:kesOn?pct(kesBase,r.kesC):0,
+    jht:tkOn?pct(base,r.jht):0,jp:tkOn?pct(jpBase,r.jp):0,
+    jhtC:tkOn?pct(base,r.jhtC):0,jpC:tkOn?pct(jpBase,r.jpC):0,
+    jkk:tkOn?pct(base,r.jkk):0,jkm:tkOn?pct(base,r.jkm):0};
+  const family=PTKP[who.ptkp]||PTKP['TK/0'];
+  s.gross=pay+s.kesC+s.jkk+s.jkm; /* employer-paid insurance counts as income for tax */
+  s.year=!!prior;s.rate=0;s.tax=0;
+  if(r.pph&&base>0){
+    if(prior){
+      const gross=prior.gross+s.gross,office=Math.min(gross*0.05,500000*(prior.months+1));
+      const net=gross-office-prior.pension-s.jht-s.jp;
+      s.tax=yearTax(Math.floor(Math.max(0,net-family[0])/1000)*1000)-prior.tax; /* below zero = refund */
+    }else{s.rate=terRate(family[1],s.gross);s.tax=Math.floor(s.gross*s.rate/100)}
+  }
+  s.dtp=!!r.dtp&&base<=10000000&&s.tax>0; /* borne by the government: nothing taken from pay */
+  s.withheld=s.dtp?0:s.tax;
+  s.net=pay-s.kes-s.jht-s.jp-s.withheld;
+  s.employer=s.kesC+s.jhtC+s.jpC+s.jkk+s.jkm;
+  return s}
+const rules=()=>({...PAY_DEF,...get('config','pay')});
+const monthOf=()=>addDays(week,3).slice(0,7);               /* the month that owns the week's Thursday */
+let payMonth=null; /* month chosen for pay; empty = the month of the week on screen */
+const curPay=()=>payMonth||monthOf();
+const monthsWithData=ids=>[...new Set([curPay(),monthOf(),ymd().slice(0,7),...all('pay').filter(p=>ids.includes(p.id.slice(8))).map(p=>p.id.slice(0,7)),...all('shift').filter(r=>r.pub&&ids.includes(r.id.slice(11))).map(r=>r.id.slice(0,7))])].sort().reverse();
+const monthPick=ids=>`<select class="monthpick" data-paymonth aria-label="${T('Month')}">${monthsWithData(ids).map(m=>`<option value="${m}" ${m===curPay()?'selected':''}>${monthName(m)}</option>`).join('')}</select>`;
+const monthName=m=>new Date(m+'-15T12:00').toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{month:'long',year:'numeric'});
+const rp=n=>'Rp '+Math.round(n).toLocaleString('ru-RU');
+/* salary and bonus are kept per month; a month without its own entry keeps the last salary */
+function payOf(month,who){const own=get('pay',month+'_'+who);if(own)return own;
+  const prev=all('pay').filter(p=>p.id.slice(8)===who&&p.id.slice(0,7)<month).sort((a,b)=>b.id.localeCompare(a.id))[0];
+  return {base:prev?.base||0,bonus:0,ptkp:prev?.ptkp,kes:prev?.kes,tk:prev?.tk}}
+function totals(month,who){
+  const t={days:0,hours:0,plan:0,planHours:0,sick:0,cert:0};
+  for(const r of all('shift')){
+    if(r.id.slice(0,7)!==month||r.id.slice(11)!==who||!r.pub)continue;
+    if(r.pub.k==='w'){const h=hours(r.pub);t.plan++;t.planHours+=h;
+      if(shiftState(r.id.slice(0,10),r.pub)[0]==='done'){t.days++;t.hours+=h}}
+    else if(r.pub.k==='sick'){t.sick++;if(get('note',r.id))t.cert++}
+  }
+  return t}
+/* salary minus all sick days, plus the days with a certificate paid back, plus bonus; then BPJS and PPh 21 */
+function accrued(month,who,p=payOf(month,who)){const t=totals(month,who),r=rules(),day=r.days?p.base/r.days:0;
+  const minus=Math.min(p.base,day*t.sick),sickPay=day*t.cert*r.sick/100;
+  return {...t,base:p.base,bonus:p.bonus||0,minus,sickPay,who:p}}
+/* earlier months of the same year that exist in the app, for the December recalculation */
+function yearBefore(month,who){const y=month.slice(0,4),r=rules(),sum={gross:0,pension:0,tax:0,months:0};
+  const months=new Set([...all('pay').filter(p=>p.id.slice(8)===who).map(p=>p.id.slice(0,7)),...all('shift').filter(x=>x.pub&&x.id.slice(11)===who).map(x=>x.id.slice(0,7))]);
+  for(const m of months){if(m.slice(0,4)!==y||m>=month)continue;
+    let s=get('pay',m+'_'+who)?.paid?.snap;
+    if(!s){const a=accrued(m,who);if(!a.base)continue;s=payslip(a,a.who,r)}sum.gross+=s.gross;sum.pension+=s.jht+s.jp;sum.tax+=s.tax;sum.months++}
+  return sum}
+/* a paid month is frozen: it shows what was stored at payment, whatever the rules or shifts say now */
+function money(month,who,over){const own=get('pay',month+'_'+who);
+  if(!over&&own?.paid)return {...own.paid.snap,who:own,paid:own.paid};
+  const a=accrued(month,who,over||payOf(month,who)),r=rules();
+  return {...a,...payslip(a,a.who,r,month.endsWith('-12')?yearBefore(month,who):null),pct:{kes:r.kes,jht:r.jht,jp:r.jp}}}
+const SNAP=['days','hours','plan','planHours','sick','cert','base','bonus','minus','sickPay','pay','kes','jht','jp','withheld','tax','net','gross','kesC','employer','rate','year','dtp'];
+const snapshot=m=>({...Object.fromEntries(SNAP.map(k=>[k,m[k]])),pct:m.pct});
+const paidDay=p=>new Date(p.at).toLocaleDateString(lang==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'short',year:'numeric'});
+const paidBadge=p=>`<div class="paidbox">✓ <b>${T('Salary paid')}</b> · ${paidDay(p)}</div>`;
+const payData=p=>({base:p.base,bonus:p.bonus||0,ptkp:p.ptkp,kes:p.kes,tk:p.tk});
+const sumCell=(month,s)=>{const t=totals(month,s.id),can=isBoss()||s.id===me;
+  return `<${can?'button type="button" data-act="payCard" data-id="'+esc(s.id)+'"':'div'} class="sum"><b>${t.days} ${lang==='ru'?'дн':'d'}</b><span>${hrs(t.hours)}</span><small>${T('of')} ${t.plan} · ${hrs(t.planHours)}</small></${can?'button':'div'}>`};
+const line=(l,v,cls='')=>`<div class="line ${cls}"><span>${l}</span><b>${v}</b></div>`;
+const slipBox=m=>`<div class="paybox">${line(T('Salary'),rp(m.base))}${line(T('Minus sick days'),'− '+rp(m.minus))}${line(T('Sick pay (with certificate)'),'+ '+rp(m.sickPay))}${line(T('Bonus'),'+ '+rp(m.bonus))}${line(T('Gross pay'),rp(m.pay),'grand')}
+  ${line('BPJS Health '+m.pct.kes+'%','− '+rp(m.kes))}${line('BPJS Social · JHT '+m.pct.jht+'%','− '+rp(m.jht))}${line('BPJS Social · JP '+m.pct.jp+'%','− '+rp(m.jp))}
+  ${line('PPh 21 '+(m.year?T('(year recalculation)'):m.rate+'%')+(m.dtp?' · '+T('paid by government'):''),(m.withheld<0?'+ ':'− ')+rp(Math.abs(m.withheld)))}${line(T('Take-home pay'),rp(m.net),'grand')}</div>`;
+/* what an employee sees: their own salary by month, with history */
+function myPay(){
+  if(!user())return '';const s={...user(),id:me};
+  const month=curPay(),m=money(month,s.id),now=ymd().slice(0,7);
+  const history=monthsWithData([s.id]).filter(x=>x<=now).map(x=>({x,m:money(x,s.id)})).filter(h=>h.m.base);
+  return `<div class="monthcard"><div class="row"><h3>${T('My salary')}</h3>${monthPick([s.id])}</div>
+  <div class="row">${avatar(s,'big')}<span style="flex:1"><b>${esc(s.name)}</b><br><small class="mute">${esc(s.position||'')}</small></span><label class="filebtn">📷 ${T('My photo')}<input type="file" accept="image/*" data-myphoto></label></div>
+  ${m.paid?paidBadge(m.paid):''}
+  ${m.base?`<p class="mute">${m.paid?T('Amount that was paid'):month<now?T('Accrued for the month'):T('Expected for the month; changes if shifts, sick days or bonus change')}</p>
+  <div class="paybox">${line(T('Worked days'),`${m.days} ${T('of')} ${m.plan}`)}${line(T('Worked hours'),`${hrs(m.hours)} ${T('of')} ${hrs(m.planHours)}`)}${line(T('Sick days (with certificate)'),`${m.sick} (${m.cert})`)}</div>${slipBox(m)}`:`<p class="mute">${T('Salary for this month is not entered yet.')}</p>`}
+  ${history.length?`<h4>${T('History')}</h4>${history.map(h=>`<button type="button" class="s hist ${h.x===month?'on':''}" data-act="payMonth" data-id="${h.x}"><span>${h.m.paid?'✓ ':''}${monthName(h.x)}</span><b>${rp(h.m.net)}</b></button>`).join('')}`:''}</div>`}
+document.addEventListener('change',async e=>{
+  if(e.target.matches?.('[data-paymonth]')){payMonth=e.target.value;render()}
+  if(e.target.matches?.('[data-myphoto]')&&e.target.files[0]&&user()){
+    let photo;try{photo=await squarePhoto(e.target.files[0])}catch(err){return}
+    put('staff',me,{...user(),photo})}
+});
+function payCard(who){
+  const s=get('staff',who);if(!s||!(isBoss()||who===me))return;
+  const month=curPay(),m=money(month,who),boss=isBoss();
+  modal(`<h3>${monthName(month)}</h3><div class="person">${avatar(s)}<span><b>${esc(s.name)}</b><small>${esc(s.position||'')}</small></span></div>
+   <div class="paybox">${line(T('Worked days'),`${m.days} ${T('of')} ${m.plan}`)}${line(T('Worked hours'),`${hrs(m.hours)} ${T('of')} ${hrs(m.planHours)}`)}${line(T('Sick days (with certificate)'),`${m.sick} (${m.cert})`)}</div>
+   ${m.paid?`${paidBadge(m.paid)}${boss?slipBox(m):''}${isOwner()?`<button type="button" class="s" data-act="unpay" data-id="${esc(who)}">${T('Cancel the paid mark')}</button>`:''}`:boss?`<label>${T('Monthly salary, Rp')}</label><input type="number" name="base" min="0" step="1000" inputmode="numeric" value="${m.base||''}"><label>${T('Bonus this month, Rp')}</label><input type="number" name="bonus" min="0" step="1000" inputmode="numeric" value="${m.bonus||''}">
+   <label>${T('Tax status (PTKP)')}</label><select name="ptkp">${Object.keys(PTKP).map(k=>`<option ${k===(m.who.ptkp||'TK/0')?'selected':''}>${k}</option>`).join('')}</select><p class="mute">${T('TK single, K married; the number is dependents (up to 3).')}</p>
+   <label class="tick"><input type="checkbox" name="kes" ${m.who.kes!==false?'checked':''}> ${T('Registered in BPJS Health')}</label><label class="tick"><input type="checkbox" name="tk" ${m.who.tk!==false?'checked':''}> ${T('Registered in BPJS Social')}</label>
+   ${slipBox(m)}
+   <p class="mute">${T('Employer pays on top')}: BPJS Health ${rp(m.kesC)}, BPJS Social ${rp(m.employer-m.kesC)}. ${T('Totals update after saving.')}</p><button type="button" class="paybtn" data-act="payMark" data-id="${esc(who)}">✓ ${T('Salary paid')}</button><p class="badge bad" id="payErr" hidden></p>`:''}`,
+  boss&&!m.paid?f=>{if(!isBoss())return;put('pay',month+'_'+who,{base:Math.max(0,+f.get('base')||0),bonus:Math.max(0,+f.get('bonus')||0),ptkp:f.get('ptkp'),kes:f.get('kes')==='on',tk:f.get('tk')==='on'})}:null)}
+function paySummary(people){
+  if(!isBoss())return myPay();
+  const month=curPay(),rows=people.map(s=>({s,m:money(month,s.id)})),r=rules();
+  const sum=k=>rp(rows.reduce((n,x)=>n+x.m[k],0));
+  return `<div class="monthcard"><div class="row"><h3>${T('Pay for')}</h3>${monthPick(people.map(s=>s.id))}<button type="button" class="s" data-act="payRules">${T('Pay rules')}</button></div>
+  <div class="scroll"><table class="paytable"><tr><th>${T('Staff member')}</th><th>${T('Take-home pay')}</th><th>${T('Paid')}</th><th>${T('Gross pay')}</th><th>BPJS Health</th><th>BPJS Social</th><th>PPh 21</th><th>${T('Days')}</th><th>${T('Hours')}</th><th>${T('Salary')}</th><th>${T('Bonus')}</th><th>${T('Sick pay')}</th></tr>
+  ${rows.map(({s,m})=>`<tr data-act="payCard" data-id="${esc(s.id)}"><td><button type="button" class="s" data-act="payCard" data-id="${esc(s.id)}">${esc(s.name)}</button></td><td><b>${rp(m.net)}</b></td><td>${m.paid?`<span class="paidtag">✓ ${paidDay(m.paid)}</span>`:m.base?`<button type="button" class="s" data-act="payMark" data-id="${esc(s.id)}">${T('Mark paid')}</button>`:''}</td><td>${rp(m.pay)}</td><td>${rp(m.kes)}</td><td>${rp(m.jht+m.jp)}</td><td>${rp(m.withheld)}</td><td>${m.days}</td><td>${Math.round(m.hours*10)/10}</td><td>${rp(m.base)}</td><td>${rp(m.bonus)}</td><td>${rp(m.sickPay)}</td></tr>`).join('')}
+  <tr><td><b>${T('All staff')}</b></td><td><b>${sum('net')}</b></td><td>${rows.filter(x=>x.m.paid).length} / ${rows.filter(x=>x.m.base).length}</td><td>${sum('pay')}</td><td>${sum('kes')}</td><td>${rp(rows.reduce((n,x)=>n+x.m.jht+x.m.jp,0))}</td><td>${sum('withheld')}</td><td colspan="5"></td></tr></table></div>
+  <p class="mute">${T('One day')} = ${T('salary')} / ${r.days}. ${T('Sick day with a certificate is paid at')} ${r.sick}%, ${T('without it is not paid.')} ${T('Employer BPJS on top')}: <b>${sum('employer')}</b>. ${T('Paid rows are locked and are not recalculated.')}</p></div>`}
+Object.assign(A,{
+  types:()=>need(()=>typesDialog()),
+  typesFrom:id=>typesDialog(id),
+  addType:()=>$('#types').insertAdjacentHTML('beforeend',typeRow({n:'',s:'07:00',e:'15:00'})),
+  delType:(id,el)=>el.closest('.typerow').remove(),
+  pickType:(i,el)=>{const t=shiftTypes()[+i],form=el.closest('form');if(!t||!form)return;form.elements.s.value=t.s;form.elements.e.value=t.e;form.dispatchEvent(new Event('change'))},
+  payCard:id=>need(()=>payCard(id)),
+  payMonth:m=>{payMonth=m;render()},
+  payMark:(who,el)=>{if(!isBoss())return;const month=curPay(),id=month+'_'+who,s=get('staff',who);if(!s||get('pay',id)?.paid)return;
+    const form=el.closest('#dlg form');let p=payData(payOf(month,who));
+    if(form){const f=new FormData(form);p={base:Math.max(0,+f.get('base')||0),bonus:Math.max(0,+f.get('bonus')||0),ptkp:f.get('ptkp'),kes:f.get('kes')==='on',tk:f.get('tk')==='on'}}
+    if(!p.base){if(form){$('#payErr').hidden=false;$('#payErr').textContent=T('Enter the salary first')}return}
+    const m=money(month,who,p);
+    modal(`<h3>${T('Salary paid')}?</h3><div class="person">${avatar(s)}<span><b>${esc(s.name)}</b><small>${monthName(month)}</small></span></div><div class="paybox">${line(T('Take-home pay'),rp(m.net),'grand')}</div>
+      <p class="mute">${T('After this the row is locked and is not recalculated.')}</p>${month>=ymd().slice(0,7)?`<p class="mute"><b>${T('The month is not over: later shifts and sick days will not change this amount.')}</b></p>`:''}`,
+      ()=>{if(!isBoss()||get('pay',id)?.paid)return;put('pay',id,{...p,paid:{at:Date.now(),by:me,snap:snapshot(money(month,who,p))}})});
+    $('#dlg form').querySelector('button.p').textContent=T('Yes, paid')},
+  unpay:who=>{if(!isOwner())return;const month=curPay(),id=month+'_'+who,rec=get('pay',id);if(!rec?.paid)return;
+    modal(`<h3>${T('Cancel the paid mark')}?</h3><p class="mute">${T('The row will be calculated again with the current rules and shifts.')}</p>`,()=>{if(isOwner())put('pay',id,payData(rec))});
+    $('#dlg form').querySelector('button.p').textContent=T('Cancel the mark')},
+  payRules:()=>need(()=>{if(!isBoss())return;const r=rules();
+    const num=(k,label,step='0.01',max='')=>`<label>${label}</label><input type="number" name="${k}" min="0" ${max?`max="${max}"`:''} step="${step}" required value="${r[k]}">`;
+    const box=(k,label)=>`<label class="tick"><input type="checkbox" name="${k}" ${r[k]?'checked':''}> ${label}</label>`;
+    modal(`<h3>${T('Pay rules')}</h3>${num('days',T('Working days in a month'),'1','31')}${num('sick',T('Sick day with certificate, % of a day'),'1','100')}
+    <h4>BPJS Health</h4>${box('kesOn',T('Deduct'))}${num('kes',T('Employee, %'))}${num('kesC',T('Employer, %'))}${num('kesCap',T('Salary ceiling, Rp'),'1')}${num('umk',T('Local minimum wage (UMK), Rp; 0 = not used'),'1')}
+    <h4>BPJS Social</h4>${box('tkOn',T('Deduct'))}${num('jht',T('JHT old age: employee, %'))}${num('jhtC',T('JHT old age: employer, %'))}${num('jp',T('JP pension: employee, %'))}${num('jpC',T('JP pension: employer, %'))}${num('jpCap',T('JP salary ceiling, Rp (changes every March)'),'1')}${num('jkk',T('JKK work accident: employer, %'))}${num('jkm',T('JKM death: employer, %'))}
+    <h4>PPh 21</h4>${box('pph',T('Calculate PPh 21'))}${box('dtp',T('Government pays PPh 21 (DTP), salary up to Rp 10 000 000'))}<p class="mute">${T('January to November: monthly TER rate by tax status. December: recalculation for the whole year.')}</p>`,
+      f=>{if(!isBoss())return;const v={};
+        for(const k of Object.keys(PAY_DEF))v[k]=['kesOn','tkOn','pph','dtp'].includes(k)?(f.get(k)==='on'?1:0):+f.get(k);
+        put('config','pay',v)})}),
+});
+Object.assign(RU,{"Not confirmed by the owner":"Не подтверждено владельцем","Changes waiting for your confirmation":"Изменения ждут вашего подтверждения","Changes not confirmed by the owner":"Изменения, не подтверждённые владельцем","Review":"Проверить","Was":"Было","Confirm":"Подтвердить","Confirm all":"Подтвердить все","Changes to confirm":"Изменения на подтверждение","Schedule changes to confirm":"Подтвердите изменения графика"});
+Object.assign(RU,{"Shift types":"Типы смен","of":"из","Worked days":"Отработано дней","Worked hours":"Отработано часов","Sick days (with certificate)":"Больничных дней (со справкой)","Monthly salary, Rp":"Оклад в месяц, Rp","Bonus this month, Rp":"Бонус за этот месяц, Rp","Salary":"Оклад","Minus sick days":"Минус дни болезни","Sick pay (with certificate)":"Больничные со справкой","Bonus":"Бонус","Total to pay":"Итого к начислению","Pay for":"Зарплата за","Sick pay rules":"Правила больничных","Staff member":"Сотрудник","Days":"Дни","Sick pay":"Больничные","Total":"Итого","All staff":"Всего по всем","One day":"Один день","salary":"оклад","Sick day with a certificate is paid at":"Больничный со справкой оплачивается на","without it is not paid.":"без справки не оплачивается.","Working days in a month":"Рабочих дней в месяце","Sick day with certificate, % of a day":"Больничный со справкой, % от дня","Pay rules":"Правила расчёта","Remove photo":"Удалить фото","This file is not a picture":"Этот файл не картинка","My salary":"Моя зарплата","Salary paid":"Зарплата выплачена","Paid":"Выплата","Mark paid":"Отметить","Cancel the paid mark":"Отменить отметку о выплате","Cancel the mark":"Отменить отметку","Paid rows are locked and are not recalculated.":"Выплаченные строки закрыты и не пересчитываются.","Amount that was paid":"Выплаченная сумма","Enter the salary first":"Сначала укажите оклад","After this the row is locked and is not recalculated.":"После этого строка закрывается и не пересчитывается.","The month is not over: later shifts and sick days will not change this amount.":"Месяц ещё не закончился: дальнейшие смены и больничные не изменят эту сумму.","Yes, paid":"Да, выплачена","The row will be calculated again with the current rules and shifts.":"Строка снова посчитается по текущим правилам и сменам.","My photo":"Моё фото","Accrued for the month":"Начислено за месяц","Expected for the month; changes if shifts, sick days or bonus change":"Ожидается за месяц; меняется, если изменятся смены, больничные или бонус","Salary for this month is not entered yet.":"Зарплата за этот месяц ещё не указана.","History":"История","Tax status (PTKP)":"Налоговый статус (PTKP)","TK single, K married; the number is dependents (up to 3).":"TK не в браке, K в браке; цифра это число иждивенцев (до 3).","Registered in BPJS Health":"Зарегистрирован в BPJS Health","Registered in BPJS Social":"Зарегистрирован в BPJS Social","Gross pay":"Начислено","Take-home pay":"На руки","(year recalculation)":"(перерасчёт за год)","paid by government":"платит государство","Employer pays on top":"Работодатель платит сверх зарплаты","Totals update after saving.":"Суммы обновятся после сохранения.","Employer BPJS on top":"Взносы BPJS работодателя сверх зарплаты","Deduct":"Удерживать","Employee, %":"Сотрудник, %","Employer, %":"Работодатель, %","Salary ceiling, Rp":"Потолок зарплаты, Rp","Local minimum wage (UMK), Rp; 0 = not used":"Местный минимум (UMK), Rp; 0 = не учитывать","JHT old age: employee, %":"JHT накопления: сотрудник, %","JHT old age: employer, %":"JHT накопления: работодатель, %","JP pension: employee, %":"JP пенсия: сотрудник, %","JP pension: employer, %":"JP пенсия: работодатель, %","JP salary ceiling, Rp (changes every March)":"Потолок для JP, Rp (меняется каждый март)","JKK work accident: employer, %":"JKK несчастные случаи: работодатель, %","JKM death: employer, %":"JKM страхование жизни: работодатель, %","Calculate PPh 21":"Считать PPh 21","Government pays PPh 21 (DTP), salary up to Rp 10 000 000":"PPh 21 платит государство (DTP), оклад до Rp 10 000 000","January to November: monthly TER rate by tax status. December: recalculation for the whole year.":"Январь–ноябрь: месячная ставка TER по налоговому статусу. Декабрь: перерасчёт за весь год.","Month":"Месяц","Shift templates":"Шаблоны смен","Edit types":"Изменить типы"});
+
+if(!SERVER)upgrade();
+if(!SERVER&&!LS.get('ft_todo',0)){if(Object.keys(R).length)todoList();LS.set('ft_todo',1)}
+if(!SERVER&&Object.keys(R).length&&!R['staff:owner'])put('staff','owner',{...OWNER},{quiet:true,u:1});
+if(!Object.keys(R).length&&!SERVER)seed(true);
+if(!SERVER&&!all('shift').length)workers().forEach((s,i)=>{for(let d=0;d<7;d++){const k=(d+i)%7;
+  put('shift',sid(addDays(monday(),d),s.id),{pub:k===5?{k:'off'}:k===6&&i===2?{k:'sick'}:{k:'w',s:i%2?'15:00':'07:00',e:i%2?'23:00':'15:00'}},{quiet:true,u:1})}});
+if(!SERVER&&!all('pay').length)workers().forEach((s,i)=>put('pay',ymd().slice(0,7)+'_'+s.id,{base:3000000+i%3*250000,bonus:0},{quiet:true,u:1}));
 render();sync();
+if(SERVER&&!cfg.token)signIn();
 setInterval(sync,30000);
 window.addEventListener('online',sync);
 </script>
