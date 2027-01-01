@@ -170,6 +170,23 @@ body.scrolls .wrap{padding-right:38px}
 .monthpick{width:auto;margin:0}.hist{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:6px;text-align:left}.hist.on{border-color:#316a65;background:#e6efee}
 .paidbox{background:var(--ok);color:var(--oki);border-radius:18px;padding:10px 14px;margin:10px 0}.paidtag{color:var(--oki);font-weight:600}.paybtn{width:100%;margin-top:6px;border:2px solid #316a65;color:#316a65;font-weight:600;border-radius:99px}
 .tick{display:flex;gap:8px;align-items:center;margin:8px 0}.tick input{width:auto;min-width:18px;margin:0}
+/* the whole week always fits the card: no sideways scrolling */
+.gridwrap{container-type:inline-size}
+.grid{min-width:0;grid-template-columns:minmax(92px,1.25fr) repeat(7,minmax(0,1fr)) minmax(62px,.9fr)}
+.grid>*{min-width:0}
+.sc>span,.sc b,.sum small{white-space:normal}
+.sc.off b,.sc.sick b,.sc>span{overflow-wrap:anywhere}
+@container (max-width:560px){
+  .grid{grid-template-columns:50px repeat(7,minmax(0,1fr));gap:3px}
+  .grid .who{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;padding:2px;border-radius:10px}.grid .who .ava:not(.pic){display:none}
+  .who b{font-size:11px;overflow-wrap:anywhere}.who small{font-size:8px}.who>span:last-child{max-width:100%}
+  .gh{padding:4px 0}.gh b{font-size:17px}.gh span{font-size:10px}.gh small{font-size:0}.gh.today{border-radius:10px}
+  .sc{border-radius:10px;padding:4px 0;min-height:58px;gap:2px}.sc b,.sc b span{font-size:10px}.sc>span{font-size:8px}
+  .sc.off b{font-size:0}.sc.off b::after{content:"OFF";font-size:10px}.sc.sick b{font-size:8px}.sc.empty{font-size:16px}.sc em{display:none}
+  .gh.sumh{display:none}
+  .grid .sum{position:static;grid-column:1/-1;flex-direction:row;justify-content:flex-end;gap:10px;min-height:0;padding:3px 10px;margin-bottom:6px;border-radius:10px;box-shadow:none}
+  .sum b,.sum span{font-size:12px}
+}
 </style>
 </head>
 <body>
